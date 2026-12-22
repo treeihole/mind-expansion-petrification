@@ -110,6 +110,11 @@ namespace MindExpansion.ASFR
 
         public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
+            if (pawn == null || pawn.RaceProps == null || pawn.RaceProps.IsMechanoid)
+            {
+                return null;
+            }
+
             Building_AsfrDisplayStand stand = t as Building_AsfrDisplayStand;
             if (stand == null
                 || stand.AssignedPawn == null

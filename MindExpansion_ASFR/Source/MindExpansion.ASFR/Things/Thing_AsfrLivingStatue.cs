@@ -904,8 +904,9 @@ namespace MindExpansion.ASFR
         public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
         {
             Map oldMap = Map;
+            bool preserveForMapSwap = mode == DestroyMode.WillReplace || GravshipUtility.generatingGravship;
             Building_AsfrDisplayStand stand;
-            if (Building_AsfrDisplayStand.TryGetStandForStatue(this, out stand))
+            if (!preserveForMapSwap && Building_AsfrDisplayStand.TryGetStandForStatue(this, out stand))
             {
                 stand.ReleaseDisplayedStatue();
             }

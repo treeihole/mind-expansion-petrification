@@ -1,11 +1,12 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>意识拓展：石化</name>
   <author>Mr.G (Originator) &amp; AI collaborators: Astra, DSH, Neon, Muse</author>
   <packageId>xp.mindexpansion.asfr</packageId>
-  <modVersion>0.4.0-alpha.1</modVersion>
+  <modVersion>0.4.0-alpha.2</modVersion>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>[AI 内容标注] 本模组由 Mr.G 立意发起并裁定，代码、文案、本地化与贴图主要由 AI 协作者（Astra、DSH、Neon、Muse）生成；Mr.G 本人未编写代码、未绘制贴图。MIT 开源，制作名单见 CREDITS.md。
 

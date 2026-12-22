@@ -107,7 +107,7 @@ namespace MindExpansion.ASFR
                 return;
             }
 
-            Matrix4x4 invRoot = parms.matrix.ValidTRS()
+            Matrix4x4 invRoot = AsfrUnityCompat.IsValidTrs(parms.matrix)
                 ? parms.matrix.inverse
                 : Matrix4x4.identity;
 

@@ -72,7 +72,15 @@ namespace MindExpansion.ASFR
                 Thing dropped;
                 if (pawn.carryTracker != null && pawn.carryTracker.CarriedThing == s)
                 {
-                    pawn.carryTracker.TryDropCarriedThing(st.Position, ThingPlaceMode.Direct, out dropped);
+                    Building_AsfrDisplayStand.SuppressAutoBindOnReceive = true;
+                    try
+                    {
+                        pawn.carryTracker.TryDropCarriedThing(st.Position, ThingPlaceMode.Direct, out dropped);
+                    }
+                    finally
+                    {
+                        Building_AsfrDisplayStand.SuppressAutoBindOnReceive = false;
+                    }
                 }
 
                 if (s.Spawned && s.Map == st.Map && s.Position == st.Position)
@@ -111,6 +119,11 @@ namespace MindExpansion.ASFR
 
         public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
+            if (pawn == null || pawn.RaceProps == null || pawn.RaceProps.IsMechanoid)
+            {
+                return null;
+            }
+
             Building_AsfrDisplayStand stand = t as Building_AsfrDisplayStand;
             if (stand == null
                 || stand.AssignedStatue == null

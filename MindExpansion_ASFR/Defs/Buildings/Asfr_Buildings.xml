@@ -20,8 +20,33 @@
     <fillPercent>0.25</fillPercent>
     <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
+    <surfaceType>Item</surfaceType>
     <designationCategory>Furniture</designationCategory>
     <uiOrder>2450</uiOrder>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <building>
+      <maxItemsInCell>1</maxItemsInCell>
+      <ignoreStoredThingsBeauty>false</ignoreStoredThingsBeauty>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <storageGroupTag>MEASFR_LivingDisplayStand</storageGroupTag>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>MEASFR_LivingStatues</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>MEASFR_LivingStatues</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <WorkToBuild>900</WorkToBuild>

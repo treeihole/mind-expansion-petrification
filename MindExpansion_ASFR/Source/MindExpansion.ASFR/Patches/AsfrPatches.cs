@@ -943,4 +943,40 @@ namespace MindExpansion.ASFR
             }
         }
     }
+
+    /// <summary>
+    /// Plan B safety net for display-stand storage: skips automatic hauling (!forced) of a
+    /// living statue registered on a display stand unless a strictly higher-priority storage
+    /// (above Important, e.g. Critical) is available. Manual haul commands (forced=true) are
+    /// always preserved.
+    /// </summary>
+    [HarmonyPatch(typeof(HaulAIUtility), nameof(HaulAIUtility.PawnCanAutomaticallyHaulFast))]
+    internal static class Patch_AsfrDisplayStandAutoHaulGuard
+    {
+        [HarmonyPostfix]
+        private static void Postfix(Pawn p, Thing t, bool forced, ref bool __result)
+        {
+            if (!__result || forced)
+            {
+                return;
+            }
+
+            Thing_AsfrLivingStatue statue = t as Thing_AsfrLivingStatue;
+            if (statue == null)
+            {
+                return;
+            }
+
+            Building_AsfrDisplayStand stand;
+            if (!Building_AsfrDisplayStand.TryGetStandForStatue(statue, out stand) || stand == null)
+            {
+                return;
+            }
+
+            if (!Building_AsfrDisplayStand.HasStrictlyHigherPriorityStorageFor(statue, stand, p))
+            {
+                __result = false;
+            }
+        }
+    }
 }

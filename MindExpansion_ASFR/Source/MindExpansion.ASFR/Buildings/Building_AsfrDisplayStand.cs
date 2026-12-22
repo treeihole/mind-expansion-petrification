@@ -10,11 +10,14 @@ namespace MindExpansion.ASFR
 {
     /// <summary>
     /// Indoor display pedestal for a materialized Thing_AsfrLivingStatue.
+    /// Inherits Building_Storage (fixed filter = MEASFR_LivingStatues, default priority = Important)
+    /// so mounted living statues stay in valid Important storage instead of being hauled back to
+    /// ordinary stockpiles, while still allowing Critical stockpiles or manual haul orders.
     /// Acts purely as a display location (via Scribe_References, NEVER holding a second Pawn).
     /// Retains legacy Scribe_References fields for assignedPawn/displayedPawn purely so
     /// pre-materialization M3 saves migrate cleanly onto the exact same stand without loss.
     /// </summary>
-    public class Building_AsfrDisplayStand : Building
+    public class Building_AsfrDisplayStand : Building_Storage, ISlotGroupParent
     {
         private const int DwellSampleIntervalTicks = 60;
         private const int DwellRequiredSamples = 3; // 180 continuous ticks in same room with LOS
@@ -28,6 +31,8 @@ namespace MindExpansion.ASFR
 
         private static readonly Dictionary<Map, List<Building_AsfrDisplayStand>> StandsByMap =
             new Dictionary<Map, List<Building_AsfrDisplayStand>>();
+
+        internal static bool SuppressAutoBindOnReceive;
 
         private static Texture2D cachedAssignIcon;
         private static Texture2D cachedWipeIcon;
@@ -195,6 +200,128 @@ namespace MindExpansion.ASFR
             }
 
             return new List<Building_AsfrDisplayStand>();
+        }
+
+        public void EnsureStorageSettingsInitialized()
+        {
+            if (settings != null)
+            {
+                return;
+            }
+
+            settings = new StorageSettings(this);
+            if (def != null && def.building != null && def.building.defaultStorageSettings != null)
+            {
+                settings.CopyFrom(def.building.defaultStorageSettings);
+            }
+            else
+            {
+                settings.Priority = StoragePriority.Important;
+                ThingCategoryDef cat = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("MEASFR_LivingStatues");
+                if (cat != null)
+                {
+                    settings.filter.SetDisallowAll();
+                    settings.filter.SetAllow(cat, true);
+                }
+            }
+        }
+
+        public new bool Accepts(Thing t)
+        {
+            EnsureStorageSettingsInitialized();
+            Thing_AsfrLivingStatue statue = t as Thing_AsfrLivingStatue;
+            if (statue == null || !base.Accepts(t))
+            {
+                return false;
+            }
+
+            return CanAcceptStatue(statue);
+        }
+
+        public override void Notify_ReceivedThing(Thing newItem)
+        {
+            base.Notify_ReceivedThing(newItem);
+            Thing_AsfrLivingStatue statue = newItem as Thing_AsfrLivingStatue;
+            if (statue == null
+                || !Spawned
+                || Map == null
+                || SuppressAutoBindOnReceive
+                || Scribe.mode != LoadSaveMode.Inactive
+                || GravshipUtility.generatingGravship)
+            {
+                return;
+            }
+
+            if (ReferenceEquals(displayedStatue, statue))
+            {
+                ActiveStandByStatue[statue] = this;
+                return;
+            }
+
+            if (!HasDisplayedAny && CanAcceptStatue(statue))
+            {
+                BindDisplayedStatue(statue);
+            }
+        }
+
+        public override void Notify_LostThing(Thing newItem)
+        {
+            base.Notify_LostThing(newItem);
+            if (GravshipUtility.generatingGravship || Scribe.mode != LoadSaveMode.Inactive)
+            {
+                return;
+            }
+
+            Thing_AsfrLivingStatue statue = newItem as Thing_AsfrLivingStatue;
+            if (statue != null && ReferenceEquals(displayedStatue, statue))
+            {
+                ReleaseDisplayedStatue();
+            }
+        }
+
+        /// <summary>
+        /// Safety net (Plan B): returns true only when a strictly higher-priority storage
+        /// (above max(stand priority, Important), e.g. Critical) is available to pull the
+        /// mounted statue off this stand automatically.
+        /// </summary>
+        internal static bool HasStrictlyHigherPriorityStorageFor(
+            Thing_AsfrLivingStatue statue,
+            Building_AsfrDisplayStand stand,
+            Pawn hauler)
+        {
+            if (statue == null
+                || stand == null
+                || !statue.Spawned
+                || statue.Map == null
+                || hauler == null)
+            {
+                return false;
+            }
+
+            stand.EnsureStorageSettingsInitialized();
+            StorageSettings standSettings = stand.GetStoreSettings();
+            StoragePriority standPriority = standSettings != null
+                ? standSettings.Priority
+                : StoragePriority.Important;
+            StoragePriority effectiveFloor = standPriority > StoragePriority.Important
+                ? standPriority
+                : StoragePriority.Important;
+            if (effectiveFloor >= StoragePriority.Critical)
+            {
+                return false;
+            }
+
+            IntVec3 foundCell;
+            IHaulDestination foundDest;
+            return StoreUtility.TryFindBestBetterStorageFor(
+                statue,
+                hauler,
+                statue.Map,
+                effectiveFloor,
+                hauler.Faction,
+                out foundCell,
+                out foundDest,
+                false);
         }
 
         public bool CanAcceptStatue(Thing_AsfrLivingStatue statue)
@@ -439,6 +566,7 @@ namespace MindExpansion.ASFR
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                EnsureStorageSettingsInitialized();
                 if (dwellVisits == null)
                 {
                     dwellVisits = new AsfrDwellVisitTracker();
@@ -473,6 +601,7 @@ namespace MindExpansion.ASFR
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
+            EnsureStorageSettingsInitialized();
             if (def != null && !def.rotatable && Rotation != Rot4.North)
             {
                 Rotation = Rot4.North;
@@ -518,10 +647,14 @@ namespace MindExpansion.ASFR
         {
             Map oldMap = Map;
             IntVec3 oldPos = Position;
-            ReleaseDisplayedStatue();
-            ReleaseDisplayedPawn();
-            assignedStatue = null;
-            assignedPawn = null;
+            bool preserveForMapSwap = mode == DestroyMode.WillReplace || GravshipUtility.generatingGravship;
+            if (!preserveForMapSwap)
+            {
+                ReleaseDisplayedStatue();
+                ReleaseDisplayedPawn();
+                assignedStatue = null;
+                assignedPawn = null;
+            }
             if (oldMap != null)
             {
                 List<Building_AsfrDisplayStand> list;

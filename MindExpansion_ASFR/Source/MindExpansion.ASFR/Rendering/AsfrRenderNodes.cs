@@ -484,7 +484,7 @@ namespace MindExpansion.ASFR
         public override Quaternion RotationFor(PawnRenderNode node, PawnDrawParms parms)
         {
             Quaternion rotation = base.RotationFor(node, parms);
-            if (parms.posture != PawnPosture.Standing && parms.matrix.ValidTRS())
+            if (parms.posture != PawnPosture.Standing && AsfrUnityCompat.IsValidTrs(parms.matrix))
             {
                 return Quaternion.Inverse(parms.matrix.rotation) * rotation;
             }
@@ -499,7 +499,7 @@ namespace MindExpansion.ASFR
             {
                 offset.z -= 0.36f;
             }
-            else if (parms.matrix.ValidTRS())
+            else if (AsfrUnityCompat.IsValidTrs(parms.matrix))
             {
                 offset += Quaternion.Inverse(parms.matrix.rotation)
                     * new Vector3(0f, 0f, -0.06f);
@@ -1536,7 +1536,7 @@ namespace MindExpansion.ASFR
             texture.name = "ASFR_Pattern_" + key;
             texture.wrapMode = TextureWrapMode.Repeat;
             texture.filterMode = FilterMode.Bilinear;
-            texture.hideFlags = HideFlags.HideAndDontSave;
+            AsfrUnityCompat.MarkHideAndDontSave(texture);
             texture.SetPixels(pixels);
             texture.Apply(false, false);
             return texture;
@@ -1593,7 +1593,7 @@ namespace MindExpansion.ASFR
             texture.name = "ASFR_Pedestal_" + key;
             texture.wrapMode = TextureWrapMode.Clamp;
             texture.filterMode = FilterMode.Bilinear;
-            texture.hideFlags = HideFlags.HideAndDontSave;
+            AsfrUnityCompat.MarkHideAndDontSave(texture);
             texture.SetPixels(pixels);
             texture.Apply(false, false);
             return texture;
@@ -1703,7 +1703,7 @@ namespace MindExpansion.ASFR
             texture.name = frontView ? "ASFR_GlassesGlint_Front" : "ASFR_GlassesGlint_Side";
             texture.wrapMode = TextureWrapMode.Clamp;
             texture.filterMode = FilterMode.Bilinear;
-            texture.hideFlags = HideFlags.HideAndDontSave;
+            AsfrUnityCompat.MarkHideAndDontSave(texture);
             texture.SetPixels(pixels);
             texture.Apply(false, false);
             return texture;
@@ -2163,11 +2163,11 @@ namespace MindExpansion.ASFR
             Mesh cropped = new Mesh
             {
                 name = "ASFR_BodyCrop_" + percent,
-                hideFlags = HideFlags.HideAndDontSave,
                 vertices = vertices,
                 uv = uvs,
                 triangles = triangles
             };
+            AsfrUnityCompat.MarkHideAndDontSave(cropped);
             cropped.RecalculateBounds();
             cropped.RecalculateNormals();
             return cropped;

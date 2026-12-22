@@ -19,6 +19,7 @@ namespace MindExpansion.ASFR.Smoke
         private const int SelectionTimeoutTicks = 600;
         private const int RenderFrames = 8;
         private const float CameraRootSize = 4f;
+        private const float CameraPlusTargetOrthoSize = 4.5f;
         private const float OverallTimeoutSeconds = 180f;
         private const float ScreenshotTimeoutSeconds = 15f;
         private const float FileStableSeconds = 0.20f;
@@ -154,6 +155,21 @@ namespace MindExpansion.ASFR.Smoke
         private static Rot4 savedRotation;
         private static bool rotationSaved;
 
+        private static bool cameraReflectResolved;
+        private static FieldInfo camRootPosField;
+        private static FieldInfo camRootSizeField;
+        private static FieldInfo camDesiredSizeField;
+        private static FieldInfo camVelocityField;
+        private static FieldInfo camDesiredDollyField;
+        private static FieldInfo camDesiredDollyRawField;
+        private static MethodInfo camApplyPosMethod;
+        private static bool cameraPlusDetected;
+        private static FieldInfo camPlusSettingsField;
+        private static FieldInfo camPlusZoomToMouseField;
+        private static MethodInfo camPlusLerpRootSizeMethod;
+        private static bool camPlusZoomToMouseOverridden;
+        private static bool camPlusOriginalZoomToMouse;
+
         private enum Phase
         {
             Select,
@@ -270,6 +286,11 @@ namespace MindExpansion.ASFR.Smoke
 
                 if (phase == Phase.WaitingFrames)
                 {
+                    if (pawn != null && pawn.Spawned && pawn.Map != null)
+                    {
+                        LockCameraOnPawn(Find.CameraDriver, pawn);
+                    }
+
                     framesRemaining--;
                     if (framesRemaining <= 0)
                     {
@@ -905,10 +926,210 @@ namespace MindExpansion.ASFR.Smoke
                 return;
             }
 
-            driver.SetRootPosAndSize(pawn.DrawPos, CameraRootSize);
+            float lockedRootSize = LockCameraOnPawn(driver, pawn);
             framesRemaining = RenderFrames;
             phase = Phase.WaitingFrames;
-            Info("shot=" + Num(shotIndex) + " camera=ready frames=" + RenderFrames);
+            Info("shot=" + Num(shotIndex)
+                + " camera=ready frames=" + RenderFrames
+                + " cameraPlus=" + cameraPlusDetected
+                + " rootSize=" + F(lockedRootSize));
+        }
+
+        private static void EnsureCameraReflection()
+        {
+            if (cameraReflectResolved)
+            {
+                return;
+            }
+
+            cameraReflectResolved = true;
+            const BindingFlags instFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            Type cdType = typeof(CameraDriver);
+            camRootPosField = cdType.GetField("rootPos", instFlags);
+            camRootSizeField = cdType.GetField("rootSize", instFlags);
+            camDesiredSizeField = cdType.GetField("desiredSize", instFlags);
+            camVelocityField = cdType.GetField("velocity", instFlags);
+            camDesiredDollyField = cdType.GetField("desiredDolly", instFlags);
+            camDesiredDollyRawField = cdType.GetField("desiredDollyRaw", instFlags);
+            camApplyPosMethod = cdType.GetMethod("ApplyPositionToGameObject", instFlags);
+
+            Type camPlusMain = GenTypes.GetTypeInAnyAssembly("CameraPlus.CameraPlusMain");
+            Type camPlusTools = GenTypes.GetTypeInAnyAssembly("CameraPlus.Tools");
+            if (camPlusMain != null && camPlusTools != null)
+            {
+                camPlusSettingsField = camPlusMain.GetField(
+                    "Settings",
+                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                camPlusLerpRootSizeMethod = camPlusTools.GetMethod(
+                    "LerpRootSize",
+                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic,
+                    null,
+                    new[] { typeof(float) },
+                    null);
+                if (camPlusSettingsField != null)
+                {
+                    object settingsObj = camPlusSettingsField.GetValue(null);
+                    if (settingsObj != null)
+                    {
+                        camPlusZoomToMouseField = settingsObj.GetType().GetField(
+                            "zoomToMouse",
+                            instFlags);
+                    }
+                }
+
+                cameraPlusDetected = camPlusLerpRootSizeMethod != null;
+            }
+        }
+
+        private static void SuppressCameraPlusZoomToMouse()
+        {
+            if (!cameraPlusDetected || camPlusZoomToMouseOverridden
+                || camPlusSettingsField == null || camPlusZoomToMouseField == null)
+            {
+                return;
+            }
+
+            try
+            {
+                object settingsObj = camPlusSettingsField.GetValue(null);
+                if (settingsObj != null)
+                {
+                    camPlusOriginalZoomToMouse = (bool)camPlusZoomToMouseField.GetValue(settingsObj);
+                    camPlusZoomToMouseField.SetValue(settingsObj, false);
+                    camPlusZoomToMouseOverridden = true;
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static void RestoreCameraPlusSettings()
+        {
+            if (!camPlusZoomToMouseOverridden
+                || camPlusSettingsField == null || camPlusZoomToMouseField == null)
+            {
+                return;
+            }
+
+            try
+            {
+                object settingsObj = camPlusSettingsField.GetValue(null);
+                if (settingsObj != null)
+                {
+                    camPlusZoomToMouseField.SetValue(settingsObj, camPlusOriginalZoomToMouse);
+                }
+            }
+            catch
+            {
+            }
+            finally
+            {
+                camPlusZoomToMouseOverridden = false;
+            }
+        }
+
+        private static float ResolveTargetRootSize(CameraDriver driver)
+        {
+            float minSize = 11f;
+            float maxSize = 60f;
+            if (driver != null && driver.config != null)
+            {
+                minSize = driver.config.sizeRange.min;
+                maxSize = driver.config.sizeRange.max;
+            }
+
+            if (!cameraPlusDetected || camPlusLerpRootSizeMethod == null)
+            {
+                return Mathf.Clamp(CameraRootSize, minSize, maxSize);
+            }
+
+            // Binary-search rootSize inside vanilla sizeRange so CameraPlus.Tools.LerpRootSize(rootSize)
+            // lands on CameraPlusTargetOrthoSize without triggering vanilla clamping or zoomToMouse drift.
+            try
+            {
+                float lo = minSize;
+                float hi = maxSize;
+                for (int i = 0; i < 20; i++)
+                {
+                    float mid = (lo + hi) * 0.5f;
+                    float ortho = (float)camPlusLerpRootSizeMethod.Invoke(null, new object[] { mid });
+                    if (ortho < CameraPlusTargetOrthoSize)
+                    {
+                        lo = mid;
+                    }
+                    else
+                    {
+                        hi = mid;
+                    }
+                }
+
+                return (lo + hi) * 0.5f;
+            }
+            catch
+            {
+                return Mathf.Clamp(16f, minSize, maxSize);
+            }
+        }
+
+        private static float LockCameraOnPawn(CameraDriver driver, Pawn target)
+        {
+            EnsureCameraReflection();
+            SuppressCameraPlusZoomToMouse();
+            float targetRootSize = ResolveTargetRootSize(driver);
+            if (driver == null || target == null)
+            {
+                return targetRootSize;
+            }
+
+            Vector3 drawPos = target.DrawPos;
+            driver.SetRootPosAndSize(drawPos, targetRootSize);
+
+            // Force rootPos/rootSize/desiredSize synchronously and clear velocity/dolly so
+            // CameraDriver.Update and Camera+ never pan or zoom-to-mouse away from the pawn.
+            if (camRootPosField != null)
+            {
+                Vector3 cur = (Vector3)camRootPosField.GetValue(driver);
+                camRootPosField.SetValue(driver, new Vector3(drawPos.x, cur.y, drawPos.z));
+            }
+
+            if (camRootSizeField != null)
+            {
+                camRootSizeField.SetValue(driver, targetRootSize);
+            }
+
+            if (camDesiredSizeField != null)
+            {
+                camDesiredSizeField.SetValue(driver, targetRootSize);
+            }
+
+            if (camVelocityField != null)
+            {
+                camVelocityField.SetValue(driver, Vector3.zero);
+            }
+
+            if (camDesiredDollyField != null)
+            {
+                camDesiredDollyField.SetValue(driver, Vector2.zero);
+            }
+
+            if (camDesiredDollyRawField != null)
+            {
+                camDesiredDollyRawField.SetValue(driver, Vector2.zero);
+            }
+
+            if (camApplyPosMethod != null)
+            {
+                try
+                {
+                    camApplyPosMethod.Invoke(driver, null);
+                }
+                catch
+                {
+                }
+            }
+
+            return targetRootSize;
         }
 
         private static void RequestScreenshot()
@@ -922,6 +1143,26 @@ namespace MindExpansion.ASFR.Smoke
             {
                 Fail("overwrite", "file already exists: " + currentFile);
                 return;
+            }
+
+            float lockedRootSize = LockCameraOnPawn(Find.CameraDriver, pawn);
+            Camera cam = Find.Camera;
+            if (cam != null)
+            {
+                Vector3 sp = cam.WorldToScreenPoint(pawn.DrawPos);
+                float cx = Screen.width * 0.5f;
+                float cy = Screen.height * 0.5f;
+                float dx = sp.x - cx;
+                float dy = sp.y - cy;
+                Info("shot=" + Num(shotIndex)
+                    + " cameraLock cameraPlus=" + cameraPlusDetected
+                    + " rootSize=" + F(lockedRootSize)
+                    + " orthoSize=" + F(cam.orthographicSize)
+                    + " pawnDrawPos=(" + F(pawn.DrawPos.x) + "," + F(pawn.DrawPos.z) + ")"
+                    + " camPos=(" + F(cam.transform.position.x) + "," + F(cam.transform.position.z) + ")"
+                    + " screenPos=(" + F(sp.x) + "," + F(sp.y) + ")"
+                    + " center=(" + F(cx) + "," + F(cy) + ")"
+                    + " offsetPx=(" + F(dx) + "," + F(dy) + ")");
             }
 
             ScreenCapture.CaptureScreenshot(currentFile);
@@ -1525,6 +1766,7 @@ namespace MindExpansion.ASFR.Smoke
             finished = true;
             Active = false;
             phase = Phase.Done;
+            RestoreCameraPlusSettings();
             Info("shots=" + successCount + "/" + Files.Length
                 + " dir=" + (screenshotDir ?? "(none)")
                 + " failed=" + failed

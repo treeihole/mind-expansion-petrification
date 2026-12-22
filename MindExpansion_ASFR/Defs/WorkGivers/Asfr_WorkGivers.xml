@@ -21,6 +21,7 @@
     <giverClass>MindExpansion.ASFR.WorkGiver_CarrySealedToStand</giverClass>
     <workType>Hauling</workType>
     <priorityInType>95</priorityInType>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
     <verb>MEASFR_WorkGiver_CarryToStand_Verb</verb>
     <gerund>MEASFR_WorkGiver_CarryToStand_Gerund</gerund>
     <scanThings>true</scanThings>
@@ -81,6 +82,7 @@
     <giverClass>MindExpansion.ASFR.WorkGiver_CarryStatueToStand</giverClass>
     <workType>Hauling</workType>
     <priorityInType>96</priorityInType>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
     <verb>MEASFR_WorkGiver_CarryStatueToStand_Verb</verb>
     <gerund>MEASFR_WorkGiver_CarryStatueToStand_Gerund</gerund>
     <scanThings>true</scanThings>

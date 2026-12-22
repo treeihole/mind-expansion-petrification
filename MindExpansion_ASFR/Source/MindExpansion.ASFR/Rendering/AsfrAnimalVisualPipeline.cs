@@ -381,11 +381,11 @@ namespace MindExpansion.ASFR
             Mesh cropped = new Mesh
             {
                 name = "ASFR_AnimalCrop_" + percent,
-                hideFlags = HideFlags.HideAndDontSave,
                 vertices = vertices,
                 uv = uvs,
                 triangles = triangles
             };
+            AsfrUnityCompat.MarkHideAndDontSave(cropped);
             cropped.RecalculateBounds();
             cropped.RecalculateNormals();
             return cropped;
@@ -591,7 +591,7 @@ namespace MindExpansion.ASFR
             tex.name = "ASFR_Sculpted_" + (sourceName ?? "Animal");
             tex.wrapMode = TextureWrapMode.Clamp;
             tex.filterMode = FilterMode.Bilinear;
-            tex.hideFlags = HideFlags.HideAndDontSave;
+            AsfrUnityCompat.MarkHideAndDontSave(tex);
             tex.SetPixels(dst);
             tex.Apply(false, true);
             return tex;

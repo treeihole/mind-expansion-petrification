@@ -548,11 +548,11 @@ namespace MindExpansion.ASFR
             Mesh cropped = new Mesh
             {
                 name = "ASFR_RingScanCrop_" + step + "_of_" + QuantizedSteps,
-                hideFlags = HideFlags.HideAndDontSave,
                 vertices = vertices,
                 uv = uvs,
                 triangles = triangles
             };
+            AsfrUnityCompat.MarkHideAndDontSave(cropped);
             cropped.RecalculateBounds();
             cropped.RecalculateNormals();
             return cropped;

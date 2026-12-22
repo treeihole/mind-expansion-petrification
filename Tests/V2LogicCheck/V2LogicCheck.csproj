@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\MindExpansion_ASFR\Source\MindExpansion.ASFR\Hediffs\AsfrV2CurveRules.cs" Link="AsfrV2CurveRules.cs" />
+    <Compile Include="..\..\MindExpansion_ASFR\Source\MindExpansion.ASFR\Hediffs\AsfrTempPetrificationRules.cs" Link="AsfrTempPetrificationRules.cs" />
+    <Compile Include="..\..\MindExpansion_ASFR\Source\MindExpansion.ASFR\Animals\AsfrAnimalPolicy.cs" Link="AsfrAnimalPolicy.cs" />
+  </ItemGroup>
+</Project>

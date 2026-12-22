@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_TemporaryPetrification.label>一時硬直</MEASFR_TemporaryPetrification.label>
+  <MEASFR_TemporaryPetrification.description>硬直手榴弾の粉塵を吸い込んだり浴びたりすると四肢が重くこわばり、動作と会話が鈍って痛みも感じにくくなるが、意識ははっきり保たれる。何度も粉塵を浴びると硬直が深まって立っていられなくなるものの、そう長くは続かず、しばらくすれば自然に消えていく。\n\nこの一時的なこわばりだけで人を彫像へ封入することはできず、すでに始まっている材質固化を上書きすることもない。</MEASFR_TemporaryPetrification.description>
+</LanguageData>

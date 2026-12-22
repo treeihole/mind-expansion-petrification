@@ -1,0 +1,15 @@
+.vs/
+.idea/
+bin/
+obj/
+.packages/
+.dotnet/
+Tests/**/1.6/Assemblies/
+*.rws
+*.rws.old
+*.user
+*.suo
+*.DotSettings.user
+*.pdb
+*.dll
+*.log

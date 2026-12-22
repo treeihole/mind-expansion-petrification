@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MEASFR_ProvokePetrifyingFlora</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_ProvokePetrifyingFlora</driverClass>
+    <reportString>MEASFR_Job_ProvokeFlora</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_CarryToDisplayStand</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_CarrySealedToStand</driverClass>
+    <reportString>MEASFR_Job_CarryToStand</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_AdmireSealedPawn</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_AdmireSealedPawn</driverClass>
+    <reportString>MEASFR_Job_AdmireSealed</reportString>
+    <joyDuration>180</joyDuration>
+    <joyMaxParticipants>2</joyMaxParticipants>
+    <joyGainRate>1.0</joyGainRate>
+    <joyKind>Meditative</joyKind>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_WipeSealedPawn</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_WipeSealedPawn</driverClass>
+    <reportString>MEASFR_Job_WipeSealed</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_TouchLivingStatue</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_TouchLivingStatue</driverClass>
+    <reportString>MEASFR_Job_TouchStatue</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_UnsealStatue</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_UnsealStatue</driverClass>
+    <reportString>MEASFR_Job_UnsealStatue</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_RepairStatue</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_AsfrRepairStatue</driverClass>
+    <reportString>MEASFR_Job_RepairStatue</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_AdministerAnimalCatalyst</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_AdministerAnimalCatalyst</driverClass>
+    <reportString>MEASFR_Job_AdministerAnimalCatalyst</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_CarryStatueToStand</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_CarryStatueToStand</driverClass>
+    <reportString>MEASFR_Job_CarryStatueToStand</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_ReclaimStatue</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_ReclaimStatue</driverClass>
+    <reportString>MEASFR_Job_ReclaimStatue</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_WhisperToLivingStatue</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_WhisperToLivingStatue</driverClass>
+    <reportString>MEASFR_Job_WhisperStatue</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MEASFR_UseSolidificationRing</defName>
+    <driverClass>MindExpansion.ASFR.JobDriver_UseSolidificationRing</driverClass>
+    <reportString>MEASFR_Job_UseSolidificationRing</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+</Defs>

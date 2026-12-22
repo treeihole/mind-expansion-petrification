@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef Name="MEASFR_CatalystCrudeRecipeBase" Abstract="True">
+    <label>MEASFR_Recipe_Catalyst_Label</label>
+    <description>MEASFR_Recipe_Catalyst_Desc</description>
+    <jobString>MEASFR_Recipe_Catalyst_Job</jobString>
+    <workAmount>2200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredientValueGetterClass>MindExpansion.ASFR.IngredientValueGetter_ExactCount</ingredientValueGetterClass>
+  </RecipeDef>
+
+  <RecipeDef Name="MEASFR_CatalystRefinedRecipeBase" Abstract="True">
+    <label>MEASFR_Recipe_CatalystRefined_Label</label>
+    <description>MEASFR_Recipe_CatalystRefined_Desc</description>
+    <jobString>MEASFR_Recipe_CatalystRefined_Job</jobString>
+    <workAmount>3600</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <researchPrerequisite>DrugProduction</researchPrerequisite>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredientValueGetterClass>MindExpansion.ASFR.IngredientValueGetter_ExactCount</ingredientValueGetterClass>
+  </RecipeDef>
+
+  <!--
+    M3.1 general catalyst recipes. The placeholder product is replaced with the
+    actual material-specific vial by Patch_AsfrGeneralCatalystRecipeProducts
+    from the consumed ingredient Things (never from dominantIngredient).
+    Legacy per-material recipes below keep their DefNames and products for old
+    bills, but have empty recipeUsers so they stay out of bench menus.
+  -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_General</defName>
+    <label>MEASFR_Recipe_CatalystGeneral_Label</label>
+    <description>MEASFR_Recipe_CatalystGeneral_Desc</description>
+    <jobString>MEASFR_Recipe_CatalystGeneral_Job</jobString>
+    <workerCounterClass>MindExpansion.ASFR.RecipeWorkerCounter_AsfrCatalyst</workerCounterClass>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>BlocksMarble</li>
+            <li>Gold</li>
+            <li>BlocksGranite</li>
+            <li>BlocksLimestone</li>
+            <li>BlocksSandstone</li>
+            <li>BlocksSlate</li>
+            <li>Steel</li>
+            <li>Plasteel</li>
+            <li>Silver</li>
+            <li>Jade</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_PetrifyingResin</li>
+        <li>BlocksMarble</li>
+        <li>Gold</li>
+        <li>BlocksGranite</li>
+        <li>BlocksLimestone</li>
+        <li>BlocksSandstone</li>
+        <li>BlocksSlate</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>Silver</li>
+        <li>Jade</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_PetrifyingResin</li>
+        <li>BlocksMarble</li>
+        <li>Gold</li>
+        <li>BlocksGranite</li>
+        <li>BlocksLimestone</li>
+        <li>BlocksSandstone</li>
+        <li>BlocksSlate</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>Silver</li>
+        <li>Jade</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products><MEASFR_CatalystVial>1</MEASFR_CatalystVial></products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_General</defName>
+    <label>MEASFR_Recipe_CatalystRefinedGeneral_Label</label>
+    <description>MEASFR_Recipe_CatalystRefinedGeneral_Desc</description>
+    <jobString>MEASFR_Recipe_CatalystRefinedGeneral_Job</jobString>
+    <workerCounterClass>MindExpansion.ASFR.RecipeWorkerCounter_AsfrCatalyst</workerCounterClass>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>BlocksMarble</li>
+            <li>Gold</li>
+            <li>BlocksGranite</li>
+            <li>BlocksLimestone</li>
+            <li>BlocksSandstone</li>
+            <li>BlocksSlate</li>
+            <li>Steel</li>
+            <li>Plasteel</li>
+            <li>Silver</li>
+            <li>Jade</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_PetrifyingResin</li>
+        <li>Neutroamine</li>
+        <li>BlocksMarble</li>
+        <li>Gold</li>
+        <li>BlocksGranite</li>
+        <li>BlocksLimestone</li>
+        <li>BlocksSandstone</li>
+        <li>BlocksSlate</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>Silver</li>
+        <li>Jade</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_PetrifyingResin</li>
+        <li>Neutroamine</li>
+        <li>BlocksMarble</li>
+        <li>Gold</li>
+        <li>BlocksGranite</li>
+        <li>BlocksLimestone</li>
+        <li>BlocksSandstone</li>
+        <li>BlocksSlate</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>Silver</li>
+        <li>Jade</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products><MEASFR_CatalystVial>3</MEASFR_CatalystVial></products>
+  </RecipeDef>
+
+  <!-- 1. Marble (retains legacy DefNames MEASFR_CatalystVialRecipe / RefinedRecipe) -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>BlocksMarble</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>BlocksMarble</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial>1</MEASFR_CatalystVial></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>BlocksMarble</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>BlocksMarble</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial>3</MEASFR_CatalystVial></products>
+  </RecipeDef>
+
+  <!-- 2. Gold -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Gold</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Gold>1</MEASFR_CatalystVial_Gold></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Gold</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Gold>3</MEASFR_CatalystVial_Gold></products>
+  </RecipeDef>
+
+  <!-- 3. Granite -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Granite</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>BlocksGranite</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>BlocksGranite</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Granite>1</MEASFR_CatalystVial_Granite></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Granite</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>BlocksGranite</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>BlocksGranite</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Granite>3</MEASFR_CatalystVial_Granite></products>
+  </RecipeDef>
+
+  <!-- 4. Limestone -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Limestone</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>BlocksLimestone</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>BlocksLimestone</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Limestone>1</MEASFR_CatalystVial_Limestone></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Limestone</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>BlocksLimestone</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>BlocksLimestone</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Limestone>3</MEASFR_CatalystVial_Limestone></products>
+  </RecipeDef>
+
+  <!-- 5. Sandstone -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Sandstone</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>BlocksSandstone</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>BlocksSandstone</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Sandstone>1</MEASFR_CatalystVial_Sandstone></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Sandstone</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>BlocksSandstone</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>BlocksSandstone</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Sandstone>3</MEASFR_CatalystVial_Sandstone></products>
+  </RecipeDef>
+
+  <!-- 6. Slate -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Slate</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>BlocksSlate</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>BlocksSlate</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Slate>1</MEASFR_CatalystVial_Slate></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Slate</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>BlocksSlate</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>BlocksSlate</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Slate>3</MEASFR_CatalystVial_Slate></products>
+  </RecipeDef>
+
+  <!-- 7. Steel -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Steel</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Steel>1</MEASFR_CatalystVial_Steel></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Steel</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Steel>3</MEASFR_CatalystVial_Steel></products>
+  </RecipeDef>
+
+  <!-- 8. Plasteel -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Plasteel</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Plasteel</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Plasteel>1</MEASFR_CatalystVial_Plasteel></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Plasteel</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>Plasteel</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Plasteel>3</MEASFR_CatalystVial_Plasteel></products>
+  </RecipeDef>
+
+  <!-- 9. Silver -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Silver</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Silver>1</MEASFR_CatalystVial_Silver></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Silver</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Silver>3</MEASFR_CatalystVial_Silver></products>
+  </RecipeDef>
+
+  <!-- 10. Jade -->
+  <RecipeDef ParentName="MEASFR_CatalystCrudeRecipeBase">
+    <defName>MEASFR_CatalystVialRecipe_Jade</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Jade</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Jade>1</MEASFR_CatalystVial_Jade></products>
+  </RecipeDef>
+  <RecipeDef ParentName="MEASFR_CatalystRefinedRecipeBase">
+    <defName>MEASFR_CatalystVialRefinedRecipe_Jade</defName>
+    <recipeUsers />
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_PetrifyingResin</li><li>Neutroamine</li><li>Jade</li></thingDefs></fixedIngredientFilter>
+    <products><MEASFR_CatalystVial_Jade>3</MEASFR_CatalystVial_Jade></products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>MEASFR_ResonanceAntidoteRecipe</defName>
+    <label>MEASFR_Recipe_Antidote_Label</label>
+    <description>MEASFR_Recipe_Antidote_Desc</description>
+    <jobString>MEASFR_Recipe_Antidote_Job</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <researchPrerequisite>MEASFR_ResonanceDeSolidification</researchPrerequisite>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineUltratech</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>20</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MedicineUltratech</li>
+        <li>ComponentSpacer</li>
+        <li>Neutroamine</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MEASFR_ResonanceAntidote>1</MEASFR_ResonanceAntidote>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>MEASFR_AdministerResonanceAntidote</defName>
+    <label>MEASFR_Recipe_Surgery_Label</label>
+    <description>MEASFR_Recipe_Surgery_Desc</description>
+    <workerClass>MindExpansion.ASFR.Recipe_AdministerAsfrAntidote</workerClass>
+    <jobString>MEASFR_Recipe_Surgery_Job</jobString>
+    <workAmount>1200</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <isViolation>false</isViolation>
+    <anesthetize>false</anesthetize>
+    <surgerySuccessChanceFactor>2</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <!-- R7 v2: the finished injector is usable without research. Research still
+         gates MEASFR_ResonanceAntidoteRecipe manufacturing only. -->
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_ResonanceAntidote</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_ResonanceAntidote</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!--
+    M3 small item: single-material (marble) petrifying grenade prototype.
+    Crafted at the Machining Table after the vanilla Machining research.
+    Trial cost: 6 Petrifying Resin + 1 marble catalyst vial + 10 Steel + 8 Chemfuel.
+  -->
+  <RecipeDef>
+    <defName>MEASFR_PetrifyingGrenadeRecipe</defName>
+    <label>MEASFR_Recipe_Grenade_Label</label>
+    <description>MEASFR_Recipe_Grenade_Desc</description>
+    <jobString>MEASFR_Recipe_Grenade_Job</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <researchPrerequisite>Machining</researchPrerequisite>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <ingredients>
+      <li><filter><thingDefs><li>MEASFR_PetrifyingResin</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>MEASFR_CatalystVial</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>8</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_PetrifyingResin</li>
+        <li>MEASFR_CatalystVial</li>
+        <li>Steel</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>MEASFR_PetrifyingResin</li>
+        <li>MEASFR_CatalystVial</li>
+        <li>Steel</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <MEASFR_PetrifyingGrenade>1</MEASFR_PetrifyingGrenade>
+    </products>
+  </RecipeDef>
+</Defs>

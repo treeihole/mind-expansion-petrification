@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <!-- Pass -p:RimWorldDir=<RimWorld 1.6 root> (or -p:RimWorldManagedDir=<...\Managed>).
+         No machine-local path is baked into the repository. -->
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)'=='' and '$(RimWorldDir)'!=''">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MindExpansion.Core">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\..\mind-expansion-core\MindExpansion_Core\1.6\Assemblies\MindExpansion.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MindExpansion.ASFR">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\MindExpansion_ASFR\1.6\Assemblies\MindExpansion.ASFR.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RimWorldManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

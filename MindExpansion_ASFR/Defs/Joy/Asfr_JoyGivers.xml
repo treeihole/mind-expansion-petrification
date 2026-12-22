@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JoyGiverDef>
+    <defName>MEASFR_AdmireDisplayStatue</defName>
+    <giverClass>MindExpansion.ASFR.JoyGiver_AdmireAsfrStatue</giverClass>
+    <baseChance>1.5</baseChance>
+    <jobDef>MEASFR_AdmireSealedPawn</jobDef>
+    <joyKind>Meditative</joyKind>
+    <canDoWhileInBed>false</canDoWhileInBed>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+</Defs>

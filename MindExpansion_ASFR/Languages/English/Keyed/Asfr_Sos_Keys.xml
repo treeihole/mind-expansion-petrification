@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_Source_SosRefugee>SOS distress signal</MEASFR_Source_SosRefugee>
+  <MEASFR_Sos_JoinLetterLabel>A promise kept: {0}</MEASFR_Sos_JoinLetterLabel>
+  <MEASFR_Sos_JoinLetterText>The marble has finally released {0}, and {0} has kept the promise to join your colony. Lingering stiffness and any old wounds remain, and will take time to mend.</MEASFR_Sos_JoinLetterText>
+  <MEASFR_Sos_ExpiredLabel>SOS signal lost: [resolvedQuestName]</MEASFR_Sos_ExpiredLabel>
+  <MEASFR_Sos_ExpiredText>[refugee_nameDef]'s radio call has gone silent before anyone could reach [refugee_objective]. The promise to join your colony is lost with the signal. The quest [resolvedQuestName] has expired.</MEASFR_Sos_ExpiredText>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_Source_SosRefugee>遭難者の救難通信</MEASFR_Source_SosRefugee>
+  <MEASFR_Sos_JoinLetterLabel>果たされた約束：{0}</MEASFR_Sos_JoinLetterLabel>
+  <MEASFR_Sos_JoinLetterText>大理石はついに {0} を解き放ち、{0} は約束どおりあなたのコロニーへ加わった。封入の名残であるこわばりと古い傷はまだ残っており、少しずつ癒えていくのを待つ必要がある。</MEASFR_Sos_JoinLetterText>
+  <MEASFR_Sos_ExpiredLabel>救難信号途絶：[resolvedQuestName]</MEASFR_Sos_ExpiredLabel>
+  <MEASFR_Sos_ExpiredText>誰かが[refugee_objective]見つけ出す前に、[refugee_nameDef]の無線通信は途絶えてしまった。コロニーへ加わる約束も信号とともに消え去った。クエスト[resolvedQuestName]は期限切れとなった。</MEASFR_Sos_ExpiredText>
+</LanguageData>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- R7 v2 38-2 D trial: real 2x2 footprint, centered 3x3 transparent art canvas.
+       RealtimeOnly keeps the animated layered ring out of baked map-mesh idle art.
+       isAttachment=false: vanilla's single-cell wall-attachment auto-minify lookup
+       cannot understand the custom two-cell support side; production validates it. -->
+  <ThingDef ParentName="FurnitureBase">
+    <defName>MEASFR_SolidificationRing</defName>
+    <label>MEASFR_Ring_Label</label>
+    <description>MEASFR_Ring_Desc</description>
+    <thingClass>MindExpansion.ASFR.Building_AsfrSolidificationRing</thingClass>
+    <graphicData>
+      <texPath>Things/Building/MEASFR_SolidificationRing</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.0, 3.0)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/MEASFR_SolidificationRing_north</uiIconPath>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <size>(2,2)</size>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <rotatable>true</rotatable>
+    <terrainAffordanceNeeded IsNull="True" />
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <designationCategory>Joy</designationCategory>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <uiOrder>2895</uiOrder>
+    <researchPrerequisites>
+      <li>AdvancedFabrication</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>80</Steel>
+      <Plasteel>30</Plasteel>
+      <AIPersonaCore>1</AIPersonaCore>
+      <MEASFR_PetrifyingResin>100</MEASFR_PetrifyingResin>
+      <ComponentSpacer>4</ComponentSpacer>
+      <MEASFR_CatalystVial>1</MEASFR_CatalystVial>
+      <MEASFR_CatalystVial_Gold>1</MEASFR_CatalystVial_Gold>
+      <MEASFR_CatalystVial_Granite>1</MEASFR_CatalystVial_Granite>
+      <MEASFR_CatalystVial_Limestone>1</MEASFR_CatalystVial_Limestone>
+      <MEASFR_CatalystVial_Sandstone>1</MEASFR_CatalystVial_Sandstone>
+      <MEASFR_CatalystVial_Slate>1</MEASFR_CatalystVial_Slate>
+      <MEASFR_CatalystVial_Steel>1</MEASFR_CatalystVial_Steel>
+      <MEASFR_CatalystVial_Plasteel>1</MEASFR_CatalystVial_Plasteel>
+      <MEASFR_CatalystVial_Silver>1</MEASFR_CatalystVial_Silver>
+      <MEASFR_CatalystVial_Jade>1</MEASFR_CatalystVial_Jade>
+    </costList>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>24000</WorkToBuild>
+      <Mass>120</Mass>
+      <Flammability>0.15</Flammability>
+      <Beauty>20</Beauty>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>false</isAttachment>
+      <supportsWallAttachments>false</supportsWallAttachments>
+    </building>
+    <placeWorkers>
+      <li>MindExpansion.ASFR.PlaceWorker_AsfrSolidificationRing</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

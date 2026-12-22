@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    M3 small item: single-material petrifying grenade prototype (marble only).
+    Trial balance values live in the XML and in AsfrSolidificationRules:
+      stackLimit 1 (vanilla BaseWeapon single-shot capacity 1), explosion radius 2.9,
+      +0.35 severity per burst, 0 physical damage, recipe cost below.
+    Aligned with vanilla RimWorld grenade/weapon rules: an equippable ranged weapon
+    loaded with 1 throw (capacity 1); its verb expends the weapon once the throw leaves
+    the hand, and the projectile resolves the non-lethal solidification burst directly
+    without calling the vanilla explosive damage path.
+  -->
+  <ThingDef ParentName="BaseWeapon" Abstract="True" Name="MEASFR_PetrifyingGrenadeBase">
+    <weaponClasses>
+      <li>Ranged</li>
+    </weaponClasses>
+    <tickerType>Normal</tickerType>
+    <stackLimit>1</stackLimit>
+    <techLevel>Industrial</techLevel>
+    <smeltable>false</smeltable>
+    <tradeTags>
+      <li>WeaponRanged</li>
+    </tradeTags>
+    <thingCategories>
+      <li>Grenades</li>
+    </thingCategories>
+    <statBases>
+      <Mass>0.6</Mass>
+      <RangedWeapon_Cooldown>2.66</RangedWeapon_Cooldown>
+      <WorkToMake>6000</WorkToMake>
+      <MarketValue>150</MarketValue>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Equipment/MEASFR_PetrifyingGrenade/MEASFR_PetrifyingGrenade_a</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Grenade</soundInteract>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_PetrifyingGrenadeBase">
+    <defName>MEASFR_PetrifyingGrenade</defName>
+    <label>MEASFR_Item_Grenade_Label</label>
+    <description>MEASFR_Item_Grenade_Desc</description>
+    <verbs>
+      <li>
+        <label>MEASFR_Grenade_Verb_Label</label>
+        <verbClass>MindExpansion.ASFR.Verb_AsfrPetrifyingGrenade</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>MEASFR_Proj_PetrifyingGrenade</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>MEASFR_Proj_PetrifyingGrenade</defName>
+    <label>MEASFR_Proj_Grenade_Label</label>
+    <description>MEASFR_Proj_Grenade_Desc</description>
+    <thingClass>MindExpansion.ASFR.Projectile_AsfrPetrifyingGrenade</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/MEASFR_PetrifyingGrenade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <explosionRadius>2.9</explosionRadius>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>0</damageAmountBase>
+      <explosionDelay>100</explosionDelay>
+      <soundExplode>Explosion_Smoke</soundExplode>
+    </projectile>
+  </ThingDef>
+</Defs>

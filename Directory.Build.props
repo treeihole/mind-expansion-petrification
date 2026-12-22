@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <CoreAssemblyPath Condition="'$(CoreAssemblyPath)' == ''">$(MSBuildThisFileDirectory)..\mind-expansion-core\MindExpansion_Core\1.6\Assemblies\MindExpansion.Core.dll</CoreAssemblyPath>
+    <!-- Previous M3 Next baseline (Core 45c7919): 2AA6366A233E936EDF765B067D97126F1BC420D5C4346A5357E08324A7C4E3D6 -->
+    <!-- Previous B2-QA baseline (Core M3.3 B2): 7FB0671682A47D6F0155B61A435F1D84AABBBF835D5402664075E1AD41315D60 -->
+    <!-- Previous V2-Dev (0Harmony 2.2.2.0 / 1.4 ref, replaced after Stage 1 isolated Core verify Run 20261221-124324-Stage1-CoreVerify): 3671A280F305E6170D1E62690FF55163BC5B7B8E7D1DA8CF4B9AF41743984468 -->
+    <PinnedCoreSha256>8A765E74C5F7B6EE9500C88326059EE7E9129EF7AD23DCB4B14B92D7BE1F1CD8</PinnedCoreSha256>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

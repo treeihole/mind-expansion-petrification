@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Primary stone prototype & M2 legacy-compatible Marble mapped to vanilla BlocksMarble -->
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Marble</defName>
+    <label>MEASFR_Material_Marble_Label</label>
+    <description>MEASFR_Material_Marble_Desc</description>
+    <labelKey>MEASFR_Material_Marble_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Marble_Desc</descriptionKey>
+    <stuffDefName>BlocksMarble</stuffDefName>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.52, 0.53, 0.52, 1)</baseColor>
+    <veinColor>(0.36, 0.38, 0.40, 1)</veinColor>
+    <highlightColor>(0.92, 0.94, 0.93, 1)</highlightColor>
+    <frostColor>(0.78, 0.88, 0.92, 1)</frostColor>
+    <veinStrength>0.52</veinStrength>
+    <frostStrength>0</frostStrength>
+    <metallicSheen>0</metallicSheen>
+    <patternScale>2.8</patternScale>
+    <pedestalHeight>0.18</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <!-- Primary metal prototype mapped to vanilla Gold -->
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Gold</defName>
+    <label>MEASFR_Material_Gold_Label</label>
+    <description>MEASFR_Material_Gold_Desc</description>
+    <labelKey>MEASFR_Material_Gold_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Gold_Desc</descriptionKey>
+    <stuffDefName>Gold</stuffDefName>
+    <surfaceKind>Metal</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(1.00, 0.92, 0.48, 1)</baseColor>
+    <veinColor>(0.68, 0.52, 0.18, 1)</veinColor>
+    <highlightColor>(1.00, 0.99, 0.84, 1)</highlightColor>
+    <frostColor>(1.00, 0.95, 0.72, 1)</frostColor>
+    <veinStrength>0.46</veinStrength>
+    <frostStrength>0</frostStrength>
+    <metallicSheen>0.85</metallicSheen>
+    <patternScale>2.2</patternScale>
+    <pedestalHeight>0.20</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <!-- Extended verified vanilla stone blocks -->
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Granite</defName>
+    <label>MEASFR_Material_Granite_Label</label>
+    <description>MEASFR_Material_Granite_Desc</description>
+    <labelKey>MEASFR_Material_Granite_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Granite_Desc</descriptionKey>
+    <stuffDefName>BlocksGranite</stuffDefName>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.41, 0.37, 0.38, 1)</baseColor>
+    <veinColor>(0.26, 0.23, 0.25, 1)</veinColor>
+    <highlightColor>(0.66, 0.62, 0.64, 1)</highlightColor>
+    <veinStrength>0.58</veinStrength>
+    <patternScale>3.6</patternScale>
+    <pedestalHeight>0.20</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Limestone</defName>
+    <label>MEASFR_Material_Limestone_Label</label>
+    <description>MEASFR_Material_Limestone_Desc</description>
+    <labelKey>MEASFR_Material_Limestone_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Limestone_Desc</descriptionKey>
+    <stuffDefName>BlocksLimestone</stuffDefName>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.62, 0.60, 0.53, 1)</baseColor>
+    <veinColor>(0.44, 0.41, 0.35, 1)</veinColor>
+    <highlightColor>(0.85, 0.83, 0.76, 1)</highlightColor>
+    <veinStrength>0.46</veinStrength>
+    <patternScale>2.9</patternScale>
+    <pedestalHeight>0.18</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Sandstone</defName>
+    <label>MEASFR_Material_Sandstone_Label</label>
+    <description>MEASFR_Material_Sandstone_Desc</description>
+    <labelKey>MEASFR_Material_Sandstone_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Sandstone_Desc</descriptionKey>
+    <stuffDefName>BlocksSandstone</stuffDefName>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.49, 0.41, 0.37, 1)</baseColor>
+    <veinColor>(0.34, 0.27, 0.23, 1)</veinColor>
+    <highlightColor>(0.74, 0.65, 0.59, 1)</highlightColor>
+    <veinStrength>0.50</veinStrength>
+    <patternScale>3.2</patternScale>
+    <pedestalHeight>0.18</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Slate</defName>
+    <label>MEASFR_Material_Slate_Label</label>
+    <description>MEASFR_Material_Slate_Desc</description>
+    <labelKey>MEASFR_Material_Slate_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Slate_Desc</descriptionKey>
+    <stuffDefName>BlocksSlate</stuffDefName>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.27, 0.27, 0.27, 1)</baseColor>
+    <veinColor>(0.16, 0.17, 0.19, 1)</veinColor>
+    <highlightColor>(0.54, 0.55, 0.58, 1)</highlightColor>
+    <veinStrength>0.45</veinStrength>
+    <patternScale>3.4</patternScale>
+    <pedestalHeight>0.19</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <!-- Extended verified vanilla metals & precious stone -->
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Steel</defName>
+    <label>MEASFR_Material_Steel_Label</label>
+    <description>MEASFR_Material_Steel_Desc</description>
+    <labelKey>MEASFR_Material_Steel_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Steel_Desc</descriptionKey>
+    <stuffDefName>Steel</stuffDefName>
+    <surfaceKind>Metal</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.41, 0.41, 0.41, 1)</baseColor>
+    <veinColor>(0.24, 0.25, 0.27, 1)</veinColor>
+    <highlightColor>(0.78, 0.80, 0.84, 1)</highlightColor>
+    <veinStrength>0.40</veinStrength>
+    <metallicSheen>0.62</metallicSheen>
+    <patternScale>2.4</patternScale>
+    <pedestalHeight>0.19</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Plasteel</defName>
+    <label>MEASFR_Material_Plasteel_Label</label>
+    <description>MEASFR_Material_Plasteel_Desc</description>
+    <labelKey>MEASFR_Material_Plasteel_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Plasteel_Desc</descriptionKey>
+    <stuffDefName>Plasteel</stuffDefName>
+    <surfaceKind>Metal</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.63, 0.70, 0.71, 1)</baseColor>
+    <veinColor>(0.36, 0.44, 0.47, 1)</veinColor>
+    <highlightColor>(0.93, 0.97, 0.99, 1)</highlightColor>
+    <veinStrength>0.38</veinStrength>
+    <metallicSheen>0.72</metallicSheen>
+    <patternScale>2.2</patternScale>
+    <pedestalHeight>0.20</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Silver</defName>
+    <label>MEASFR_Material_Silver_Label</label>
+    <description>MEASFR_Material_Silver_Desc</description>
+    <labelKey>MEASFR_Material_Silver_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Silver_Desc</descriptionKey>
+    <stuffDefName>Silver</stuffDefName>
+    <surfaceKind>Metal</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.71, 0.68, 0.59, 1)</baseColor>
+    <veinColor>(0.45, 0.43, 0.37, 1)</veinColor>
+    <highlightColor>(0.97, 0.96, 0.92, 1)</highlightColor>
+    <veinStrength>0.42</veinStrength>
+    <metallicSheen>0.80</metallicSheen>
+    <patternScale>2.2</patternScale>
+    <pedestalHeight>0.19</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Jade</defName>
+    <label>MEASFR_Material_Jade_Label</label>
+    <description>MEASFR_Material_Jade_Desc</description>
+    <labelKey>MEASFR_Material_Jade_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Jade_Desc</descriptionKey>
+    <stuffDefName>Jade</stuffDefName>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.33, 0.46, 0.27, 1)</baseColor>
+    <veinColor>(0.20, 0.31, 0.17, 1)</veinColor>
+    <highlightColor>(0.68, 0.84, 0.62, 1)</highlightColor>
+    <veinStrength>0.48</veinStrength>
+    <metallicSheen>0.25</metallicSheen>
+    <patternScale>2.6</patternScale>
+    <pedestalHeight>0.19</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <!-- Self-contained M2 legacy materials (zero DLC/terrain dependency; preserved for M2 saves) -->
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Obsidian</defName>
+    <label>MEASFR_Material_Obsidian_Label</label>
+    <description>MEASFR_Material_Obsidian_Desc</description>
+    <labelKey>MEASFR_Material_Obsidian_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Obsidian_Desc</descriptionKey>
+    <surfaceKind>Stone</surfaceKind>
+    <naturalStandardPool>false</naturalStandardPool>
+    <baseColor>(0.08, 0.08, 0.11, 1)</baseColor>
+    <veinColor>(0.20, 0.17, 0.27, 1)</veinColor>
+    <highlightColor>(0.64, 0.57, 0.74, 1)</highlightColor>
+    <frostColor>(0.50, 0.55, 0.65, 1)</frostColor>
+    <veinStrength>0.35</veinStrength>
+    <frostStrength>0</frostStrength>
+    <metallicSheen>0.35</metallicSheen>
+    <patternScale>2.4</patternScale>
+    <pedestalHeight>0.20</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Ice</defName>
+    <label>MEASFR_Material_Ice_Label</label>
+    <description>MEASFR_Material_Ice_Desc</description>
+    <labelKey>MEASFR_Material_Ice_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Ice_Desc</descriptionKey>
+    <surfaceKind>Crystal</surfaceKind>
+    <naturalStandardPool>false</naturalStandardPool>
+    <baseColor>(0.63, 0.85, 0.90, 1)</baseColor>
+    <veinColor>(0.82, 0.96, 0.99, 1)</veinColor>
+    <highlightColor>(1, 1, 1, 1)</highlightColor>
+    <frostColor>(0.74, 0.93, 0.97, 1)</frostColor>
+    <veinStrength>0.42</veinStrength>
+    <frostStrength>0.60</frostStrength>
+    <metallicSheen>0.20</metallicSheen>
+    <patternScale>2.0</patternScale>
+    <pedestalHeight>0.16</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+</Defs>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>MEASFR_PetrifyingResin</defName>
+    <label>MEASFR_Item_Resin_Label</label>
+    <description>MEASFR_Item_Resin_Desc</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/MEASFR_PetrifyingResin</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.90</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <thingCategories>
+      <li>PlantMatter</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.08</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>1.5</DeteriorationRate>
+      <MaxHitPoints>60</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef Name="MEASFR_CatalystVialBase" ParentName="DrugBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Item/Drug/MEASFR_CatalystVial</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.88</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>95</MarketValue>
+      <Mass>0.35</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1.5</DeteriorationRate>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <ingestCommandString>Use {0}</ingestCommandString>
+      <ingestReportString>Using {0}.</ingestReportString>
+    </ingestible>
+  </ThingDef>
+
+  <!-- Marble catalyst retains legacy DefName MEASFR_CatalystVial for full M2/M3 save compatibility -->
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(232,235,232)</color>
+    </graphicData>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Marble</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Gold</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(255,230,115)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>195</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Gold</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Granite</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(140,130,126)</color>
+    </graphicData>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Granite</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Limestone</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(186,180,152)</color>
+    </graphicData>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Limestone</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Sandstone</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(176,144,122)</color>
+    </graphicData>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Sandstone</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Slate</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(112,116,120)</color>
+    </graphicData>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Slate</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Steel</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(165,172,178)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>115</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Steel</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Plasteel</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(175,204,209)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>180</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Plasteel</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Silver</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(212,218,224)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>110</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Silver</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Jade</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(102,188,124)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>150</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Jade</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MEASFR_ResonanceAntidote</defName>
+    <label>MEASFR_Item_Antidote_Label</label>
+    <description>MEASFR_Item_Antidote_Desc</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/MEASFR_ResonanceAntidote</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.90</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <techLevel>Ultra</techLevel>
+    <statBases>
+      <MarketValue>320</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+      <MaxHitPoints>60</MaxHitPoints>
+    </statBases>
+    <comps>
+      <li Class="MindExpansion.ASFR.CompProperties_AsfrAntidoteUsable">
+        <useJob>MEASFR_UnsealStatue</useJob>
+        <useLabel>MEASFR_Antidote_UseOnStatue</useLabel>
+        <useDuration>0</useDuration>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>MindExpansion.ASFR.CompTargetable_AsfrLivingStatue</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

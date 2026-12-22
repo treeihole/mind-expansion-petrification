@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.0>questName->静默中的呼救</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.0>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.1>questName->静默之约</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.1>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.2>questName->[refugee_nameDef]的求救信号</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.2>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.3>questName->[refugee_nameDef]最后的电台</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.3>
+
+  <MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.0>questDescription->一阵断续的电台杂音撞进你的频道。[refugee_nameDef]是一位[refugee_age]岁的[refugee_title]，说一种古怪的僵硬正蔓延全身，[refugee_pronoun]已经无法自主行动。信号越来越弱，[refugee_nameDef]不知道自己还能说多久。
+\n[refugee_nameDef]承诺，只要你在信号消失前赶到[refugee_objective]所在之处并救出[refugee_objective]，[refugee_pronoun]就加入你的殖民地。眼下没有人能检查[refugee_objective]的身体，留下的只有这段广播。
+\n[refugee_nameDef]最后清楚的字句提到：[allSitePartsDescriptionsExceptFirst][pawnInvolvedInQuestInfo]</MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.0>
+  <MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.1>pawnInvolvedInQuestInfo(priority=1)->[refugee_pawnInvolvedInQuestInfo]</MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.1>
+  <MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.2>pawnInvolvedInQuestInfo-></MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.2>
+
+  <MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredLabel.slateRef>求救信号消逝：[resolvedQuestName]</MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredLabel.slateRef>
+  <MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredText.slateRef>在有人赶到[refugee_objective]所在之处以前，[refugee_nameDef]的电台呼救已经沉寂。加入殖民地的承诺也随信号一同消逝。任务[resolvedQuestName]已过期。</MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredText.slateRef>
+</LanguageData>

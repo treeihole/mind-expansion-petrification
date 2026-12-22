@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>石化晶髓 · 库存试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121c20;color:#eef2eb;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:840px;margin:auto;padding:clamp(16px,5vw,52px) 18px}
+a,small{color:#9bd9ce}header{display:flex;justify-content:space-between;letter-spacing:.07em}h1{margin:22px 0 4px;font-size:clamp(26px,5vw,38px)}p{margin:4px 0 20px;color:#bbcacb}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+input,button{font:inherit;color:inherit;background:#1e3036;border:1px solid #526768;border-radius:7px;padding:8px 12px}
+input{width:100%;display:block;font-size:1.35rem;margin:6px 0 10px}button{cursor:pointer;font-size:.9rem}button:hover{border-color:#d9c089}
+article{margin:22px 0 12px;padding:18px 20px;background:#21383b;border-left:4px solid #92d6c9}strong{color:#f8d593;font-size:1.25rem}article p{margin:5px 0;color:#e4efeb}
+table{width:100%;border-collapse:collapse;text-align:left;margin-bottom:20px}th,td{padding:10px 7px;border-bottom:1px solid #394c51}th{font-size:14px;color:#9bd9ce}td:nth-child(2){white-space:nowrap;color:#f8d593}
+@media(max-width:540px){form{gap:8px}label,table{font-size:14px}input{padding:6px;font-size:1.1rem}td{padding:9px 3px}}
+</style>
+<main>
+<header><small>ASFR　/　B3-1</small><a href="Flora.md">查看完整配方</a></header>
+<h1>这批晶髓够做几瓶？</h1>
+<p>输入仓库现有数量。按一种目标材质计算，精炼每次必须做满三瓶。</p>
+<form id="stock">
+<label>石化晶髓<input id="resin" type="number" min="0" max="999999" step="1" required value="12"></label>
+<label>同种材料<input id="material" type="number" min="0" max="999999" step="1" required value="60"></label>
+<label>中性胺<input id="neutro" type="number" min="0" max="999999" step="1" required value="6"></label>
+</form>
+<button id="example">试算一批精炼</button> <button id="reset">恢复示例</button>
+<section id="result" aria-live="polite"></section>
+<p>只解锁制作点时看「只粗制」。精炼需要药物实验台和成瘾品生产研究。三行各自使用同一份初始库存，不能相加。</p>
+<p>若打算做手榴弹，先从库存预留每枚 6 晶髓、10 钢铁和 8 化学燃料，再用剩余原料算大理石催化液。已备好的大理石制剂可直接使用。</p>
+<small>2026-12-19 · 只计算现版制作配方。未来熔炼收益未计入。无需联网。</small>
+</main>
+<script>
+function recipes(r,m,n){
+  const bulk=Math.floor(Math.min(r/6,m/30,n/3));
+  function plan(b,single){
+    const c=single?Math.floor(Math.min((r-6*b)/4,(m-30*b)/10)):0;
+    const bottles=b*3+c;
+    return {b,c,bottles,left:[r-6*b-4*c,m-10*bottles,n-3*b]};
+  }
+  return [plan(0,true),plan(bulk,false),plan(bulk,true)];
+}
+const el=id=>document.getElementById(id), form=el('stock'), out=el('result');
+function display(){
+  if(!form.checkValidity()){out.textContent='请填写 0 至 999999 之间的整数。';return}
+  const [r,m,n]=['resin','material','neutro'].map(id=>el(id).valueAsNumber);
+  const rows=recipes(r,m,n),best=rows[2],names=['只粗制','只精炼','精炼后再粗制'];
+  const shortage=[6-r,30-m,3-n].map((x,i)=>x>0?x+' 份'+['晶髓','同种材料','中性胺'][i]:'').filter(Boolean);
+  out.innerHTML='<article><strong>最多 '+best.bottles+' 瓶</strong><p>精炼 '+best.b+' 批，粗制 '+best.c+' 瓶。还剩 '+best.left[0]+' 份晶髓。</p>'+(shortage.length?'<p>要开第一批精炼，还差 '+shortage.join('、')+'。</p>':'')+'</article>'+
+    '<table><thead><tr><th>方案</th><th>产出</th><th>剩余晶髓 / 材料 / 中性胺</th></tr></thead><tbody>'+
+    rows.map((x,i)=>'<tr><td>'+names[i]+'</td><td>'+x.bottles+' 瓶</td><td>'+x.left.join(' / ')+'</td></tr>').join('')+'</tbody></table>';
+}
+form.oninput=display;form.onsubmit=e=>e.preventDefault();
+el('example').onclick=()=>{el('resin').value=6;el('material').value=30;el('neutro').value=3;display()};
+el('reset').onclick=()=>{form.reset();display()};display();
+</script>
+</html>
+

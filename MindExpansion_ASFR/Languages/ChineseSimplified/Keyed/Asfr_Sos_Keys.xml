@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_Source_SosRefugee>失联求救者的电台信号</MEASFR_Source_SosRefugee>
+  <MEASFR_Sos_JoinLetterLabel>承诺已兑现：{0}</MEASFR_Sos_JoinLetterLabel>
+  <MEASFR_Sos_JoinLetterText>大理石终于松开了{0}，{0}也如约留在了你的殖民地。封存留下的余僵与先前的旧伤仍在，还需慢慢调养恢复。</MEASFR_Sos_JoinLetterText>
+  <MEASFR_Sos_ExpiredLabel>求救信号消逝：[resolvedQuestName]</MEASFR_Sos_ExpiredLabel>
+  <MEASFR_Sos_ExpiredText>在有人赶到[refugee_objective]所在之处以前，[refugee_nameDef]的电台呼救已经沉寂。加入殖民地的承诺也随信号一同消逝。任务[resolvedQuestName]已过期。</MEASFR_Sos_ExpiredText>
+</LanguageData>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>MEASFR_WildPetrifyingFloraSprout</defName>
+    <label>MEASFR_Incident_WildFlora_Label</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>MindExpansion.ASFR.IncidentWorker_WildPetrifyingFloraSprout</workerClass>
+    <baseChance>0.35</baseChance>
+    <minRefireDays>25</minRefireDays>
+    <earliestDay>3</earliestDay>
+    <letterLabel>MEASFR_Incident_WildFlora_LetterLabel</letterLabel>
+    <letterText>MEASFR_Incident_WildFlora_LetterText</letterText>
+    <letterDef>ThreatSmall</letterDef>
+  </IncidentDef>
+</Defs>

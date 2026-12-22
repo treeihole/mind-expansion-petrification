@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    38-3A limited sources, part 1/2: exotic trade and the designated ancient
+    temple contents. The quest reward entrance is the narrow Harmony patch on
+    Reward_Items.InitFromValue; the shared Reward_ItemsStandard def is untouched.
+
+    No tradeTags/thingSetMakerTags/thingCategories shared with vanilla are put
+    on MEASFR_SteelificationLance. Only these explicit def targets can produce
+    it from normal generation. Each operation is idempotent on patch reload.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators/li[thingDef="MEASFR_SteelificationLance"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_SteelificationLance</thingDef>
+          <countRange>-24~1</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators/li[thingDef="MEASFR_SteelificationLance"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_SteelificationLance</thingDef>
+          <countRange>-24~1</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!--
+    SymbolResolver_Interior_AncientTemple.Resolve is the only vanilla caller of
+    MapGen_AncientTempleContents. Add an independent low-chance option rather
+    than tagging the item with the shared Artifacts category. ThingSetMaker_Count
+    with a fixed def list + countRange 1~1 yields exactly one physical lance and
+    no market-value filler or quantity roll.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingSetMakerDef[defName="MapGen_AncientTempleContents"]/root/options/li[thingSetMaker/fixedParams/filter/thingDefs/li="MEASFR_SteelificationLance"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingSetMakerDef[defName="MapGen_AncientTempleContents"]/root/options</xpath>
+      <value>
+        <li>
+          <chance>0.04</chance>
+          <thingSetMaker Class="ThingSetMaker_Count">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>MEASFR_SteelificationLance</li>
+                </thingDefs>
+              </filter>
+              <countRange>1~1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

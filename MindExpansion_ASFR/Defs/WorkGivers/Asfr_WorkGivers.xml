@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>MEASFR_ProvokePetrifyingFloraWork</defName>
+    <label>MEASFR_WorkGiver_ProvokeFlora_Label</label>
+    <giverClass>MindExpansion.ASFR.WorkGiver_ProvokePetrifyingFlora</giverClass>
+    <workType>PlantCutting</workType>
+    <priorityInType>85</priorityInType>
+    <verb>MEASFR_WorkGiver_ProvokeFlora_Verb</verb>
+    <gerund>MEASFR_WorkGiver_ProvokeFlora_Gerund</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MEASFR_CarryToDisplayStandWork</defName>
+    <label>MEASFR_WorkGiver_CarryToStand_Label</label>
+    <giverClass>MindExpansion.ASFR.WorkGiver_CarrySealedToStand</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>95</priorityInType>
+    <verb>MEASFR_WorkGiver_CarryToStand_Verb</verb>
+    <gerund>MEASFR_WorkGiver_CarryToStand_Gerund</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MEASFR_WipeSealedPawnWork</defName>
+    <label>MEASFR_WorkGiver_WipeSealed_Label</label>
+    <giverClass>MindExpansion.ASFR.WorkGiver_WipeSealedPawn</giverClass>
+    <workType>Cleaning</workType>
+    <priorityInType>70</priorityInType>
+    <verb>MEASFR_WorkGiver_WipeSealed_Verb</verb>
+    <gerund>MEASFR_WorkGiver_WipeSealed_Gerund</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MEASFR_UnsealStatueWork</defName>
+    <label>MEASFR_WorkGiver_UnsealStatue_Label</label>
+    <giverClass>MindExpansion.ASFR.WorkGiver_UnsealStatue</giverClass>
+    <workType>Doctor</workType>
+    <priorityInType>105</priorityInType>
+    <verb>MEASFR_WorkGiver_UnsealStatue_Verb</verb>
+    <gerund>MEASFR_WorkGiver_UnsealStatue_Gerund</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MEASFR_RepairStatueWork</defName>
+    <label>MEASFR_WorkGiver_RepairStatue_Label</label>
+    <giverClass>MindExpansion.ASFR.WorkGiver_AsfrRepairStatue</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>85</priorityInType>
+    <verb>MEASFR_WorkGiver_RepairStatue_Verb</verb>
+    <gerund>MEASFR_WorkGiver_RepairStatue_Gerund</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MEASFR_CarryStatueToStandWork</defName>
+    <label>MEASFR_WorkGiver_CarryStatueToStand_Label</label>
+    <giverClass>MindExpansion.ASFR.WorkGiver_CarryStatueToStand</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>96</priorityInType>
+    <verb>MEASFR_WorkGiver_CarryStatueToStand_Verb</verb>
+    <gerund>MEASFR_WorkGiver_CarryStatueToStand_Gerund</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

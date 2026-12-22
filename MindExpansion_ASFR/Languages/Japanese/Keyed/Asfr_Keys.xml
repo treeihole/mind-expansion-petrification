@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_Hediff_DefLabel>材質固化</MEASFR_Hediff_DefLabel>
+  <MEASFR_Hediff_Label>材質固化（{0}）</MEASFR_Hediff_Label>
+  <MEASFR_Hediff_Desc>体が徐々に固体材質へと変化していく症状。進行に伴い移動・操作・会話能力が低下するが、意識ははっきり保たれる。完全封入前なら通常の医療手当で進行を抑え免疫獲得を狙えるが、完全封入後は通常の治療が効かず、共鳴解封注射剤による解封が必要になる。</MEASFR_Hediff_Desc>
+  <MEASFR_Stage_0>初期固化</MEASFR_Stage_0>
+  <MEASFR_Stage_1>拡散期</MEASFR_Stage_1>
+  <MEASFR_Stage_2>制限期</MEASFR_Stage_2>
+  <MEASFR_Stage_3>完全封入</MEASFR_Stage_3>
+  <MEASFR_Thought_Stage0>かすかなこわばり</MEASFR_Thought_Stage0>
+  <MEASFR_Thought_Stage0_Desc>手足の先がわずかにこわばり、妙に鈍い感覚がある。</MEASFR_Thought_Stage0_Desc>
+  <MEASFR_Thought_Stage1>広がるこわばり</MEASFR_Thought_Stage1>
+  <MEASFR_Thought_Stage1_Desc>硬化が全身に広がり、自分の体がどこか遠く感じられる。</MEASFR_Thought_Stage1_Desc>
+  <MEASFR_Item_Resin_Label>石化樹脂</MEASFR_Item_Resin_Label>
+  <MEASFR_Item_Resin_Desc>石羞草の切り口から滲み出て固まった灰白色の半固体樹脂。ひんやりと冷たく、柔らかい鉱石のような脆さがある。単体では使い道がないものの、生身をこわばらせる奇妙な活性を秘めており、固化触媒液の調合や硬直手榴弾の充填に欠かせない原料となる。\n\n株が力を出し切って一時的に静まった隙にしか、安全に切り出すことはできない。</MEASFR_Item_Resin_Desc>
+  <MEASFR_Item_Catalyst_Label>固化触媒液</MEASFR_Item_Catalyst_Label>
+  <MEASFR_Item_Catalyst_Desc>石化樹脂から精製し、小さなガラス瓶に封じたとろみのある薬液。飲み下すと、異様な鉱物化が手足の先から静かに広がり、本来の材質固化が始まる。\n\n食料ではなく、誰も気まぐれに口にすることはない——明確な指示を受け、まだ固化が始まっていない成人だけが服用する。</MEASFR_Item_Catalyst_Desc>
+  <MEASFR_Item_Catalyst_IngestCommand>{0}を使用</MEASFR_Item_Catalyst_IngestCommand>
+  <MEASFR_Item_Catalyst_IngestReport>{0}を使用中。</MEASFR_Item_Catalyst_IngestReport>
+  <MEASFR_Item_Grenade_Label>硬直手榴弾</MEASFR_Item_Grenade_Label>
+  <MEASFR_Item_Grenade_Desc>灰白色の鉱物粉塵を詰めた手榴弾。着弾から少し遅れて濃い粉塵を放ち、範囲内の遮蔽されていない人をたちまち一時硬直に陥らせる。近くにいる味方も巻き込まれる。連続命中で相手を減速・ダウンさせられるが、爆発ダメージはなく、これだけで彫像に封入することはできない。</MEASFR_Item_Grenade_Desc>
+  <MEASFR_Grenade_Verb_Label>硬直手榴弾を投げる</MEASFR_Grenade_Verb_Label>
+  <MEASFR_Proj_Grenade_Label>硬直手榴弾</MEASFR_Proj_Grenade_Label>
+  <MEASFR_Proj_Grenade_Desc>投擲された硬直手榴弾。着弾から少し遅れて灰白色の粉塵を拡散し、範囲内の遮蔽されていない人に自然回復する一時硬直を与える。爆発ダメージはない。</MEASFR_Proj_Grenade_Desc>
+  <MEASFR_Item_Antidote_Label>共鳴解封注射剤</MEASFR_Item_Antidote_Label>
+  <MEASFR_Item_Antidote_Desc>完全封入を逆転させるために調合された使い切りの高周波共鳴注射剤。生きた彫像のわずかな隙間に打ち込むと、細かな共振が内側から硬直した外殻を解きほぐし、中に閉じ込められた人物を数時間かけてゆっくりと解放する。\n\n完全に彫像化した対象にしか効かず、封入前に打っても意味がない。辺境を巡る希少品商人が完成品を数本持ち歩いていることがあり、買えばそのまま使える。</MEASFR_Item_Antidote_Desc>
+  <MEASFR_Plant_Label>栽培石羞草</MEASFR_Plant_Label>
+  <MEASFR_Plant_Desc>かつて入植者たちが農地での栽培化を試みた石羞草の変種。しかし根底にある危険な気性はどうしても抜けず、今では誰も種を蒔かなくなり、古い畑にわずかな残り株が見られるだけとなった。\n\n野生種と同じく半ばまで育つと密かに身構え、近づく人間や通常の動物を石化に巻き込む。力を出し切って静まった隙にだけ、枝の石化樹脂を安全に採取できる。</MEASFR_Plant_Desc>
+  <MEASFR_PlantWild_Label>野生石羞草</MEASFR_PlantWild_Label>
+  <MEASFR_PlantWild_Desc>粗い岩盤に根を張る気性の荒い野生の灌木で、畑に植えても決して根づかない。半ばまで育つと枝葉がぴんと張りつめ、うかつに近づいた人間や通常の獣に驚いて濃い石化粉塵を噴き出し、その場で体を硬化させ始める。\n\n熟練の採取者は決して正面から近づかない。離れた場所からわざと驚かせて力を空撃ちさせ、束の間の平穏な隙に石化樹脂を切り出すのだ。</MEASFR_PlantWild_Desc>
+  <MEASFR_Research_Cultivation_Label>石羞草栽培</MEASFR_Research_Cultivation_Label>
+  <MEASFR_Research_Cultivation_Desc>石羞草の組織構造と応激機構を解析し、かつての栽培化や精製試験の記録を整理する。ハイテク研究卓が必要。</MEASFR_Research_Cultivation_Desc>
+  <MEASFR_Research_Label>共鳴解封技術</MEASFR_Research_Label>
+  <MEASFR_Research_Desc>完全封入状態を逆転させる課題を克服し、ドラッグ精製台で「共鳴解封注射剤」を自作する技術を解放する。トレーダーから購入した完成品は研究を待たずにそのまま使える。</MEASFR_Research_Desc>
+  <MEASFR_Record_Label>固化接触歴</MEASFR_Record_Label>
+  <MEASFR_Record_Desc>この人物が材質固化に入った回数。再接触時の反応判定に用いられる。</MEASFR_Record_Desc>
+  <MEASFR_Material_Marble_Label>大理石</MEASFR_Material_Marble_Label>
+  <MEASFR_Material_Marble_Desc>きめ細かな紋様を持つ冷白の石材。上品な色合いで彫刻の美しさが際立つ。</MEASFR_Material_Marble_Desc>
+  <MEASFR_Material_Gold_Label>ゴールド</MEASFR_Material_Gold_Label>
+  <MEASFR_Material_Gold_Desc>華やかな輝きを放つ貴金属。極めて高い美しさと光沢を誇るが、やや柔らかい。</MEASFR_Material_Gold_Desc>
+  <MEASFR_Material_Granite_Label>花崗岩</MEASFR_Material_Granite_Label>
+  <MEASFR_Material_Granite_Desc>硬く重厚な灰褐色の火成岩。緻密で耐久性に優れる。</MEASFR_Material_Granite_Desc>
+  <MEASFR_Material_Limestone_Label>石灰岩</MEASFR_Material_Limestone_Label>
+  <MEASFR_Material_Limestone_Desc>柔らかな灰黄色の堆積岩。落ち着いた質感を持つ。</MEASFR_Material_Limestone_Desc>
+  <MEASFR_Material_Sandstone_Label>砂岩</MEASFR_Material_Sandstone_Label>
+  <MEASFR_Material_Sandstone_Desc>温かみのある褐色の縞模様を持つ細粒の砂岩。</MEASFR_Material_Sandstone_Desc>
+  <MEASFR_Material_Slate_Label>粘板岩</MEASFR_Material_Slate_Label>
+  <MEASFR_Material_Slate_Desc>深い灰色の層理を持つ変成岩。冷ややかで控えめな光沢がある。</MEASFR_Material_Slate_Desc>
+  <MEASFR_Material_Steel_Label>スチール</MEASFR_Material_Steel_Label>
+  <MEASFR_Material_Steel_Desc>落ち着いた冷灰色の工業金属。頑丈で扱いやすい。</MEASFR_Material_Steel_Desc>
+  <MEASFR_Material_Plasteel_Label>プラスチール</MEASFR_Material_Plasteel_Label>
+  <MEASFR_Material_Plasteel_Desc>青銀色の光沢を帯びた高強度宇宙合金。軽量でありながら極めて強靭。</MEASFR_Material_Plasteel_Desc>
+  <MEASFR_Material_Silver_Label>シルバー</MEASFR_Material_Silver_Label>
+  <MEASFR_Material_Silver_Desc>澄んだ白銀の輝きを放つ貴金属。端正で上品な光沢がある。</MEASFR_Material_Silver_Desc>
+  <MEASFR_Material_Jade_Label>ヒスイ</MEASFR_Material_Jade_Label>
+  <MEASFR_Material_Jade_Desc>深い翠色を帯びた希少な玉石。観賞価値も資産価値も高い。</MEASFR_Material_Jade_Desc>
+  <MEASFR_Material_Obsidian_Label>暗黒曜石</MEASFR_Material_Obsidian_Label>
+  <MEASFR_Material_Obsidian_Desc>吸い込まれるように暗い火山ガラス。表面に冷たい艶が浮かぶ。</MEASFR_Material_Obsidian_Desc>
+  <MEASFR_Material_Ice_Label>薄青氷晶</MEASFR_Material_Ice_Label>
+  <MEASFR_Material_Ice_Desc>透き通った淡青の霜紋結晶。凛とした冷気を帯びている。</MEASFR_Material_Ice_Desc>
+  <MEASFR_Recipe_Catalyst_Label>粗製固化触媒液を作る</MEASFR_Recipe_Catalyst_Label>
+  <MEASFR_Recipe_Catalyst_Desc>工作場所またはドラッグ精製台で、石化樹脂とスチールから固化触媒液を 1 本調合する。</MEASFR_Recipe_Catalyst_Desc>
+  <MEASFR_Recipe_Catalyst_Job>固化触媒液を調合中。</MEASFR_Recipe_Catalyst_Job>
+  <MEASFR_Recipe_CatalystRefined_Label>固化触媒液を精製 (x3)</MEASFR_Recipe_CatalystRefined_Label>
+  <MEASFR_Recipe_CatalystRefined_Desc>ドラッグ精製台で、石化樹脂とニュートロアミンから固化触媒液を 3 本まとめて精製する。</MEASFR_Recipe_CatalystRefined_Desc>
+  <MEASFR_Recipe_CatalystRefined_Job>固化触媒液を精製中。</MEASFR_Recipe_CatalystRefined_Job>
+  <MEASFR_Recipe_CatalystGeneral_Label>固化触媒液を調合</MEASFR_Recipe_CatalystGeneral_Label>
+  <MEASFR_Recipe_CatalystGeneral_Desc>工作場所またはドラッグ精製台で、石化樹脂と 1 種類の指定石材・金属から対応材質の固化触媒液を 1 本調合する。異なる素材は混用できない。</MEASFR_Recipe_CatalystGeneral_Desc>
+  <MEASFR_Recipe_CatalystGeneral_Job>固化触媒液を調合中。</MEASFR_Recipe_CatalystGeneral_Job>
+  <MEASFR_Recipe_CatalystRefinedGeneral_Label>固化触媒液を精製 (x3)</MEASFR_Recipe_CatalystRefinedGeneral_Label>
+  <MEASFR_Recipe_CatalystRefinedGeneral_Desc>ドラッグ精製台で、石化樹脂・ニュートロアミンと 1 種類の指定石材・金属から対応材質の固化触媒液を 3 本精製する。異なる素材は混用できない。</MEASFR_Recipe_CatalystRefinedGeneral_Desc>
+  <MEASFR_Recipe_CatalystRefinedGeneral_Job>固化触媒液を精製中。</MEASFR_Recipe_CatalystRefinedGeneral_Job>
+  <MEASFR_Recipe_Antidote_Label>共鳴解封注射剤を作る</MEASFR_Recipe_Antidote_Label>
+  <MEASFR_Recipe_Antidote_Desc>ドラッグ精製台で、先進医薬品・先進コンポーネント・ニュートロアミン・プラスチールから共鳴解封注射剤を作る。</MEASFR_Recipe_Antidote_Desc>
+  <MEASFR_Recipe_Antidote_Job>共鳴解封注射剤を製作中。</MEASFR_Recipe_Antidote_Job>
+  <MEASFR_Recipe_Surgery_Label>共鳴解封注射剤を投与</MEASFR_Recipe_Surgery_Label>
+  <MEASFR_Recipe_Surgery_Desc>完全封入された人物に共鳴解封注射剤を 1 本投与して材質固化を逆転させる。購入品は研究不要で使用できる。</MEASFR_Recipe_Surgery_Desc>
+  <MEASFR_Recipe_Surgery_Job>共鳴解封注射剤を投与中。</MEASFR_Recipe_Surgery_Job>
+  <MEASFR_Recipe_Grenade_Label>硬直手榴弾を作る</MEASFR_Recipe_Grenade_Label>
+  <MEASFR_Recipe_Grenade_Desc>精密工作機械で、石化樹脂・大理石固化触媒液・スチール・バイオ液化燃料から硬直手榴弾を作る。</MEASFR_Recipe_Grenade_Desc>
+  <MEASFR_Recipe_Grenade_Job>硬直手榴弾を製作中。</MEASFR_Recipe_Grenade_Job>
+  <MEASFR_Incident_WildFlora_Label>野生石羞草の発芽</MEASFR_Incident_WildFlora_Label>
+  <MEASFR_Incident_WildFlora_LetterLabel>野生石羞草の発芽</MEASFR_Incident_WildFlora_LetterLabel>
+  <MEASFR_Incident_WildFlora_LetterText>すぐ近くの岩盤に野生石羞草の小さな群落（計 {0} 株）が芽生えました！近づく生き物に過敏に反応する奇妙な灌木ですが、成長を待ってうまく扱えば、貴重な石化樹脂を採取できるでしょう。</MEASFR_Incident_WildFlora_LetterText>
+  <MEASFR_Job_ProvokeFlora>安全な距離から石羞草の放電を誘導中。</MEASFR_Job_ProvokeFlora>
+  <MEASFR_WorkGiver_ProvokeFlora_Label>石羞草を安全放電させる</MEASFR_WorkGiver_ProvokeFlora_Label>
+  <MEASFR_WorkGiver_ProvokeFlora_Verb>安全放電</MEASFR_WorkGiver_ProvokeFlora_Verb>
+  <MEASFR_WorkGiver_ProvokeFlora_Gerund>安全放電中</MEASFR_WorkGiver_ProvokeFlora_Gerund>
+  <MEASFR_Gizmo_Provoke_Label>安全放電</MEASFR_Gizmo_Provoke_Label>
+  <MEASFR_Gizmo_Provoke_Desc>警戒状態の株を指定し、入植者に危険半径 3.5 マスの外から無害に放電させて約 12 時間の安全採取ウィンドウを開く。密集している場合は外周の株から順に放電させる必要がある。</MEASFR_Gizmo_Provoke_Desc>
+  <MEASFR_Float_ProvokeFlora>安全な距離から放電させる：{0}</MEASFR_Float_ProvokeFlora>
+  <MEASFR_Float_ProvokeFlora_Blocked>{0} を安全放電できない（警戒範囲外に安全な立ち位置がない）</MEASFR_Float_ProvokeFlora_Blocked>
+  <MEASFR_Float_HarvestArmedBlocked>直接採取できない：警戒中のため先に「安全放電」で安全ウィンドウを開く必要がある</MEASFR_Float_HarvestArmedBlocked>
+  <MEASFR_Float_HarvestNeighborArmedBlocked>安全に採取できない：隣接する警戒株の危険半径 3.5 マスに含まれている</MEASFR_Float_HarvestNeighborArmedBlocked>
+  <MEASFR_Harvest_BlockedArmed>警戒状態で危険なため、先に「安全放電」を行うか安全ウィンドウを待ってから採取してください。</MEASFR_Harvest_BlockedArmed>
+  <MEASFR_Harvest_BlockedNeighbor>採取地点が隣接する警戒株の危険半径 3.5 マス内にあるため、周囲の警戒株を先に放電させてください。</MEASFR_Harvest_BlockedNeighbor>
+  <MEASFR_Flora_NoSafeStandoff>すべての警戒株の危険半径を避けられる安全な立ち位置がありません。</MEASFR_Flora_NoSafeStandoff>
+  <MEASFR_Flora_Provoked_Message>{0} が安全な距離から石羞草を放電させた。安全採取ウィンドウは約 {1} 時間続く。</MEASFR_Flora_Provoked_Message>
+  <MEASFR_Flora_Triggered_Single>石羞草が驚いて噴出し、{0} に材質固化が始まった！</MEASFR_Flora_Triggered_Single>
+  <MEASFR_Flora_Triggered_Multi>石羞草が驚いて噴出し、{0} ら計 {1} 人に材質固化が始まった！</MEASFR_Flora_Triggered_Multi>
+  <MEASFR_Zone_LockedCultivation>人工栽培は廃止されました。畑に残っている石羞草はそのまま寿命まで育ちますが再播種されません。天然の粗い岩盤に生える野生株から採取してください。</MEASFR_Zone_LockedCultivation>
+  <MEASFR_Source_Catalyst>固化触媒液</MEASFR_Source_Catalyst>
+  <MEASFR_Source_Flora>石羞草</MEASFR_Source_Flora>
+  <MEASFR_Source_Debug>開発者操作</MEASFR_Source_Debug>
+  <MEASFR_Source_Other>外部効果</MEASFR_Source_Other>
+  <MEASFR_Source_Grenade>硬直手榴弾</MEASFR_Source_Grenade>
+  <MEASFR_Hint_Ineligible>この人物には適用されません。</MEASFR_Hint_Ineligible>
+  <MEASFR_Hint_Source>由来：{0}。</MEASFR_Hint_Source>
+  <MEASFR_Hint_MaterialStuff>材質特性：{0}（{1}）｜美しさ補正 ×{2}%（+{3}）｜耐久係数 ×{4}%。</MEASFR_Hint_MaterialStuff>
+  <MEASFR_Hint_MaterialLocal>材質特性：{0}。</MEASFR_Hint_MaterialLocal>
+  <MEASFR_MaterialCat_Stone>石材</MEASFR_MaterialCat_Stone>
+  <MEASFR_MaterialCat_Metal>金属</MEASFR_MaterialCat_Metal>
+  <MEASFR_Hint_State>段階：{0}／固化：{1}%／抵抗：{2}%。</MEASFR_Hint_State>
+  <MEASFR_Hint_Recovering>固化は引きつつあり、約 {0} 時間後に消える見込み。</MEASFR_Hint_Recovering>
+  <MEASFR_Hint_SealedAntidote>完全封入済み。通常の医療は無効で、共鳴解封注射剤が必要。</MEASFR_Hint_SealedAntidote>
+  <MEASFR_Hint_SealedResearch>完全封入済み。通常の医療は無効で、共鳴解封注射剤が必要。</MEASFR_Hint_SealedResearch>
+  <MEASFR_Hint_NextThreshold>次の段階：{0}%。</MEASFR_Hint_NextThreshold>
+  <MEASFR_Hint_TendReady>現在、医療手当が可能。</MEASFR_Hint_TendReady>
+  <MEASFR_Hint_TendCooldown>次の手当まで約 {0} 時間。</MEASFR_Hint_TendCooldown>
+  <MEASFR_Hint_PrognosisNoTend>未手当。放置すると約 {0} 時間後に完全封入の見込み。</MEASFR_Hint_PrognosisNoTend>
+  <MEASFR_Hint_PrognosisResistFirst>現在の手当（{0}%）見込み：約 {1} 時間後に抵抗が先に満ちる見通し（予想固化 {2}%）。</MEASFR_Hint_PrognosisResistFirst>
+  <MEASFR_Hint_PrognosisSealRisk>現在の手当（{0}%）見込み：約 {1} 時間後に封入の恐れあり（予想抵抗 {2}%）。</MEASFR_Hint_PrognosisSealRisk>
+  <MEASFR_Tip_Events>最近の記録</MEASFR_Tip_Events>
+  <MEASFR_Event_Applied>発端：{0}（{2}、初期 {1}%）。</MEASFR_Event_Applied>
+  <MEASFR_Event_Adjusted>{0} による変化：{1}、{2}%。</MEASFR_Event_Adjusted>
+  <MEASFR_Event_Stage>段階移行：{0}。</MEASFR_Event_Stage>
+  <MEASFR_Event_Feedback>{0}（{1}、既往 {3} 回、{2}）：{4} {5}、{6} {7}。</MEASFR_Event_Feedback>
+  <MEASFR_Event_Tended>手当：品質 {0}%、抵抗 {1}%。</MEASFR_Event_Tended>
+  <MEASFR_Event_Sealed>完全封入に到達。</MEASFR_Event_Sealed>
+  <MEASFR_Event_ResistanceFull>抵抗が満ち、固化が引き始めた。</MEASFR_Event_ResistanceFull>
+  <MEASFR_Event_AntidoteStart>共鳴解封注射剤が作用開始、外殻が緩み始めている。</MEASFR_Event_AntidoteStart>
+  <MEASFR_Event_Released>固化は完全に消えた。</MEASFR_Event_Released>
+  <MEASFR_Message_AntidoteStarted>{0} の完全封入がゆっくりと解け始めた。</MEASFR_Message_AntidoteStarted>
+  <MEASFR_DebugCategory>ASFR 材質固化</MEASFR_DebugCategory>
+  <MEASFR_Debug_Select>先に成人キャラクターを選択してください。</MEASFR_Debug_Select>
+  <MEASFR_Debug_Material_Marble>材質変更：大理石</MEASFR_Debug_Material_Marble>
+  <MEASFR_Debug_Material_Gold>材質変更：ゴールド</MEASFR_Debug_Material_Gold>
+  <MEASFR_Debug_Material_Granite>材質変更：花崗岩</MEASFR_Debug_Material_Granite>
+  <MEASFR_Debug_Material_Limestone>材質変更：石灰岩</MEASFR_Debug_Material_Limestone>
+  <MEASFR_Debug_Material_Sandstone>材質変更：砂岩</MEASFR_Debug_Material_Sandstone>
+  <MEASFR_Debug_Material_Slate>材質変更：粘板岩</MEASFR_Debug_Material_Slate>
+  <MEASFR_Debug_Material_Steel>材質変更：スチール</MEASFR_Debug_Material_Steel>
+  <MEASFR_Debug_Material_Plasteel>材質変更：プラスチール</MEASFR_Debug_Material_Plasteel>
+  <MEASFR_Debug_Material_Silver>材質変更：シルバー</MEASFR_Debug_Material_Silver>
+  <MEASFR_Debug_Material_Jade>材質変更：ヒスイ</MEASFR_Debug_Material_Jade>
+  <MEASFR_Debug_Material_Obsidian>材質変更：黒曜石</MEASFR_Debug_Material_Obsidian>
+  <MEASFR_Debug_Material_Ice>材質変更：氷晶</MEASFR_Debug_Material_Ice>
+  <MEASFR_Debug_Set25>固化率を 25% に設定</MEASFR_Debug_Set25>
+  <MEASFR_Debug_Set60>固化率を 60% に設定</MEASFR_Debug_Set60>
+  <MEASFR_Debug_Set100>固化率を 100% に設定</MEASFR_Debug_Set100>
+  <MEASFR_Debug_Remove>固化を解除</MEASFR_Debug_Remove>
+  <MEASFR_Flora_Inspect_Armed>警戒中（危険半径 3.5 マス）：人や通常の動物が近づくと材質固化を引き起こす。</MEASFR_Flora_Inspect_Armed>
+  <MEASFR_Flora_Inspect_ArmedMature>成熟済み・警戒中：採取前に「安全放電」で安全ウィンドウを開いてください。</MEASFR_Flora_Inspect_ArmedMature>
+  <MEASFR_Flora_Inspect_ProvokePending>指定済み：入植者が安全な距離から放電させるのを待機中。</MEASFR_Flora_Inspect_ProvokePending>
+  <MEASFR_Flora_Inspect_Growing>成長中：{0}% で警戒開始（半径 3.5 マス）。65% 以上になれば安全ウィンドウ中に採取可能。</MEASFR_Flora_Inspect_Growing>
+  <MEASFR_Flora_Inspect_Cooldown>クールダウン中：約 {0} 時間後に再び警戒状態になります。</MEASFR_Flora_Inspect_Cooldown>
+  <MEASFR_Flora_Inspect_SafeWindow>安全ウィンドウ：放電済み。約 {0} 時間後に再び警戒状態になります。</MEASFR_Flora_Inspect_SafeWindow>
+  <MEASFR_Flora_Inspect_SafeHarvestReady>成熟済みかつ安全ウィンドウ中：石化樹脂を安全に採取できます。</MEASFR_Flora_Inspect_SafeHarvestReady>
+  <MEASFR_Flora_Inspect_NeighborDanger>注意：隣接する別の警戒株の 3.5 マス範囲内です。先に周囲の警戒株を放電させてください。</MEASFR_Flora_Inspect_NeighborDanger>
+  <MEASFR_Catalyst_NotEligible>固化触媒液は、まだ固化していない成人しか使用できません。</MEASFR_Catalyst_NotEligible>
+  <MEASFR_Log_BootstrapFailed>ASFR 初期化 {0} に失敗：{1}: {2}</MEASFR_Log_BootstrapFailed>
+  <MEASFR_Building_DisplayStand_Label>生きた彫像の展示台</MEASFR_Building_DisplayStand_Label>
+  <MEASFR_Building_DisplayStand_Desc>生きた彫像を室内に安置・展示するための低い台座。いつでも彫像を下ろしてベッドへ運んだり、解封へ回したりできる。\n\nある中核世界の富豪たちの館では、もっとも豪奢で冷酷な調度品とみなされているという。ただし台座の上に立つ人物の意識はたいてい覚めたままだ——立ち止まる視線も、品定めも、布で拭われる感触も、すべてそのまま記憶に残る。</MEASFR_Building_DisplayStand_Desc>
+  <MEASFR_Job_CarryToStand>完全封入された人物を展示台へ運搬中。</MEASFR_Job_CarryToStand>
+  <MEASFR_Job_AdmireSealed>生きた彫像を鑑賞中。</MEASFR_Job_AdmireSealed>
+  <MEASFR_Job_WipeSealed>生きた彫像を拭き清め中。</MEASFR_Job_WipeSealed>
+  <MEASFR_WorkGiver_CarryToStand_Label>封入者を展示台へ運ぶ</MEASFR_WorkGiver_CarryToStand_Label>
+  <MEASFR_WorkGiver_CarryToStand_Verb>展示台へ運ぶ</MEASFR_WorkGiver_CarryToStand_Verb>
+  <MEASFR_WorkGiver_CarryToStand_Gerund>展示台へ運搬中</MEASFR_WorkGiver_CarryToStand_Gerund>
+  <MEASFR_WorkGiver_WipeSealed_Label>展示中の生きた彫像を拭く</MEASFR_WorkGiver_WipeSealed_Label>
+  <MEASFR_WorkGiver_WipeSealed_Verb>拭く</MEASFR_WorkGiver_WipeSealed_Verb>
+  <MEASFR_WorkGiver_WipeSealed_Gerund>拭き清め中</MEASFR_WorkGiver_WipeSealed_Gerund>
+  <MEASFR_Gizmo_AssignSealed_Label>封入者を安置</MEASFR_Gizmo_AssignSealed_Label>
+  <MEASFR_Gizmo_CancelAssign_Label>安置をキャンセル：{0}</MEASFR_Gizmo_CancelAssign_Label>
+  <MEASFR_Gizmo_AssignSealed_Desc>完全封入された入植者を 1 人選び、この展示台へ運んで安置する。いつでも下ろしたり解封注射剤を使ったりできる。</MEASFR_Gizmo_AssignSealed_Desc>
+  <MEASFR_Gizmo_WipeStatue_Label>彫像を拭く</MEASFR_Gizmo_WipeStatue_Label>
+  <MEASFR_Gizmo_WipeStatue_Desc>清掃担当に彫像を拭き清めるよう指示する。封入者の意識がはっきりしていれば、相手との関係や部屋の公開度に応じた実感として記録される。</MEASFR_Gizmo_WipeStatue_Desc>
+  <MEASFR_Gizmo_ReleaseStand_Label>展示台から下ろす</MEASFR_Gizmo_ReleaseStand_Label>
+  <MEASFR_Gizmo_ReleaseStand_Desc>彫像を展示台から下ろし、ベッドへの搬送や解封を行えるようにする。</MEASFR_Gizmo_ReleaseStand_Desc>
+  <MEASFR_Float_AssignOption>安置：{0}</MEASFR_Float_AssignOption>
+  <MEASFR_Float_NoSealedAvailable>安置できる完全封入入植者がいません</MEASFR_Float_NoSealedAvailable>
+  <MEASFR_Float_AdmireStatue>生きた彫像を鑑賞：{0}</MEASFR_Float_AdmireStatue>
+  <MEASFR_Float_WipeStatue>生きた彫像を拭く：{0}</MEASFR_Float_WipeStatue>
+  <MEASFR_Float_CarryToStand>{0} を展示台へ運ぶ</MEASFR_Float_CarryToStand>
+  <MEASFR_Stand_Outdoors>屋外</MEASFR_Stand_Outdoors>
+  <MEASFR_Stand_InspectDisplaying>展示中：{0}（場所：{1}／材質の美しさ補正 +{2}）。</MEASFR_Stand_InspectDisplaying>
+  <MEASFR_Stand_InspectVisitCount>封入中に記録された訪問・接触：{0} 件（直近 10 件を保持）。</MEASFR_Stand_InspectVisitCount>
+  <MEASFR_Stand_InspectRecentRecords>最近の記録：{0} 件（直近 {1} 件を保持）。</MEASFR_Stand_InspectRecentRecords>
+  <MEASFR_Stand_InspectAssigned>安置予定：{0}。</MEASFR_Stand_InspectAssigned>
+  <MEASFR_VisitKind_Dwell>立ち止まって見つめた</MEASFR_VisitKind_Dwell>
+  <MEASFR_VisitKind_Admire>じっくり鑑賞した</MEASFR_VisitKind_Admire>
+  <MEASFR_VisitKind_Wipe>拭き清めた</MEASFR_VisitKind_Wipe>
+  <MEASFR_VisitKind_Rescue>救助を完了した</MEASFR_VisitKind_Rescue>
+  <MEASFR_Social_Unperceived>当時は意識がはっきりしておらず、主観的な印象は残らなかった。</MEASFR_Social_Unperceived>
+  <MEASFR_Social_React_RescuedGrateful>無事に救い出されたことを実感し、安堵と感謝が残った</MEASFR_Social_React_RescuedGrateful>
+  <MEASFR_Social_React_RescuedNeutral>ベッドへ運ばれたことには気づいていたが、気持ちは抑えたままだった</MEASFR_Social_React_RescuedNeutral>
+  <MEASFR_Social_React_WipeReassured>慣れた丁寧な手入れに少し安心した</MEASFR_Social_React_WipeReassured>
+  <MEASFR_Social_React_WipeUneasy>身動きできないまま拭かれ、強い気恥ずかしさと居心地の悪さを覚えた</MEASFR_Social_React_WipeUneasy>
+  <MEASFR_Social_React_WipeNeutral>表面を拭かれたことに気づいたが、落ち着いて受け止めた</MEASFR_Social_React_WipeNeutral>
+  <MEASFR_Social_React_PublicExposed>人目のある部屋でじっと見られ、晒されるような恥ずかしさを覚えた</MEASFR_Social_React_PublicExposed>
+  <MEASFR_Social_React_PublicIndulgent>人前で眺められること自体をさほど嫌だとは思わなかった</MEASFR_Social_React_PublicIndulgent>
+  <MEASFR_Social_React_QuietReassured>静かな部屋で馴染みの相手が訪ねてきて、気持ちが少し落ち着いた</MEASFR_Social_React_QuietReassured>
+  <MEASFR_Social_React_AdmireAwkward>彫像のように品定めされる視線に、少し気まずさを覚えた</MEASFR_Social_React_AdmireAwkward>
+  <MEASFR_Social_React_ObservedCalm>誰かがそばに立ち止まった気配を感じたが、心は穏やかだった</MEASFR_Social_React_ObservedCalm>
+  <MEASFR_Social_React_TouchCalm>その手の主が誰か分かり、落ち着きを保てた</MEASFR_Social_React_TouchCalm>
+  <MEASFR_Social_React_TouchAwkward>見知った手に触れられ、どう受け止めるべきか戸惑った</MEASFR_Social_React_TouchAwkward>
+  <MEASFR_Social_React_TouchQuietReassured>静かな部屋で親しい人に触れられ、少し心が安らいだ</MEASFR_Social_React_TouchQuietReassured>
+  <MEASFR_Social_React_TouchPublicExposed>そんなふうに触れられる姿を人に見られていると感じ、ひどく気恥ずかしかった</MEASFR_Social_React_TouchPublicExposed>
+  <MEASFR_Social_React_TouchPublicIndulgent>事情を知る人々の前で触れられても、気にならなかった</MEASFR_Social_React_TouchPublicIndulgent>
+  <MEASFR_Social_InspectNoVisits>覚醒封入記録：まだ実際の訪問記録はありません。</MEASFR_Social_InspectNoVisits>
+  <MEASFR_Social_InspectLatest>覚醒封入記録（{0} 件）：最新は {1} が{2}——{3}。</MEASFR_Social_InspectLatest>
+  <MEASFR_Social_InspectPostUnseal>解封後の余韻：{0} に対して（{1}）、話しかける気力は普段の約 {2}%。</MEASFR_Social_InspectPostUnseal>
+  <MEASFR_Mind_First_StoicNeat>指先の反応が半拍遅れている。この違和感、きちんと覚えておかないと。</MEASFR_Mind_First_StoicNeat>
+  <MEASFR_Mind_First_IronWill>手足の先が重い。無理に動かそうとせず、まず様子を見よう。</MEASFR_Mind_First_IronWill>
+  <MEASFR_Mind_First_Exhausted>指先がこわばっている。ただの疲れすぎかと思ったのに、違うらしい。</MEASFR_Mind_First_Exhausted>
+  <MEASFR_Mind_First_Default>手足の先が少し突っ張って、いつものように滑らかに動かない。</MEASFR_Mind_First_Default>
+  <MEASFR_Mind_Repeat_StoicNeat>また手足の先からこわばるあのリズムだ。この始まりは知っている。</MEASFR_Mind_Repeat_StoicNeat>
+  <MEASFR_Mind_Repeat_IronWill>覚えのある感覚が戻ってきた。落ち着いて、一つずつ対処しよう。</MEASFR_Mind_Repeat_IronWill>
+  <MEASFR_Mind_Repeat_Exhausted>またこのこわばりか……正直、もう何度も味わいたくはない。</MEASFR_Mind_Repeat_Exhausted>
+  <MEASFR_Mind_Repeat_Default>この突っ張る感じは知っている。また始まってしまったらしい。</MEASFR_Mind_Repeat_Default>
+  <MEASFR_Mind_Spread_StoicNeat>こわばりの範囲が広がり、動作の遅れがはっきりしてきた。</MEASFR_Mind_Spread_StoicNeat>
+  <MEASFR_Mind_Spread_IronWill>動きがどんどん鈍くなっている。無駄に体力を使わず温存しないと。</MEASFR_Mind_Spread_IronWill>
+  <MEASFR_Mind_Spread_Exhausted>重い感覚が四肢を這い上がってくる。ひと動きするだけでもくたびれる……いっそゆっくりでいい。</MEASFR_Mind_Spread_Exhausted>
+  <MEASFR_Mind_Spread_Default>硬い場所が増えてきた。急いで動こうとしても、体が考えについてこない。</MEASFR_Mind_Spread_Default>
+  <MEASFR_Mind_Restricted_StoicNeat>下半身が完全に言うことを聞かなくなった。今は自力で移動できない。</MEASFR_Mind_Restricted_StoicNeat>
+  <MEASFR_Mind_Restricted_IronWill>もう脚が支えきれない。自力で歩けない以上、焦らず落ち着いて待つしかない。</MEASFR_Mind_Restricted_IronWill>
+  <MEASFR_Mind_Restricted_Exhausted>とうとう一歩も歩けない。無理に足を運ばずに済むなら、かえって気が楽だ。</MEASFR_Mind_Restricted_Exhausted>
+  <MEASFR_Mind_Restricted_Default>もう自分では歩けない。脚が思い通りにならないというのは、こんな感覚なのか。</MEASFR_Mind_Restricted_Default>
+  <MEASFR_Mind_Sealed_StoicNeat>体は完全に止まったが、思考はまだ鮮明だ。今は冷静さを保とう。</MEASFR_Mind_Sealed_StoicNeat>
+  <MEASFR_Mind_Sealed_IronWill>動くことも話すこともできない。それでも意識が残っているなら、踏ん張るには十分だ。</MEASFR_Mind_Sealed_IronWill>
+  <MEASFR_Mind_Sealed_Exhausted>何もできないのに、頭だけははっきりしている。なら、いっそ休んでしまおう。</MEASFR_Mind_Sealed_Exhausted>
+  <MEASFR_Mind_Sealed_Default>体じゅう微動だにせず、声も出ない。ただ思考だけが回っている。</MEASFR_Mind_Sealed_Default>
+  <MEASFR_Mind_Tended_StoicNeat>さっきの処置は手際よかった。効くかどうかは、もう少し経過を見る必要がある。</MEASFR_Mind_Tended_StoicNeat>
+  <MEASFR_Mind_Tended_IronWill>手当は終わった。結果がどうあれ、少なくとも一歩は前へ進んだはずだ。</MEASFR_Mind_Tended_IronWill>
+  <MEASFR_Mind_Tended_Exhausted>手当をしてもらった。効くのかどうかは分からないけれど、ひと息ついて様子を見よう。</MEASFR_Mind_Tended_Exhausted>
+  <MEASFR_Mind_Tended_Default>いま手当を受けたところだ。効いてくれるかは分からないけれど、待つしかない。</MEASFR_Mind_Tended_Default>
+  <MEASFR_Mind_Reversing_StoicNeat>こわばりが順を追って引いていく。ようやく正しい方向へ向かい始めた。</MEASFR_Mind_Reversing_StoicNeat>
+  <MEASFR_Mind_Reversing_IronWill>あの締めつけが少し緩んだ。いい兆しだ、このまま持ちこたえよう。</MEASFR_Mind_Reversing_IronWill>
+  <MEASFR_Mind_Reversing_Exhausted>体じゅうの鉛のような重みが引いていく。ようやく少し軽くなった。</MEASFR_Mind_Reversing_Exhausted>
+  <MEASFR_Mind_Reversing_Default>こわばりが少しずつ戻っていくのが分かって、思わず息を吐いた。</MEASFR_Mind_Reversing_Default>
+  <MEASFR_Mind_Released_StoicNeat>今回の固化はようやく完全に引いた。まずは自分の状態を確認しよう。</MEASFR_Mind_Released_StoicNeat>
+  <MEASFR_Mind_Released_IronWill>こわばりはすっかり消えた。これで一山越えたが、気を緩めてはいけない。</MEASFR_Mind_Released_IronWill>
+  <MEASFR_Mind_Released_Exhausted>今度こそ完全に抜けた。もうそう簡単にはぶり返さないでほしい。</MEASFR_Mind_Released_Exhausted>
+  <MEASFR_Mind_Released_Default>こわばりがすっかり消えた。本当に終わったんだな。</MEASFR_Mind_Released_Default>
+  <MEASFR_Category_LivingStatues_Label>生きた彫像</MEASFR_Category_LivingStatues_Label>
+  <MEASFR_Statue_Base_Label>生きた彫像</MEASFR_Statue_Base_Label>
+  <MEASFR_Statue_Base_Desc>材質固化が行き着くところまで進んだ末に残される静滞の外殻。一見すればただの石像や金属像と変わらないが、中の人物は着衣や装備ごと生きたまま封じられており、共鳴解封注射剤だけがその身を現世へ呼び戻せる。\n\n硬い外殻は風雨から中の身を守ってくれる反面、もっとも脆い急所でもある——外殻が砕け散れば、中の命もそこで完全に絶たれる。</MEASFR_Statue_Base_Desc>
+  <MEASFR_Statue_Label>{0}の生きた彫像（{1}）</MEASFR_Statue_Label>
+  <MEASFR_Statue_ArtTitle>静寂の{0}像：{1}</MEASFR_Statue_ArtTitle>
+  <MEASFR_Statue_ArtDesc>この{1}の生きた彫像は {0} の姿と表情をそのまま留めている。記録によれば「{2}」により{3}にて封入された（管理番号 {4}）。</MEASFR_Statue_ArtDesc>
+  <MEASFR_Statue_InspectCore>材質：{0}｜美しさ：{1}</MEASFR_Statue_InspectCore>
+  <MEASFR_Statue_InspectArt>銘文：{0}</MEASFR_Statue_InspectArt>
+  <MEASFR_Statue_InspectOrigin>封入由来：{0}（場所：{1}）｜最近の記録：{2} 件（直近 {3} 件を保持）。</MEASFR_Statue_InspectOrigin>
+  <MEASFR_Statue_InspectUnsealQueued>共鳴解封注射剤による解封を予約済み。</MEASFR_Statue_InspectUnsealQueued>
+  <MEASFR_Statue_NeedResearch>購入品はそのまま使用可（研究は自作レシピのみ解放）</MEASFR_Statue_NeedResearch>
+  <MEASFR_Statue_NeedAntidote>到達可能な共鳴解封注射剤がありません（トレーダーから購入するか、研究して自作してください）</MEASFR_Statue_NeedAntidote>
+  <MEASFR_Statue_IncapableDoctor>操作不能</MEASFR_Statue_IncapableDoctor>
+  <MEASFR_Statue_UnsealUnavailable>現在は解封できません</MEASFR_Statue_UnsealUnavailable>
+  <MEASFR_Statue_UnsealBlocked>{0} を解封できません：周囲に立てる空きマスがありません。注射剤は消費されませんでした。</MEASFR_Statue_UnsealBlocked>
+  <MEASFR_Gizmo_UnsealStatue_Label>解封注射剤を使用</MEASFR_Gizmo_UnsealStatue_Label>
+  <MEASFR_Gizmo_UnsealStatue_Desc>入植者に共鳴解封注射剤を 1 本持参させて解封し、中の人物を救い出して徐々に回復させる。購入品は研究不要で使用できる。</MEASFR_Gizmo_UnsealStatue_Desc>
+  <MEASFR_Gizmo_UnsealStatue_DescWithRisk>{0}。入植者に共鳴解封注射剤を 1 本持参させて解封し、成功すると中の人物が徐々に回復する。外殻が砕かれると中の人も命を落とす。</MEASFR_Gizmo_UnsealStatue_DescWithRisk>
+  <MEASFR_Gizmo_ReconfirmRisk_Label>解封リスクを再確認</MEASFR_Gizmo_ReconfirmRisk_Label>
+  <MEASFR_Statue_InspectDurability>外殻耐久：{0} / {1}。外殻が砕かれない限りダメージは外殻が受け止めるが、砕かれると中の人も命を落とす。</MEASFR_Statue_InspectDurability>
+  <MEASFR_Statue_InspectUnsealRisk>彫像が損傷中：現在の解封成功率 {0}。失敗しても注射剤を 1 本消費するため、先に建築担当で修理可能。</MEASFR_Statue_InspectUnsealRisk>
+  <MEASFR_Statue_InspectUnsealRiskFull>外殻は完全：解封は確実に成功（100%）し、共鳴解封注射剤を 1 本消費する。</MEASFR_Statue_InspectUnsealRiskFull>
+  <MEASFR_Statue_InspectUnsealRiskConfirmed>損傷状態での解封リスクを確認済み。待機中に再び損傷した場合は一時停止し、再確認が必要になります。</MEASFR_Statue_InspectUnsealRiskConfirmed>
+  <MEASFR_Statue_InspectUnsealRiskAwaiting>彫像が損傷しているため、注射前にリスク確認が必要です。</MEASFR_Statue_InspectUnsealRiskAwaiting>
+  <MEASFR_UnsealRisk_InlineFull>外殻完全（成功率 100%）、注射剤 1 本消費</MEASFR_UnsealRisk_InlineFull>
+  <MEASFR_UnsealRisk_InlineDamaged>彫像損傷中（成功率 {0}、失敗時も 1 本消費・先に修理可）</MEASFR_UnsealRisk_InlineDamaged>
+  <MEASFR_Float_UnsealStatueRisk>{0} を解封（成功率 {1}、失敗時も 1 本消費・先に修理可）</MEASFR_Float_UnsealStatueRisk>
+  <MEASFR_Float_UnsealStatueGuaranteed>{0} を解封（外殻完全、注射剤 1 本消費）</MEASFR_Float_UnsealStatueGuaranteed>
+  <MEASFR_Float_PrioritizeRepairStatue>{0} を優先して修理</MEASFR_Float_PrioritizeRepairStatue>
+  <MEASFR_UnsealRisk_DialogTitle>損傷した彫像の解封リスク確認</MEASFR_UnsealRisk_DialogTitle>
+  <MEASFR_UnsealRisk_DialogText>{0} の外殻が損傷しており（耐久 {1}/{2}）、現在の解封成功率は {3} です。失敗しても共鳴解封注射剤を 1 本消費しますが、中の人は傷つかず、後から再挑戦できます。\n\n建築担当に資材不要で外殻を修理させれば成功率を戻せます。このまま現在のリスクで注射しますか？</MEASFR_UnsealRisk_DialogText>
+  <MEASFR_UnsealRisk_ChangedMessage>確認前に {0} がさらに損傷し、解封リスクが上昇しました。注射は行われず注射剤も消費されていません。現在の成功率を確認して再度決定してください。</MEASFR_UnsealRisk_ChangedMessage>
+  <MEASFR_UnsealRisk_PausedMessage>待機中に {0} がさらに損傷したため、解封が一時停止しました。元の耐久まで修理するか、現在のリスクを再確認してください。</MEASFR_UnsealRisk_PausedMessage>
+  <MEASFR_UnsealRisk_FailedMessage>{0} の解封に失敗し、共鳴解封注射剤を 1 本消費しました。彫像も中の人もそのままのため、修理後に改めて解封を指示できます。</MEASFR_UnsealRisk_FailedMessage>
+  <MEASFR_UnsealRisk_NeedsConfirmation>彫像が損傷しており、現在の解封リスクが未確認です</MEASFR_UnsealRisk_NeedsConfirmation>
+  <MEASFR_Gizmo_RotateStatue_Label>向きを回転</MEASFR_Gizmo_RotateStatue_Label>
+  <MEASFR_Gizmo_RotateStatue_Desc>この彫像の展示の向きを時計回りに回転させる。</MEASFR_Gizmo_RotateStatue_Desc>
+  <MEASFR_Float_UnsealStatue>共鳴解封注射剤で {0} を解封</MEASFR_Float_UnsealStatue>
+  <MEASFR_Float_UnsealStatue_Disabled>{0} を解封できない（{1}）</MEASFR_Float_UnsealStatue_Disabled>
+  <MEASFR_Job_UnsealStatue>TargetA に共鳴解封注射剤を投与中。</MEASFR_Job_UnsealStatue>
+  <MEASFR_Job_RepairStatue>TargetA の外殻を修理中。</MEASFR_Job_RepairStatue>
+  <MEASFR_WorkGiver_RepairStatue_Label>損傷した生きた彫像を修理</MEASFR_WorkGiver_RepairStatue_Label>
+  <MEASFR_WorkGiver_RepairStatue_Verb>修理</MEASFR_WorkGiver_RepairStatue_Verb>
+  <MEASFR_WorkGiver_RepairStatue_Gerund>修理中</MEASFR_WorkGiver_RepairStatue_Gerund>
+  <MEASFR_Job_CarryStatueToStand>TargetA を展示台へ運搬中。</MEASFR_Job_CarryStatueToStand>
+  <MEASFR_WorkGiver_UnsealStatue_Label>生きた彫像を解封</MEASFR_WorkGiver_UnsealStatue_Label>
+  <MEASFR_WorkGiver_UnsealStatue_Verb>解封</MEASFR_WorkGiver_UnsealStatue_Verb>
+  <MEASFR_WorkGiver_UnsealStatue_Gerund>解封中</MEASFR_WorkGiver_UnsealStatue_Gerund>
+  <MEASFR_WorkGiver_CarryStatueToStand_Label>生きた彫像を展示</MEASFR_WorkGiver_CarryStatueToStand_Label>
+  <MEASFR_WorkGiver_CarryStatueToStand_Verb>展示台へ運ぶ</MEASFR_WorkGiver_CarryStatueToStand_Verb>
+  <MEASFR_WorkGiver_CarryStatueToStand_Gerund>展示台へ運搬中</MEASFR_WorkGiver_CarryStatueToStand_Gerund>
+  <MEASFR_Statue_History_Header>来歴：</MEASFR_Statue_History_Header>
+  <MEASFR_StatueEvt_Materialized>そのまま固まり、一体の生きた彫像となった。</MEASFR_StatueEvt_Materialized>
+  <MEASFR_StatueEvt_MountedOnStand>展示台に安置された。</MEASFR_StatueEvt_MountedOnStand>
+  <MEASFR_StatueEvt_Observed>誰かが立ち止まって眺めた。</MEASFR_StatueEvt_Observed>
+  <MEASFR_StatueEvt_Admired>誰かがじっくりと見入った。</MEASFR_StatueEvt_Admired>
+  <MEASFR_StatueEvt_Wiped>誰かが表面の埃を拭い去った。</MEASFR_StatueEvt_Wiped>
+  <MEASFR_StatueEvt_GearReleased>所持品がその傍らに戻された。</MEASFR_StatueEvt_GearReleased>
+  <MEASFR_Flora_Inspect_CellMaterial>岩盤材質：{0}（採取 {1}/{2} 回）</MEASFR_Flora_Inspect_CellMaterial>
+  <MEASFR_Item_CatalystTyped_Label>{0}固化触媒液</MEASFR_Item_CatalystTyped_Label>
+  <MEASFR_Item_CatalystTyped_Desc>石化樹脂に細かく砕いた{0}の微粒を混ぜ合わせて調合した特製の固化触媒液。飲み下すと、体は瓶の中の種となる紋様にならい、着実に{0}の材質固化へと向かっていく。</MEASFR_Item_CatalystTyped_Desc>
+  <MEASFR_Recipe_CatalystTyped_Label>{0}固化触媒液を調合</MEASFR_Recipe_CatalystTyped_Label>
+  <MEASFR_Recipe_CatalystTyped_Desc>石化樹脂と{0}から{0}固化触媒液を 1 本調合する。</MEASFR_Recipe_CatalystTyped_Desc>
+  <MEASFR_Recipe_CatalystTyped_Job>{0}固化触媒液を調合中。</MEASFR_Recipe_CatalystTyped_Job>
+  <MEASFR_Recipe_CatalystRefinedTyped_Label>{0}固化触媒液を精製 ×3</MEASFR_Recipe_CatalystRefinedTyped_Label>
+  <MEASFR_Recipe_CatalystRefinedTyped_Desc>石化樹脂・ニュートロアミンと{0}から{0}固化触媒液を 3 本まとめて精製する。</MEASFR_Recipe_CatalystRefinedTyped_Desc>
+  <MEASFR_Recipe_CatalystRefinedTyped_Job>{0}固化触媒液を精製中。</MEASFR_Recipe_CatalystRefinedTyped_Job>
+  <MEASFR_Antidote_UseOnStatue>生きた彫像に{0_label}を使用...</MEASFR_Antidote_UseOnStatue>
+  <MEASFR_Statue_UnsealMustBeOnMap>解封注射剤を使うには、先に彫像をマップ上の地面に置く必要があります。</MEASFR_Statue_UnsealMustBeOnMap>
+  <MEASFR_Statue_UnsealRecoveryFailed>{0} の解封回復を開始できなかったため、注射剤を消費せず彫像のまま維持しました。</MEASFR_Statue_UnsealRecoveryFailed>
+  <MEASFR_Statue_UnsealSucceeded>{0} に共鳴解封注射剤を使用し、元の人物が解放されて緩やかな回復に入りました。</MEASFR_Statue_UnsealSucceeded>
+  <MEASFR_Gizmo_InspectInnerPawn_Label>経歴を見る</MEASFR_Gizmo_InspectInnerPawn_Label>
+  <MEASFR_Gizmo_InspectInnerPawn_Desc>彫像の中に封じられている人物の経歴・スキル・人間関係・来歴を確認する。</MEASFR_Gizmo_InspectInnerPawn_Desc>
+  <MEASFR_StatueEvt_RecoveryCustody>一時的に保護・保管された。</MEASFR_StatueEvt_RecoveryCustody>
+  <MEASFR_StatueEvt_ReturnedFromCustody>再び地上へ戻され安置された。</MEASFR_StatueEvt_ReturnedFromCustody>
+  <MEASFR_Hint_StateVanilla>段階：{0}／固化：{1}%／免疫：{2}%（免疫獲得速度 {3}%）。</MEASFR_Hint_StateVanilla>
+  <MEASFR_Hint_ImmuneRecovering>免疫を獲得済み。固化は自然に引いています（残り約 {0} 時間）。</MEASFR_Hint_ImmuneRecovering>
+  <MEASFR_Hint_MigratedVanilla>通常の医療手当と免疫システムへ統合されました。従来の抵抗値と手当品質は引き継がれています。</MEASFR_Hint_MigratedVanilla>
+  <MEASFR_Event_MigratedVanilla>通常の免疫システムへ移行：免疫 {0}%、手当品質 {1}% を引き継ぎ。</MEASFR_Event_MigratedVanilla>
+  <MEASFR_StatueEvt_OffMapDepart>この地を離れた。</MEASFR_StatueEvt_OffMapDepart>
+  <MEASFR_StatueEvt_OffMapReturn>のちに再び地上に戻った。</MEASFR_StatueEvt_OffMapReturn>
+  <MEASFR_Job_TouchStatue>生きた彫像に触れている。</MEASFR_Job_TouchStatue>
+  <MEASFR_Float_TouchStatue>生きた彫像に触れる：{0}</MEASFR_Float_TouchStatue>
+  <MEASFR_Float_TouchStatue_Disabled>生きた彫像に触れる：{0}（{1}）</MEASFR_Float_TouchStatue_Disabled>
+  <MEASFR_StatueEvt_Touched>誰かが手を伸ばして触れた。</MEASFR_StatueEvt_Touched>
+  <MEASFR_Touch_Unavailable>その彫像は現在利用できない</MEASFR_Touch_Unavailable>
+  <MEASFR_Touch_MustBeOnMap>彫像がマップ上にない</MEASFR_Touch_MustBeOnMap>
+  <MEASFR_Touch_NoInnerPawn>彫像の中に誰も入っていない</MEASFR_Touch_NoInnerPawn>
+  <MEASFR_Touch_NotColonist>操作可能な自派閥入植者のみ実行できる</MEASFR_Touch_NotColonist>
+  <MEASFR_Touch_Self>封入された本人が自分に触れることはできない</MEASFR_Touch_Self>
+  <MEASFR_Touch_ActorDowned>その入植者はダウンまたは死亡している</MEASFR_Touch_ActorDowned>
+  <MEASFR_Touch_ActorOffMap>その入植者は彫像と同じマップにいない</MEASFR_Touch_ActorOffMap>
+  <MEASFR_Touch_ActorMental>その入植者は精神崩壊中である</MEASFR_Touch_ActorMental>
+  <MEASFR_Touch_ActorIncapable>その入植者は意識がないか手を使えない</MEASFR_Touch_ActorIncapable>
+  <MEASFR_Touch_ActorNotEligible>その入植者の成人資格を確認できない</MEASFR_Touch_ActorNotEligible>
+  <MEASFR_Touch_StatueNotEligible>封入されている人物の成人資格を確認できない</MEASFR_Touch_StatueNotEligible>
+  <MEASFR_Touch_CannotReach>彫像に触れられる隣接マスへ到達できない</MEASFR_Touch_CannotReach>
+  <MEASFR_Touch_Reserved>その彫像はすでに予約されている</MEASFR_Touch_Reserved>
+  <MEASFR_Reason_StatueTouch>生きた彫像として封入されている間に触れられた</MEASFR_Reason_StatueTouch>
+  <MEASFR_Reason_StatueContact>生きた彫像として封入されている間に触れられるか手入れされた</MEASFR_Reason_StatueContact>
+  <MEASFR_StatueFeedback_FirstLucid>ようやく意識が晴れ上がったとき、身動き一つできずにいたあいだ、外殻越しに {0} 回の接触があったことを思い出した。触れられた温もりと不安が今も消えずに残っている。</MEASFR_StatueFeedback_FirstLucid>
+  <MEASFR_StatueFeedback_TouchOnly>ようやく意識が晴れ上がったとき、硬い外殻越しに何者かの手が押し当てられた感触を思い出した。それが誰だったのか最後まで分からず、落ち着かない気分が残っている。</MEASFR_StatueFeedback_TouchOnly>
+  <MEASFR_StatueFeedback_WipeOnly>ようやく意識が晴れ上がったとき、硬い外殻を布が拭う感触を思い出した。手入れしてくれた相手が誰なのか分からぬまま、言い知れない不安だけが残っている。</MEASFR_StatueFeedback_WipeOnly>
+  <MEASFR_StatueFeedback_TouchAndWipe>ようやく意識が晴れ上がったとき、硬い外殻を手と布が交互になぞった感触を思い出した。誰だったのか最後まで分からず、確信の持てない感覚がいまもまとわりつく。</MEASFR_StatueFeedback_TouchAndWipe>
+  <MEASFR_Job_WhisperStatue>運ぶ前に生きた彫像へそっと語りかけている。</MEASFR_Job_WhisperStatue>
+  <MEASFR_Float_WhisperStatue>そっと声をかける：{0}</MEASFR_Float_WhisperStatue>
+  <MEASFR_Float_WhisperStatue_Disabled>そっと声をかける：{0}（{1}）</MEASFR_Float_WhisperStatue_Disabled>
+  <MEASFR_Whisper_Unavailable>この彫像は今、声かけを受けられない</MEASFR_Whisper_Unavailable>
+  <MEASFR_Whisper_MustBeOnMap>彫像がマップ上にない</MEASFR_Whisper_MustBeOnMap>
+  <MEASFR_Whisper_NoInnerPawn>彫像の中に誰も入っていない</MEASFR_Whisper_NoInnerPawn>
+  <MEASFR_Whisper_NotColonist>操作可能な自派閥入植者のみ実行できる</MEASFR_Whisper_NotColonist>
+  <MEASFR_Whisper_Self>封入された本人が自分に語りかけることはできない</MEASFR_Whisper_Self>
+  <MEASFR_Whisper_ActorDowned>その入植者はダウンまたは死亡している</MEASFR_Whisper_ActorDowned>
+  <MEASFR_Whisper_ActorOffMap>その入植者は彫像と同じマップにいない</MEASFR_Whisper_ActorOffMap>
+  <MEASFR_Whisper_ActorMental>その入植者は精神崩壊中である</MEASFR_Whisper_ActorMental>
+  <MEASFR_Whisper_ActorIncapable>その入植者ははっきり話すことができない</MEASFR_Whisper_ActorIncapable>
+  <MEASFR_Whisper_CannotSpeak>その入植者は現在発声できない</MEASFR_Whisper_CannotSpeak>
+  <MEASFR_Whisper_SubjectUnaware>相手は今、声を聞き取れるほど意識がはっきりしていない</MEASFR_Whisper_SubjectUnaware>
+  <MEASFR_Whisper_SubjectDeaf>相手は今、音が聞こえない状態だ</MEASFR_Whisper_SubjectDeaf>
+  <MEASFR_StatueEvt_HeardTell>誰かがそばで静かに語りかけた。</MEASFR_StatueEvt_HeardTell>
+  <MEASFR_StatueEvt_Carried>抱え上げられて運ばれた。</MEASFR_StatueEvt_Carried>
+  <MEASFR_VisitKind_Whisper>そっと声をかけた</MEASFR_VisitKind_Whisper>
+  <MEASFR_VisitKind_Carry>抱えて運んだ</MEASFR_VisitKind_Carry>
+  <MEASFR_Social_React_SealedAnonymousContact>触れられた感触はあったが、誰なのかは分からなかった</MEASFR_Social_React_SealedAnonymousContact>
+  <MEASFR_Social_React_RecognizedVoice>聞き覚えのある声だと分かった</MEASFR_Social_React_RecognizedVoice>
+  <MEASFR_Social_React_RecognizedVoiceReassured>信頼できる馴染みの声だと分かり、少し心が落ち着いた</MEASFR_Social_React_RecognizedVoiceReassured>
+  <MEASFR_Social_React_RecognizedVoiceUneasy>警戒している相手の声だと気づき、密かに身構えた</MEASFR_Social_React_RecognizedVoiceUneasy>
+  <MEASFR_Social_React_CarriedExposed>人前で馴染みの相手に抱え上げられ、気恥ずかしさを覚えた</MEASFR_Social_React_CarriedExposed>
+  <MEASFR_Social_React_CarriedKindly>信頼する相手にしっかりと抱え上げられ、安心感を覚えた</MEASFR_Social_React_CarriedKindly>
+  <MEASFR_Social_React_CarriedUneasy>見知った相手に抱え上げられても、やはり不安が拭えなかった</MEASFR_Social_React_CarriedUneasy>
+  <MEASFR_Social_React_CarriedCalm>運んでいるのが顔見知りだと気づき、落ち着いて身を委ねた</MEASFR_Social_React_CarriedCalm>
+  <MEASFR_SubjectiveTime_Fragment>ほんの刹那のように</MEASFR_SubjectiveTime_Fragment>
+  <MEASFR_SubjectiveTime_Brief>わずかなひとときのように</MEASFR_SubjectiveTime_Brief>
+  <MEASFR_SubjectiveTime_Intermittent>途切れ途切れの長い道程のように</MEASFR_SubjectiveTime_Intermittent>
+  <MEASFR_SubjectiveTime_Lingering>果てしなく引き伸ばされた時間のように</MEASFR_SubjectiveTime_Lingering>
+  <MEASFR_SubjectiveTime_Unspecified>言葉にしがたい時間のように</MEASFR_SubjectiveTime_Unspecified>
+  <MEASFR_StatueFeedback_B2_AnonymousContact>硬い外殻越しに誰かの手が触れたが、その主は最後まで分からなかった。</MEASFR_StatueFeedback_B2_AnonymousContact>
+  <MEASFR_StatueFeedback_B2_RecognizedContact>それが {0} の手だと分かったが、あの瞬間に本当に安心していたのかどうかは今でも分からない。</MEASFR_StatueFeedback_B2_RecognizedContact>
+  <MEASFR_StatueFeedback_B2_AnonymousCarry>誰のものとも知れない手に抱え上げられ、揺られ、下ろされた。その間は{0}感じられた。</MEASFR_StatueFeedback_B2_AnonymousCarry>
+  <MEASFR_StatueFeedback_B2_RecognizedCarry>あなたを抱え上げ、揺らしながら運んで下ろしたのは {0} だった。その間は{1}感じられた。</MEASFR_StatueFeedback_B2_RecognizedCarry>
+  <MEASFR_StatueFeedback_B2_HeardVoice>これから抱え上げると静かに告げる声が聞こえたが、誰の声かは分からなかった。</MEASFR_StatueFeedback_B2_HeardVoice>
+  <MEASFR_StatueFeedback_B2_RecognizedVoice>これから抱え上げると静かに告げたのは {0} の声だと分かった。</MEASFR_StatueFeedback_B2_RecognizedVoice>
+  <MEASFR_Job_ReclaimStatue>TargetA を解体処理中。</MEASFR_Job_ReclaimStatue>
+  <MEASFR_Float_ReclaimStatue_Smelt>彫像を精錬：{0}</MEASFR_Float_ReclaimStatue_Smelt>
+  <MEASFR_Float_ReclaimStatue_Decompose>彫像を分解：{0}</MEASFR_Float_ReclaimStatue_Decompose>
+  <MEASFR_Float_ReclaimStatue_Blocked>彫像を処理：{0}（{1}）</MEASFR_Float_ReclaimStatue_Blocked>
+  <MEASFR_Float_ReclaimStatue_Disabled>{0}（{1}）</MEASFR_Float_ReclaimStatue_Disabled>
+  <MEASFR_Reclamation_DialogTitle_Smelt>彫像の精錬</MEASFR_Reclamation_DialogTitle_Smelt>
+  <MEASFR_Reclamation_DialogTitle_Decompose>彫像の分解</MEASFR_Reclamation_DialogTitle_Decompose>
+  <MEASFR_Reclamation_Confirm_Smelt>精錬すると {0} は永久に死亡し、二度と解封できなくなります。</MEASFR_Reclamation_Confirm_Smelt>
+  <MEASFR_Reclamation_Confirm_Decompose>分解すると {0} は永久に死亡し、二度と解封できなくなります。</MEASFR_Reclamation_Confirm_Decompose>
+  <MEASFR_Reclamation_DialogIdentity>封入者：{0}（ID {1}、生物学的年齢 {2} 歳）</MEASFR_Reclamation_DialogIdentity>
+  <MEASFR_Reclamation_DialogIdentity_Animal>動物：{0}（種族：{1}、ID {2}、封入時体格 {3}）</MEASFR_Reclamation_DialogIdentity_Animal>
+  <MEASFR_Reclamation_DialogMaterial>材質：{0}</MEASFR_Reclamation_DialogMaterial>
+  <MEASFR_Reclamation_DialogWorker>作業者：{0}</MEASFR_Reclamation_DialogWorker>
+  <MEASFR_Reclamation_DialogProduct>見込み産出：{0} × {1}</MEASFR_Reclamation_DialogProduct>
+  <MEASFR_Reclamation_DialogStation>作業設備：{0}</MEASFR_Reclamation_DialogStation>
+  <MEASFR_Reclamation_Succeeded_Smelt>{0} の{1}彫像を精錬し、{3} を {2} 個得た。</MEASFR_Reclamation_Succeeded_Smelt>
+  <MEASFR_Reclamation_Succeeded_Decompose>{0} の{1}彫像を分解し、{3} を {2} 個得た。</MEASFR_Reclamation_Succeeded_Decompose>
+  <MEASFR_Reclamation_Rejected>{0} の彫像を処理できません：{1}</MEASFR_Reclamation_Rejected>
+  <MEASFR_Reclamation_Reason_InvalidMaterial>材質情報が無効</MEASFR_Reclamation_Reason_InvalidMaterial>
+  <MEASFR_Reclamation_Reason_NoRecoverableMaterial>回収できる素材がない</MEASFR_Reclamation_Reason_NoRecoverableMaterial>
+  <MEASFR_Reclamation_Reason_NotOnMap>彫像がマップ上にない</MEASFR_Reclamation_Reason_NotOnMap>
+  <MEASFR_Reclamation_Reason_Carried>彫像が運搬中</MEASFR_Reclamation_Reason_Carried>
+  <MEASFR_Reclamation_Reason_Custody>彫像が保管中</MEASFR_Reclamation_Reason_Custody>
+  <MEASFR_Reclamation_Reason_OnStand>先に展示台から下ろす必要がある</MEASFR_Reclamation_Reason_OnStand>
+  <MEASFR_Reclamation_Reason_UnsealQueued>すでに解封が予約されている</MEASFR_Reclamation_Reason_UnsealQueued>
+  <MEASFR_Reclamation_Reason_MissingInner>彫像の中に誰もいない</MEASFR_Reclamation_Reason_MissingInner>
+  <MEASFR_Reclamation_Reason_InnerDead>中の人はすでに死亡している</MEASFR_Reclamation_Reason_InnerDead>
+  <MEASFR_Reclamation_Reason_NotAdult>中の人が成人と確認できない</MEASFR_Reclamation_Reason_NotAdult>
+  <MEASFR_Reclamation_Reason_StaleIdentity>対象が変化した</MEASFR_Reclamation_Reason_StaleIdentity>
+  <MEASFR_Reclamation_Reason_StaleConfirmation>状況が変わったため再度指示してください</MEASFR_Reclamation_Reason_StaleConfirmation>
+  <MEASFR_Reclamation_Reason_HasGear>中の人が保全できない所持品を持ったまま</MEASFR_Reclamation_Reason_HasGear>
+  <MEASFR_Reclamation_Reason_QuestGear>中の人が固定品またはクエスト品を持ったまま</MEASFR_Reclamation_Reason_QuestGear>
+  <MEASFR_Reclamation_Reason_GearPending>所持品がまだ整理されていない</MEASFR_Reclamation_Reason_GearPending>
+  <MEASFR_Reclamation_Reason_GearUnloadPending>所持品が荷下ろし待ち</MEASFR_Reclamation_Reason_GearUnloadPending>
+  <MEASFR_Reclamation_Reason_WorkerUnavailable>作業者が現在作業できない</MEASFR_Reclamation_Reason_WorkerUnavailable>
+  <MEASFR_Reclamation_Reason_WorkerNotColonist>操作可能な入植者ではない</MEASFR_Reclamation_Reason_WorkerNotColonist>
+  <MEASFR_Reclamation_Reason_CraftingDisabled>工芸作業が無効</MEASFR_Reclamation_Reason_CraftingDisabled>
+  <MEASFR_Reclamation_Reason_NoCraftingSkill>工芸スキルがない</MEASFR_Reclamation_Reason_NoCraftingSkill>
+  <MEASFR_Reclamation_Reason_WorkerCarrying>作業者が別の物を運んでいる</MEASFR_Reclamation_Reason_WorkerCarrying>
+  <MEASFR_Reclamation_Reason_StatueUnreachable>彫像に到達できない</MEASFR_Reclamation_Reason_StatueUnreachable>
+  <MEASFR_Reclamation_Reason_StatueBusy>彫像が予約済み</MEASFR_Reclamation_Reason_StatueBusy>
+  <MEASFR_Reclamation_Reason_StatueForbidden>彫像が使用禁止になっている</MEASFR_Reclamation_Reason_StatueForbidden>
+  <MEASFR_Reclamation_Reason_NoStation>適切な作業設備が見つからない</MEASFR_Reclamation_Reason_NoStation>
+  <MEASFR_Reclamation_Reason_NoPower>作業設備に電力が来ていない</MEASFR_Reclamation_Reason_NoPower>
+  <MEASFR_Reclamation_Reason_StationUnreachable>作業設備に到達できない</MEASFR_Reclamation_Reason_StationUnreachable>
+  <MEASFR_Reclamation_Reason_StationBusy>作業設備が使用中</MEASFR_Reclamation_Reason_StationBusy>
+  <MEASFR_Reclamation_Reason_StationNoSpace>作業設備のそばに空きスペースがない</MEASFR_Reclamation_Reason_StationNoSpace>
+  <MEASFR_Reclamation_Reason_StationInvalid>作業設備が利用できない</MEASFR_Reclamation_Reason_StationInvalid>
+  <MEASFR_Reclamation_Reason_NoOutputSpace>産出物を置く場所がない</MEASFR_Reclamation_Reason_NoOutputSpace>
+  <MEASFR_Reclamation_Reason_NoDropCell>周囲に降り立てる空きマスがない</MEASFR_Reclamation_Reason_NoDropCell>
+  <MEASFR_Reclamation_Reason_TooFar>作業設備から遠すぎる</MEASFR_Reclamation_Reason_TooFar>
+  <MEASFR_Reclamation_Reason_WorkInterrupted>処理が中断された</MEASFR_Reclamation_Reason_WorkInterrupted>
+  <MEASFR_Reclamation_Reason_ReleaseFailed>彫像から中の人を取り出せなかった</MEASFR_Reclamation_Reason_ReleaseFailed>
+  <MEASFR_Reclamation_Reason_DeathNotCommitted>死亡処理を完了できなかった</MEASFR_Reclamation_Reason_DeathNotCommitted>
+  <MEASFR_Reclamation_Reason_OutputInvalid>産出情報が無効</MEASFR_Reclamation_Reason_OutputInvalid>
+  <MEASFR_Reclamation_Reason_OrderMismatch>指示と対象が一致しない</MEASFR_Reclamation_Reason_OrderMismatch>
+  <MEASFR_Reclamation_Reason_NotEligibleAnimal>処理対象となる動物彫像ではない</MEASFR_Reclamation_Reason_NotEligibleAnimal>
+  <MEASFR_Reclamation_Reason_AnimalSnapshotInvalid>有効な封入時体格スナップショットがない</MEASFR_Reclamation_Reason_AnimalSnapshotInvalid>
+  <MEASFR_Reclamation_Reason_AnimalSnapshotMismatch>封入時体格スナップショットが対象と一致しない</MEASFR_Reclamation_Reason_AnimalSnapshotMismatch>
+  <MEASFR_Reclamation_Reason_NoYield>体格が小さすぎて回収できる素材がない</MEASFR_Reclamation_Reason_NoYield>
+  <MEASFR_Job_AdministerAnimalCatalyst>動物に固化触媒液を投与中。</MEASFR_Job_AdministerAnimalCatalyst>
+  <MEASFR_Float_AdministerAnimalCatalyst>{0} に{1}触媒液を投与（{2}）</MEASFR_Float_AdministerAnimalCatalyst>
+  <MEASFR_Float_AdministerAnimalCatalyst_Blocked>{0} に触媒液を投与できない：{1}（{2}）</MEASFR_Float_AdministerAnimalCatalyst_Blocked>
+  <MEASFR_Animal_Risk_High>高リスク：覚醒中は反撃して投与を中断させる恐れあり</MEASFR_Animal_Risk_High>
+  <MEASFR_Animal_Risk_Low>低リスク：通常は反撃しない</MEASFR_Animal_Risk_Low>
+  <MEASFR_Animal_Apply_ActorIncapable>作業者が現在投与できない</MEASFR_Animal_Apply_ActorIncapable>
+  <MEASFR_Animal_Apply_TargetIneligible>固化対象の動物ではない</MEASFR_Animal_Apply_TargetIneligible>
+  <MEASFR_Animal_Apply_AlreadyAffected>対象はすでに材質固化している</MEASFR_Animal_Apply_AlreadyAffected>
+  <MEASFR_Animal_Apply_NeedVial>使用可能な固化触媒液がない</MEASFR_Animal_Apply_NeedVial>
+  <MEASFR_Animal_Apply_Interrupted>投与が中断された（触媒液は消費されていない）</MEASFR_Animal_Apply_Interrupted>
+  <MEASFR_Animal_Apply_OutOfContact>対象が接触範囲外へ移動した</MEASFR_Animal_Apply_OutOfContact>
+  <MEASFR_Animal_Apply_NoTargetPath>対象動物に接近できない</MEASFR_Animal_Apply_NoTargetPath>
+  <MEASFR_Animal_Apply_NoVialPath>その触媒液を取得または予約できない</MEASFR_Animal_Apply_NoVialPath>
+  <MEASFR_Animal_Apply_Failed>投与に失敗した（触媒液は消費されていない）</MEASFR_Animal_Apply_Failed>
+  <MEASFR_Message_AnimalCatalystApplied>{0} に{1}触媒液を投与した（固化 {2}%）。</MEASFR_Message_AnimalCatalystApplied>
+  <MEASFR_Hint_AnimalSealed>完全封入済み。共鳴解封注射剤が必要。</MEASFR_Hint_AnimalSealed>
+  <MEASFR_Event_AdministeredBy>投与者：{0}。</MEASFR_Event_AdministeredBy>
+  <MEASFR_AnimalStatue_ArtDesc>この{1}の動物彫像は {0} の輪郭と体格をそのまま留めている。記録によれば「{2}」により{3}にて封入された（管理番号 {4}）。</MEASFR_AnimalStatue_ArtDesc>
+  <MEASFR_Flora_Triggered_MultiTargets>石羞草が驚いて噴出し、{0} ら計 {1} 体に材質固化が始まった！</MEASFR_Flora_Triggered_MultiTargets>
+  <MEASFR_Source_SolidificationRing>固化リング</MEASFR_Source_SolidificationRing>
+  <MEASFR_Ring_Label>固化リング</MEASFR_Ring_Label>
+  <MEASFR_Ring_Desc>壁際に据え付けるハイテク娯楽設備。享楽に満ちたグリッターワールドのクラブで流行したのが始まりと噂されている。合意した成人が円形台座に立つと、水平リングがレールに沿って静かに上昇し、選んだ材質の生きた彫像へと一時的に封入する。着衣と装備はその足元へまとめて落とされる。\n\nレールの背面に実体のある壁が必要で、稼働中は電力だけを消費する。およそ一日後、タイマーが作動して本人は自動的に元へ戻る——そのとき彫像が地面に安らかに置かれていさえすれば。</MEASFR_Ring_Desc>
+  <MEASFR_Ring_Time_RemainingHours>自動復帰まで約 {0} 時間。</MEASFR_Ring_Time_RemainingHours>
+  <MEASFR_Ring_Why_Accepts>現在の娯楽欲求が低く、本人が受け入れられる通常の娯楽が他にない</MEASFR_Ring_Why_Accepts>
+  <MEASFR_Ring_Why_AlreadySatisfied>現在十分に満たされており、約 1 日の固化体験を望んでいない</MEASFR_Ring_Why_AlreadySatisfied>
+  <MEASFR_Ring_Why_PrefersOrdinaryJoy>利用可能な通常の娯楽を優先するため辞退した</MEASFR_Ring_Why_PrefersOrdinaryJoy>
+  <MEASFR_Ring_Why_RingNotAcceptable>本人はこの固化リング娯楽を受け入れていない</MEASFR_Ring_Why_RingNotAcceptable>
+  <MEASFR_Ring_Why_WillingnessProbeFailed>通常の娯楽が利用可能か安全に判定できなかったため、同意なしで中止した</MEASFR_Ring_Why_WillingnessProbeFailed>
+  <MEASFR_Ring_Reason_NotPlayerColonist>プレイヤーが操作できる入植者のみ依頼可能</MEASFR_Ring_Reason_NotPlayerColonist>
+  <MEASFR_Ring_Reason_NotAdult>本人が成人である必要がある</MEASFR_Ring_Reason_NotAdult>
+  <MEASFR_Ring_Reason_NotAlive>本人が死亡または消滅している</MEASFR_Ring_Reason_NotAlive>
+  <MEASFR_Ring_Reason_NotAwake>本人が覚醒状態ではない</MEASFR_Ring_Reason_NotAwake>
+  <MEASFR_Ring_Reason_CannotAct>本人が現在自力で移動または行動できない</MEASFR_Ring_Reason_CannotAct>
+  <MEASFR_Ring_Reason_Hostile>本人が敵対している</MEASFR_Ring_Reason_Hostile>
+  <MEASFR_Ring_Reason_AlreadySolidifying>本人はすでに固化が進行中</MEASFR_Ring_Reason_AlreadySolidifying>
+  <MEASFR_Ring_Reason_Recovering>本人は固化から回復中</MEASFR_Ring_Reason_Recovering>
+  <MEASFR_Ring_Reason_InMentalState>本人が精神崩壊中</MEASFR_Ring_Reason_InMentalState>
+  <MEASFR_Ring_Reason_Drafted>本人が徴兵中。徴兵を解除してから依頼してください</MEASFR_Ring_Reason_Drafted>
+  <MEASFR_Ring_Reason_Carried>本人が運搬中</MEASFR_Ring_Reason_Carried>
+  <MEASFR_Ring_Reason_OffMap>本人がこのマップにいない</MEASFR_Ring_Reason_OffMap>
+  <MEASFR_Ring_Reason_NoRing>固化リングが利用できない</MEASFR_Ring_Reason_NoRing>
+  <MEASFR_Ring_Reason_WrongMap>本人と固化リングは同じマップにある必要がある</MEASFR_Ring_Reason_WrongMap>
+  <MEASFR_Ring_Reason_Busy>固化リングは別の依頼を処理中</MEASFR_Ring_Reason_Busy>
+  <MEASFR_Ring_Reason_CenterOccupied>固化リングの占有マスまたは作業マスが他の人物・彫像に塞がれている</MEASFR_Ring_Reason_CenterOccupied>
+  <MEASFR_Ring_Reason_NoWallSupport>現在の向きの背面に支持壁がない</MEASFR_Ring_Reason_NoWallSupport>
+  <MEASFR_Ring_Reason_WrongFacing>支持壁が向きと合っていない。壁へ向けて回転してください</MEASFR_Ring_Reason_WrongFacing>
+  <MEASFR_Ring_Reason_DoorSupport>ドアは固化リングを支えられない</MEASFR_Ring_Reason_DoorSupport>
+  <MEASFR_Ring_Reason_OverlapBuilding>固化リングの 2×2 占有範囲が他の建築・ドア・設備・展示台と重なっている</MEASFR_Ring_Reason_OverlapBuilding>
+  <MEASFR_Ring_Reason_NoPower>固化リングに電力が供給されていない</MEASFR_Ring_Reason_NoPower>
+  <MEASFR_Ring_Reason_NoGearDropCell>本人の装備を安全に置ける場所がない</MEASFR_Ring_Reason_NoGearDropCell>
+  <MEASFR_Ring_Reason_NoStatueCell>固化リングの 2×2 範囲内に立てない、または彫像を正確に配置できないマスがある</MEASFR_Ring_Reason_NoStatueCell>
+  <MEASFR_Ring_Reason_NoWorkCell>固化リングの 2×2 範囲内に本人が到達して立てる空き作業マスがない</MEASFR_Ring_Reason_NoWorkCell>
+  <MEASFR_Ring_Reason_JobRejected>本人がこの作業指示を受けられなかった</MEASFR_Ring_Reason_JobRejected>
+  <MEASFR_Ring_Reason_StaleRequest>この依頼は現在の固化リングや本人と一致しなくなった</MEASFR_Ring_Reason_StaleRequest>
+  <MEASFR_Ring_Reason_SourceMismatch>保存された依頼元が一致しない</MEASFR_Ring_Reason_SourceMismatch>
+  <MEASFR_Ring_Reason_MaterialInvalid>選択された材質は対応する 10 種類に含まれない</MEASFR_Ring_Reason_MaterialInvalid>
+  <MEASFR_Ring_Reason_Withdrawn>依頼が取り下げられた</MEASFR_Ring_Reason_Withdrawn>
+  <MEASFR_Ring_Reason_Interrupted>完了前に作業が中断された</MEASFR_Ring_Reason_Interrupted>
+  <MEASFR_Ring_Reason_BuildingRemoved>完了前に固化リングが撤去されたか壁の支持を失った</MEASFR_Ring_Reason_BuildingRemoved>
+  <MEASFR_Ring_Reason_NotEnoughWork>固化リングの作業がまだ完了していない</MEASFR_Ring_Reason_NotEnoughWork>
+  <MEASFR_Ring_Reason_InternalFailure>安全に完了できなかったため、何も反映されなかった</MEASFR_Ring_Reason_InternalFailure>
+  <MEASFR_Ring_Message_Accepted>{0} が依頼を受け入れた。今回の材質は{1}。本人が台座の中央へ向かっている。</MEASFR_Ring_Message_Accepted>
+  <MEASFR_Ring_Message_Withdrawn>{0} の固化リング依頼は完了前に終了した：{1}。</MEASFR_Ring_Message_Withdrawn>
+  <MEASFR_Ring_Message_Completed>固化リングが {0} を{1}の彫像へ封入した。約 1 日後に自動復帰する。装備はその場に置かれた。</MEASFR_Ring_Message_Completed>
+  <MEASFR_Ring_Message_Recovered>タイマー復帰により {0} が固化リングから戻った。</MEASFR_Ring_Message_Recovered>
+  <MEASFR_Ring_Message_Rejected>{0} は固化リングの依頼を受け入れなかった：{1}。</MEASFR_Ring_Message_Rejected>
+  <MEASFR_Ring_Message_StillWaitingLanding>{0} の自動復帰は安全な着地先を待っている。</MEASFR_Ring_Message_StillWaitingLanding>
+  <MEASFR_Ring_Message_RecoveryDeferred>{0} の自動復帰が延期された：{1}。</MEASFR_Ring_Message_RecoveryDeferred>
+  <MEASFR_Ring_Inspect_Idle>待機中。次回の依頼材質：{0}。</MEASFR_Ring_Inspect_Idle>
+  <MEASFR_Ring_Inspect_Active>進行中の依頼：{0}／材質：{1}／進捗：{2}%。</MEASFR_Ring_Inspect_Active>
+  <MEASFR_Ring_Inspect_Selected>次回の依頼用に選択中の材質：{0}。</MEASFR_Ring_Inspect_Selected>
+  <MEASFR_Ring_Inspect_Powered>電力：正常。</MEASFR_Ring_Inspect_Powered>
+  <MEASFR_Ring_Inspect_Unpowered>電力：停止中——開始または続行できません。</MEASFR_Ring_Inspect_Unpowered>
+  <MEASFR_Ring_Inspect_NoSupport>支持・向きの問題：{0}。</MEASFR_Ring_Inspect_NoSupport>
+  <MEASFR_Ring_Inspect_WithdrawHint>完了前なら本人を右クリックするか固化リングのボタンで取り下げられます。</MEASFR_Ring_Inspect_WithdrawHint>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Label>リング材質：{0}</MEASFR_Ring_Gizmo_SelectMaterial_Label>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>次回の依頼で使う材質を対応 10 種から選ぶ。変更しても進行中の依頼には影響しない。</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
+  <MEASFR_Ring_Gizmo_Request_Label>固化リングを依頼...</MEASFR_Ring_Gizmo_Request_Label>
+  <MEASFR_Ring_Gizmo_Request_Desc>体験を依頼する入植者を選ぶ。受けるかどうかは本人が現在の娯楽欲求に応じて自分で決める。</MEASFR_Ring_Gizmo_Request_Desc>
+  <MEASFR_Ring_Gizmo_Cancel_Label>{0} の依頼を取り下げ</MEASFR_Ring_Gizmo_Cancel_Label>
+  <MEASFR_Ring_Gizmo_Cancel_Desc>完了前に作業を中止して予約を解除する。装備は落ちず、固化履歴も記録されない。</MEASFR_Ring_Gizmo_Cancel_Desc>
+  <MEASFR_Ring_Float_Request>{0} に固化リングの使用を依頼（{1}）</MEASFR_Ring_Float_Request>
+  <MEASFR_Ring_Float_RequestBlocked>{0} に依頼できない：{1}</MEASFR_Ring_Float_RequestBlocked>
+  <MEASFR_Ring_Float_Cancel>{0} の固化リング依頼を取り下げる</MEASFR_Ring_Float_Cancel>
+  <MEASFR_Ring_Float_BusyBy>固化リングは {0} が使用中</MEASFR_Ring_Float_BusyBy>
+  <MEASFR_Ring_Float_NoColonists>このマップに手の空いた入植者がいません</MEASFR_Ring_Float_NoColonists>
+  <MEASFR_Ring_Float_MaterialOption>{0}</MEASFR_Ring_Float_MaterialOption>
+  <MEASFR_Ring_Dialog_Title>固化リングの使用を依頼</MEASFR_Ring_Dialog_Title>
+  <MEASFR_Ring_Dialog_Text>{0} を固化リング（{1}）の体験に誘いますか？封入は約 1 日続き、期限が来ると自動で元に戻ります。稼働中は電力のみ消費し、封入完了時に着衣と装備はその場へ落とされます。完了前ならいつでも取り下げ可能です。\n\n確定すると招待が送られ、受けるかどうかは {0} 本人が決めます。</MEASFR_Ring_Dialog_Text>
+  <MEASFR_Ring_Inspect_ActiveRequest>現在の依頼：{0}／材質：{1}／進捗：{2}%。</MEASFR_Ring_Inspect_ActiveRequest>
+  <MEASFR_Statue_InspectTimedRemaining>自動復帰：{0}</MEASFR_Statue_InspectTimedRemaining>
+  <MEASFR_Statue_InspectTimedWaitingLanding>自動復帰：期限到達——安全な着地先を待機中。</MEASFR_Statue_InspectTimedWaitingLanding>
+  <MEASFR_Job_UseSolidificationRing>固化リングを使用中。</MEASFR_Job_UseSolidificationRing>
+  <MEASFR_Reclamation_Reason_TimedRecoveryDue>自動復帰の期限に達しており、まもなく元に戻る</MEASFR_Reclamation_Reason_TimedRecoveryDue>
+  <MEASFR_Item_SteelificationLance_Label>鋼鉄化の槍</MEASFR_Item_SteelificationLance_Label>
+  <MEASFR_Item_SteelificationLance_Desc>一度しか使えない希少な遺物で、内部構造はいまだ謎に包まれている。視界内の対象を遠距離から瞬時にスチールの生きた彫像へ封じ込める——中の人物は生きているが自然には目覚めず、共鳴解封注射剤だけがその身を解き放てる。射程は非常に長いが、視線が通っている必要がある。\n\n皮肉なことに、鋼鉄に閉ざされた意識であっても、戦場の銃火からは逃れられない。</MEASFR_Item_SteelificationLance_Desc>
+  <MEASFR_Lance_Verb_Label>鋼鉄化</MEASFR_Lance_Verb_Label>
+  <MEASFR_Lance_InvalidTargetPawn>鋼鉄化できない</MEASFR_Lance_InvalidTargetPawn>
+  <MEASFR_Category_SteelificationLance_Label>鋼鉄化の槍</MEASFR_Category_SteelificationLance_Label>
+  <MEASFR_Source_SteelificationLance>鋼鉄化の槍</MEASFR_Source_SteelificationLance>
+  <MEASFR_Lance_Reason_InvalidCaster>今は鋼鉄化の槍を使えない</MEASFR_Lance_Reason_InvalidCaster>
+  <MEASFR_Lance_Reason_InvalidTarget>有効な対象ではない</MEASFR_Lance_Reason_InvalidTarget>
+  <MEASFR_Lance_Reason_Self>自身は狙えない</MEASFR_Lance_Reason_Self>
+  <MEASFR_Lance_Reason_NotAlive>対象は死亡している</MEASFR_Lance_Reason_NotAlive>
+  <MEASFR_Lance_Reason_OffMap>対象はこのマップにいない</MEASFR_Lance_Reason_OffMap>
+  <MEASFR_Lance_Reason_NotEligibleAdultHuman>生きている人のみ対象</MEASFR_Lance_Reason_NotEligibleAdultHuman>
+  <MEASFR_Lance_Reason_Downed>対象はダウン中</MEASFR_Lance_Reason_Downed>
+  <MEASFR_Lance_Reason_Boss>ボスには使用できない</MEASFR_Lance_Reason_Boss>
+  <MEASFR_Lance_Reason_AlreadySolidified>対象はすでに本来の固化中か彫像化している</MEASFR_Lance_Reason_AlreadySolidified>
+  <MEASFR_Lance_Reason_Recovering>対象は固化から回復中</MEASFR_Lance_Reason_Recovering>
+  <MEASFR_Lance_Reason_Busy>対象はすでに鋼鉄化されている</MEASFR_Lance_Reason_Busy>
+  <MEASFR_Lance_Reason_NoCharge>残りチャージがない</MEASFR_Lance_Reason_NoCharge>
+  <MEASFR_Lance_Reason_NoSafePlacement>周囲に彫像を置ける安全な空きマスがない</MEASFR_Lance_Reason_NoSafePlacement>
+  <MEASFR_Lance_Reason_InternalFailure>安全に完了できず、鋼鉄化の槍は消費されなかった</MEASFR_Lance_Reason_InternalFailure>
+  <MEASFR_Lance_Message_Rejected>{0} は {1} を鋼鉄化できない：{2}。</MEASFR_Lance_Message_Rejected>
+  <MEASFR_Lance_Message_Hit>{0} は鋼鉄化の槍で {1} をスチールの彫像に封入した。槍は使い切られた。</MEASFR_Lance_Message_Hit>
+  <MEASFR_Ring_Reason_StripForbiddenGear>スキャン前に安全に外せない装備を身につけている</MEASFR_Ring_Reason_StripForbiddenGear>
+  <MEASFR_Ring_Reason_StripFailed>一部の装備をリング外へ下ろせなかったため、スキャンを開始できなかった</MEASFR_Ring_Reason_StripFailed>
+  <MEASFR_TempPetrification_Label>一時硬直</MEASFR_TempPetrification_Label>
+  <MEASFR_TempPetrification_Desc>硬直手榴弾の粉塵を吸い込んだり浴びたりすると四肢が重くこわばり、動作と会話が鈍って痛みも感じにくくなるが、意識ははっきり保たれる。何度も粉塵を浴びると硬直が深まって立っていられなくなるものの、そう長くは続かず、しばらくすれば自然に消えていく。\n\nこの一時的なこわばりだけで人を彫像へ封入することはできず、すでに始まっている材質固化を上書きすることもない。</MEASFR_TempPetrification_Desc>
+</LanguageData>

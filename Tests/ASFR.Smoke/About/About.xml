@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>意识拓展 ASFR 隔离冒烟</name>
+  <author>XP Project</author>
+  <packageId>xp.mindexpansion.asfr.smoke</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>xp.mindexpansion.core</packageId>
+      <displayName>意识拓展</displayName>
+      <downloadUrl>https://github.com/treeihole/mind-expansion</downloadUrl>
+    </li>
+    <li>
+      <packageId>xp.mindexpansion.asfr</packageId>
+      <displayName>艾什法尔 · 材质固化与活体雕像</displayName>
+      <downloadUrl>https://github.com/treeihole/mind-expansion</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>xp.mindexpansion.core</li>
+    <li>xp.mindexpansion.asfr</li>
+  </loadAfter>
+</ModMetaData>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    38-3A player steelification lance (single-use waist utility).
+
+    Source isolation: this item deliberately has NO tradeTags, NO
+    thingSetMakerTags and NO shared Apparel/Artifacts/Manufactured thing category.
+    generateAllowChance=0 keeps it out of PawnApparelGenerator; there is no
+    recipeMaker/recipe and no replenishing charge comp. Its only normal entrances
+    are the two exotic trader kinds and ancient-temple option in
+    Patches/Asfr_SteelificationLanceSources.xml plus the Reward_Items.InitFromValue
+    Harmony postfix for standard quest item rewards.
+
+    Trial balance: range 41.9 cells, warm-up 2.2 seconds, market value 1500,
+    exactly one charge, destroyOnEmpty=true. No projectile, no brain damage and
+    no psychic shock components.
+  -->
+  <ThingCategoryDef>
+    <defName>MEASFR_SteelificationLanceCat</defName>
+    <label>MEASFR_Category_SteelificationLance_Label</label>
+    <parent>Root</parent>
+  </ThingCategoryDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>MEASFR_SteelificationLance</defName>
+    <label>MEASFR_Item_SteelificationLance_Label</label>
+    <description>MEASFR_Item_SteelificationLance_Desc</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/MEASFR_SteelificationLance/MEASFR_SteelificationLance</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.92</drawSize>
+    </graphicData>
+    <techLevel>Archotech</techLevel>
+    <thingCategories>
+      <li>MEASFR_SteelificationLanceCat</li>
+    </thingCategories>
+    <generateAllowChance>0</generateAllowChance>
+    <statBases>
+      <Mass>0.5</Mass>
+      <EquipDelay>1</EquipDelay>
+      <MarketValue>1500</MarketValue>
+      <MaxHitPoints>80</MaxHitPoints>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <tradeNeverStack>true</tradeNeverStack>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <scoreOffset>4</scoreOffset>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <ignoredByNonViolent>true</ignoredByNonViolent>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Item/Equipment/MEASFR_SteelificationLance/MEASFR_SteelificationLance</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <scale>(0.8,0.8)</scale>
+        </north>
+        <south>
+          <offset>(0,0.4)</offset>
+          <scale>(0.8,0.8)</scale>
+        </south>
+        <east>
+          <offset>(-0.35,0)</offset>
+          <scale>(0.9,0.9)</scale>
+          <thin>
+            <offset>(0,0.1)</offset>
+          </thin>
+          <hulk>
+            <offset>(-0.15,0)</offset>
+          </hulk>
+          <fat>
+            <offset>(-0.15,0)</offset>
+          </fat>
+          <male>
+            <offset>(0,0.1)</offset>
+          </male>
+        </east>
+        <west>
+          <offset>(0.35,0)</offset>
+          <scale>(0.9,0.9)</scale>
+          <thin>
+            <offset>(0,0.1)</offset>
+          </thin>
+          <hulk>
+            <offset>(0.15,0)</offset>
+          </hulk>
+          <fat>
+            <offset>(0.15,0)</offset>
+          </fat>
+          <male>
+            <offset>(0,0.1)</offset>
+          </male>
+        </west>
+      </wornGraphicData>
+    </apparel>
+    <verbs>
+      <li>
+        <verbClass>MindExpansion.ASFR.Verb_AsfrSteelificationLance</verbClass>
+        <label>MEASFR_Lance_Verb_Label</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <targetable>true</targetable>
+        <onlyManualCast>True</onlyManualCast>
+        <range>41.9</range>
+        <warmupTime>2.2</warmupTime>
+        <invalidTargetPawn>MEASFR_Lance_InvalidTargetPawn</invalidTargetPawn>
+        <targetParams>
+          <canTargetBuildings>false</canTargetBuildings>
+          <neverTargetIncapacitated>true</neverTargetIncapacitated>
+        </targetParams>
+        <soundCast>PsychicShockLanceCast</soundCast>
+        <soundAiming>PsychicArtifactWarmupSustained</soundAiming>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>1</maxCharges>
+        <destroyOnEmpty>true</destroyOnEmpty>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>charge</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+      <!-- Vanilla non-hostile-faction message/letter + UsedHarmfulItem goodwill. -->
+      <li Class="CompProperties_TargetEffect_GoodwillImpact">
+        <goodwillImpact>-200</goodwillImpact>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

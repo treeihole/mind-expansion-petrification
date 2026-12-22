@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.0>questName->ノイズの中の声</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.0>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.1>questName->静寂の約束</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.1>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.2>questName->[refugee_nameDef]からのSOS</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.2>
+  <MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.3>questName->[refugee_nameDef]最後の通信</MEASFR_OpportunitySite_SosRefugee.questNameRules.rulesStrings.3>
+
+  <MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.0>questDescription->途切れ途切れの無線ノイズがあなたのチャンネルに飛び込んできた。[refugee_age]歳の[refugee_title]、[refugee_nameDef]は奇妙なこわばりが全身に広がり、[refugee_pronoun]はもう自力で動けないと訴えている。信号は弱まり続け、[refugee_nameDef]自身もあとどれだけ話せるか分からないと言う。
+\n信号が途絶える前にたどり着いて[refugee_objective]救助してくれれば、あなたのコロニーに加わると[refugee_nameDef]は約束している。いま[refugee_objective]診察できる者は誰もおらず、残されているのはこの通信だけだ。
+\n[refugee_nameDef]の最後に聞き取れた言葉によると：[allSitePartsDescriptionsExceptFirst][pawnInvolvedInQuestInfo]</MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.0>
+  <MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.1>pawnInvolvedInQuestInfo(priority=1)->[refugee_pawnInvolvedInQuestInfo]</MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.1>
+  <MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.2>pawnInvolvedInQuestInfo-></MEASFR_OpportunitySite_SosRefugee.questDescriptionRules.rulesStrings.2>
+
+  <MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredLabel.slateRef>救難信号途絶：[resolvedQuestName]</MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredLabel.slateRef>
+  <MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredText.slateRef>誰かが[refugee_objective]見つけ出す前に、[refugee_nameDef]の無線通信は途絶えてしまった。コロニーへ加わる約束も信号とともに消え去った。クエスト[resolvedQuestName]は期限切れとなった。</MEASFR_OpportunitySite_SosRefugee.MEASFR_Sos_ExpiredText.slateRef>
+</LanguageData>

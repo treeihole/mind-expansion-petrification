@@ -1,0 +1,15 @@
+<Project>
+  <ItemGroup>
+    <Reference Include="MindExpansion.Core">
+      <HintPath>$(CoreAssemblyPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="VerifyPinnedCore" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(CoreAssemblyPath)')" Text="Missing MindExpansion.Core.dll. Build the pinned Core first or set CoreAssemblyPath to its absolute path. Checked $(CoreAssemblyPath)" />
+    <GetFileHash Files="$(CoreAssemblyPath)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="ActualCoreSha256" />
+    </GetFileHash>
+    <Error Condition="'$(ActualCoreSha256)' != '$(PinnedCoreSha256)'" Text="Core SHA256 mismatch. Expected $(PinnedCoreSha256), found $(ActualCoreSha256). Check the Core revision and Release toolchain." />
+  </Target>
+</Project>

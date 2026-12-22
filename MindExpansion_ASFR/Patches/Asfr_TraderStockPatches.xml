@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    R7 38-3 first-section adjustment: one additional vanilla StockGenerator_SingleDef
+    per listed TraderKindDef, for the existing MEASFR_ResonanceAntidote item only.
+    Conditional prevents a second identical generator if another patch already added
+    this exact thing to that trader kind. Counts are rolled on each stock generation
+    or restock; zero on a 0~1 range is a normal random empty roll, not a filter.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators/li[thingDef="MEASFR_ResonanceAntidote"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_ResonanceAntidote</thingDef>
+          <countRange>1~2</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators/li[thingDef="MEASFR_ResonanceAntidote"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_ResonanceAntidote</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators/li[thingDef="MEASFR_ResonanceAntidote"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_ResonanceAntidote</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators/li[thingDef="MEASFR_ResonanceAntidote"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_ResonanceAntidote</thingDef>
+          <countRange>1~2</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Neolithic_ShamanMerchant"]/stockGenerators/li[thingDef="MEASFR_ResonanceAntidote"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Neolithic_ShamanMerchant"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_ResonanceAntidote</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators/li[thingDef="MEASFR_ResonanceAntidote"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>MEASFR_ResonanceAntidote</thingDef>
+          <countRange>2~4</countRange>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecordDef>
+    <defName>MEASFR_ExposureHistory</defName>
+    <label>MEASFR_Record_Label</label>
+    <description>MEASFR_Record_Desc</description>
+    <type>Int</type>
+    <displayOrder>0</displayOrder>
+  </RecordDef>
+</Defs>

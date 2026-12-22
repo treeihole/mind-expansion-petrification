@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MEASFR_Hediff_DefLabel>material solidification</MEASFR_Hediff_DefLabel>
+  <MEASFR_Hediff_Label>Material solidification ({0})</MEASFR_Hediff_Label>
+  <MEASFR_Hediff_Desc>The body is gradually solidifying into solid material. Movement, manipulation, and speech decline as it progresses, while consciousness remains clear. Medical care before complete sealing can slow progression and build immunity; once fully sealed, normal medical care is ineffective and a resonance unsealing injector is required.</MEASFR_Hediff_Desc>
+  <MEASFR_Stage_0>Early solidification</MEASFR_Stage_0>
+  <MEASFR_Stage_1>Spreading</MEASFR_Stage_1>
+  <MEASFR_Stage_2>Restricted</MEASFR_Stage_2>
+  <MEASFR_Stage_3>Fully sealed</MEASFR_Stage_3>
+  <MEASFR_Thought_Stage0>Faint stiffness</MEASFR_Thought_Stage0>
+  <MEASFR_Thought_Stage0_Desc>A strange numbness dulls the first stiffness in the limbs.</MEASFR_Thought_Stage0_Desc>
+  <MEASFR_Thought_Stage1>Spreading stiffness</MEASFR_Thought_Stage1>
+  <MEASFR_Thought_Stage1_Desc>The hardening is spreading and the body feels strangely distant.</MEASFR_Thought_Stage1_Desc>
+  <MEASFR_Item_Resin_Label>petrifying resin</MEASFR_Item_Resin_Label>
+  <MEASFR_Item_Resin_Desc>Pale grey, semi-solid mineral resin bled from the cut stems of a stoneshy bush, cool to the touch and faintly brittle like soft stone. Useless on its own, it carries a strange mineralizing potency essential for brewing solidifying catalyst vials and packing stiffening grenades.\n\nIt can only be harvested safely during the brief lull after the plant spends its charge.</MEASFR_Item_Resin_Desc>
+  <MEASFR_Item_Catalyst_Label>solidifying catalyst vial</MEASFR_Item_Catalyst_Label>
+  <MEASFR_Item_Catalyst_Desc>A thick liquid refined from petrifying resin and sealed in a small glass vial. Once swallowed, a creeping mineral rigidity spreads inward from the extremities, initiating real material solidification.\n\nIt is no food and no one will drink it on a whim—only an unaffected adult given a direct order will consume it.</MEASFR_Item_Catalyst_Desc>
+  <MEASFR_Item_Catalyst_IngestCommand>Use {0}</MEASFR_Item_Catalyst_IngestCommand>
+  <MEASFR_Item_Catalyst_IngestReport>Using {0}.</MEASFR_Item_Catalyst_IngestReport>
+  <MEASFR_Item_Grenade_Label>stiffening grenades</MEASFR_Item_Grenade_Label>
+  <MEASFR_Item_Grenade_Desc>Hand grenades packed with pale grey mineral dust that burst into a thick cloud shortly after landing. Unobstructed people within the cloud quickly suffer temporary stiffening—including nearby allies. Repeated hits can slow and down a target, though the grenades deal no blast damage and cannot seal someone into a statue on their own.</MEASFR_Item_Grenade_Desc>
+  <MEASFR_Grenade_Verb_Label>throw stiffening grenade</MEASFR_Grenade_Verb_Label>
+  <MEASFR_Proj_Grenade_Label>stiffening grenade</MEASFR_Proj_Grenade_Label>
+  <MEASFR_Proj_Grenade_Desc>A thrown stiffening grenade. Shortly after landing, it bursts into a pale grey cloud that inflicts self-fading temporary stiffening on nearby unobstructed people without blast damage.</MEASFR_Proj_Grenade_Desc>
+  <MEASFR_Item_Antidote_Label>resonance unsealing injector</MEASFR_Item_Antidote_Label>
+  <MEASFR_Item_Antidote_Desc>A single-use high-frequency resonance injector formulated to reverse complete sealing. Driven into a hairline fissure of a living statue, its fine vibrations loosen the rigid shell from within, allowing the person trapped inside to emerge over several hours.\n\nIt works only on a fully formed living statue and does nothing before complete sealing. Exotic traders on the rim occasionally carry finished doses ready for immediate use.</MEASFR_Item_Antidote_Desc>
+  <MEASFR_Plant_Label>cultivated stoneshy</MEASFR_Plant_Label>
+  <MEASFR_Plant_Desc>An old cultivar colonists once tried to tame for farmland. Its violent reflex could never be bred out, so nobody sows it anymore and only scattered remnants survive in old plots.\n\nLike its wild cousin, it arms once half-grown and lashes out at nearby people or ordinary animals; only after it spends its charge can its petrifying resin be safely harvested.</MEASFR_Plant_Desc>
+  <MEASFR_PlantWild_Label>wild stoneshy</MEASFR_PlantWild_Label>
+  <MEASFR_PlantWild_Desc>A strange, temperamental wild bush rooted in rough stone that refuses to take in tilled soil. Once half-grown, its fronds coil under tension—any person or ordinary beast that strays too close risks startling it into bursting a dense cloud of petrifying dust that begins turning flesh rigid on the spot.\n\nSeasoned scavengers never charge straight in: they provoke it from afar to waste its discharge, then move in to harvest petrifying resin during the quiet lull that follows.</MEASFR_PlantWild_Desc>
+  <MEASFR_Research_Cultivation_Label>stoneshy cultivation</MEASFR_Research_Cultivation_Label>
+  <MEASFR_Research_Cultivation_Desc>Analyze the tissue structure and reactive trigger of stoneshy bushes, compiling archived notes from early domestication and refinement trials. Requires a hi-tech research bench.</MEASFR_Research_Cultivation_Desc>
+  <MEASFR_Research_Label>resonance unsealing process</MEASFR_Research_Label>
+  <MEASFR_Research_Desc>Solve the problem of reversing complete sealing, unlocking the recipe to craft resonance unsealing injectors at a drug lab. Finished injectors bought from traders can be used without waiting for this research.</MEASFR_Research_Desc>
+  <MEASFR_Record_Label>solidification exposure history</MEASFR_Record_Label>
+  <MEASFR_Record_Desc>Number of times this character has entered material solidification. Used for repeat-contact reactions.</MEASFR_Record_Desc>
+  <MEASFR_Material_Marble_Label>marble</MEASFR_Material_Marble_Label>
+  <MEASFR_Material_Marble_Desc>Cool white stone with fine veining, prized for its elegance and carved beauty.</MEASFR_Material_Marble_Desc>
+  <MEASFR_Material_Gold_Label>gold</MEASFR_Material_Gold_Label>
+  <MEASFR_Material_Gold_Desc>Lustrous precious metal prized for its brilliance and beauty, though relatively soft.</MEASFR_Material_Gold_Desc>
+  <MEASFR_Material_Granite_Label>granite</MEASFR_Material_Granite_Label>
+  <MEASFR_Material_Granite_Desc>Heavy, dense grey-brown igneous rock prized for its durability.</MEASFR_Material_Granite_Desc>
+  <MEASFR_Material_Limestone_Label>limestone</MEASFR_Material_Limestone_Label>
+  <MEASFR_Material_Limestone_Desc>Warm pale-grey sedimentary stone with a steady, classic finish.</MEASFR_Material_Limestone_Desc>
+  <MEASFR_Material_Sandstone_Label>sandstone</MEASFR_Material_Sandstone_Label>
+  <MEASFR_Material_Sandstone_Desc>Fine-grained warm earthy stone with soft natural banding.</MEASFR_Material_Sandstone_Desc>
+  <MEASFR_Material_Slate_Label>slate</MEASFR_Material_Slate_Label>
+  <MEASFR_Material_Slate_Desc>Dark layered metamorphic rock with a stark, understated sheen.</MEASFR_Material_Slate_Desc>
+  <MEASFR_Material_Steel_Label>steel</MEASFR_Material_Steel_Label>
+  <MEASFR_Material_Steel_Desc>Matte cool-grey industrial metal, sturdy and reliable.</MEASFR_Material_Steel_Desc>
+  <MEASFR_Material_Plasteel_Label>plasteel</MEASFR_Material_Plasteel_Label>
+  <MEASFR_Material_Plasteel_Desc>High-strength spacer alloy with a pale blue-silver sheen, light and remarkably tough.</MEASFR_Material_Plasteel_Desc>
+  <MEASFR_Material_Silver_Label>silver</MEASFR_Material_Silver_Label>
+  <MEASFR_Material_Silver_Desc>Bright, cool-toned precious metal with a crisp, refined luster.</MEASFR_Material_Silver_Desc>
+  <MEASFR_Material_Jade_Label>jade</MEASFR_Material_Jade_Label>
+  <MEASFR_Material_Jade_Desc>Rich green ornamental stone prized for both beauty and rarity.</MEASFR_Material_Jade_Desc>
+  <MEASFR_Material_Obsidian_Label>dark obsidian</MEASFR_Material_Obsidian_Label>
+  <MEASFR_Material_Obsidian_Desc>Deep, glossy volcanic glass that catches a faint, cold sheen.</MEASFR_Material_Obsidian_Desc>
+  <MEASFR_Material_Ice_Label>ice crystal</MEASFR_Material_Ice_Label>
+  <MEASFR_Material_Ice_Desc>Translucent pale cyan frost crystal radiating a still chill.</MEASFR_Material_Ice_Desc>
+  <MEASFR_Recipe_Catalyst_Label>craft crude catalyst vial</MEASFR_Recipe_Catalyst_Label>
+  <MEASFR_Recipe_Catalyst_Desc>Craft 1 solidifying catalyst vial from petrifying resin and steel at a crafting spot or drug lab.</MEASFR_Recipe_Catalyst_Desc>
+  <MEASFR_Recipe_Catalyst_Job>Crafting a solidifying catalyst vial.</MEASFR_Recipe_Catalyst_Job>
+  <MEASFR_Recipe_CatalystRefined_Label>refine catalyst vials (x3)</MEASFR_Recipe_CatalystRefined_Label>
+  <MEASFR_Recipe_CatalystRefined_Desc>Refine 3 solidifying catalyst vials at a drug lab from petrifying resin and neutroamine.</MEASFR_Recipe_CatalystRefined_Desc>
+  <MEASFR_Recipe_CatalystRefined_Job>Refining solidifying catalyst vials.</MEASFR_Recipe_CatalystRefined_Job>
+  <MEASFR_Recipe_CatalystGeneral_Label>craft solidifying catalyst vial</MEASFR_Recipe_CatalystGeneral_Label>
+  <MEASFR_Recipe_CatalystGeneral_Desc>Craft 1 material-specific solidifying catalyst vial at a crafting spot or drug lab from petrifying resin and a single chosen stone or metal. Different materials cannot be mixed.</MEASFR_Recipe_CatalystGeneral_Desc>
+  <MEASFR_Recipe_CatalystGeneral_Job>Crafting a solidifying catalyst vial.</MEASFR_Recipe_CatalystGeneral_Job>
+  <MEASFR_Recipe_CatalystRefinedGeneral_Label>refine solidifying catalyst vials (x3)</MEASFR_Recipe_CatalystRefinedGeneral_Label>
+  <MEASFR_Recipe_CatalystRefinedGeneral_Desc>Refine 3 material-specific solidifying catalyst vials at a drug lab from petrifying resin, neutroamine, and a single chosen stone or metal. Different materials cannot be mixed.</MEASFR_Recipe_CatalystRefinedGeneral_Desc>
+  <MEASFR_Recipe_CatalystRefinedGeneral_Job>Refining solidifying catalyst vials.</MEASFR_Recipe_CatalystRefinedGeneral_Job>
+  <MEASFR_Recipe_Antidote_Label>make resonance unsealing injector</MEASFR_Recipe_Antidote_Label>
+  <MEASFR_Recipe_Antidote_Desc>Craft a resonance unsealing injector at a drug lab from glitterworld medicine, an advanced component, neutroamine, and plasteel.</MEASFR_Recipe_Antidote_Desc>
+  <MEASFR_Recipe_Antidote_Job>Crafting a resonance unsealing injector.</MEASFR_Recipe_Antidote_Job>
+  <MEASFR_Recipe_Surgery_Label>administer resonance unsealing injector</MEASFR_Recipe_Surgery_Label>
+  <MEASFR_Recipe_Surgery_Desc>Administer a resonance unsealing injector to reverse complete material sealing, consuming one dose. Purchased injectors need no research to use.</MEASFR_Recipe_Surgery_Desc>
+  <MEASFR_Recipe_Surgery_Job>Administering a resonance unsealing injector.</MEASFR_Recipe_Surgery_Job>
+  <MEASFR_Recipe_Grenade_Label>make stiffening grenades</MEASFR_Recipe_Grenade_Label>
+  <MEASFR_Recipe_Grenade_Desc>Craft stiffening grenades at a machining table from petrifying resin, a marble solidifying catalyst vial, steel, and chemfuel.</MEASFR_Recipe_Grenade_Desc>
+  <MEASFR_Recipe_Grenade_Job>Making stiffening grenades.</MEASFR_Recipe_Grenade_Job>
+  <MEASFR_Incident_WildFlora_Label>wild stoneshy sprout</MEASFR_Incident_WildFlora_Label>
+  <MEASFR_Incident_WildFlora_LetterLabel>Wild stoneshy sprout</MEASFR_Incident_WildFlora_LetterLabel>
+  <MEASFR_Incident_WildFlora_LetterText>A small patch of wild stoneshy ({0} plants) has sprouted on the rough stone nearby! These strange bushes react fiercely to anything that gets too close, yet if you wait for them to mature and handle them carefully, you can harvest valuable petrifying resin.</MEASFR_Incident_WildFlora_LetterText>
+  <MEASFR_Job_ProvokeFlora>safely provoking stoneshy from standoff range.</MEASFR_Job_ProvokeFlora>
+  <MEASFR_WorkGiver_ProvokeFlora_Label>provoke stoneshy</MEASFR_WorkGiver_ProvokeFlora_Label>
+  <MEASFR_WorkGiver_ProvokeFlora_Verb>provoke</MEASFR_WorkGiver_ProvokeFlora_Verb>
+  <MEASFR_WorkGiver_ProvokeFlora_Gerund>provoking</MEASFR_WorkGiver_ProvokeFlora_Gerund>
+  <MEASFR_Gizmo_Provoke_Label>Safe provoke</MEASFR_Gizmo_Provoke_Label>
+  <MEASFR_Gizmo_Provoke_Desc>Designate this armed bush for a colonist to discharge harmlessly from outside its 3.5-cell hazard radius, opening a 12-hour safe harvest window. Dense clusters must be cleared from the outer edge inward.</MEASFR_Gizmo_Provoke_Desc>
+  <MEASFR_Float_ProvokeFlora>Safely provoke discharge: {0}</MEASFR_Float_ProvokeFlora>
+  <MEASFR_Float_ProvokeFlora_Blocked>Cannot safely provoke {0} (no safe standoff cell outside armed stoneshy)</MEASFR_Float_ProvokeFlora_Blocked>
+  <MEASFR_Float_HarvestArmedBlocked>Cannot harvest directly: plant is armed; safely provoke it into a safe window first</MEASFR_Float_HarvestArmedBlocked>
+  <MEASFR_Float_HarvestNeighborArmedBlocked>Cannot harvest safely: covered by another armed stoneshy within 3.5 cells</MEASFR_Float_HarvestNeighborArmedBlocked>
+  <MEASFR_Harvest_BlockedArmed>Plant is armed and dangerous; safely provoke it or wait for a safe window before harvesting.</MEASFR_Harvest_BlockedArmed>
+  <MEASFR_Harvest_BlockedNeighbor>Harvest cell is inside a neighboring armed plant's 3.5-cell hazard radius; pacify nearby armed plants first.</MEASFR_Harvest_BlockedNeighbor>
+  <MEASFR_Flora_NoSafeStandoff>No safe standoff cell available outside all armed stoneshy.</MEASFR_Flora_NoSafeStandoff>
+  <MEASFR_Flora_Provoked_Message>{0} safely provoked stoneshy from standoff range; safe harvest window open for about {1} hours.</MEASFR_Flora_Provoked_Message>
+  <MEASFR_Flora_Triggered_Single>Stoneshy startled and discharged, initiating material solidification on {0}!</MEASFR_Flora_Triggered_Single>
+  <MEASFR_Flora_Triggered_Multi>Stoneshy startled and discharged, initiating material solidification on {0} and {1} total people!</MEASFR_Flora_Triggered_Multi>
+  <MEASFR_Zone_LockedCultivation>Artificial cultivation is retired: remaining planted stoneshy will finish their lifecycle without replanting; harvest wild stoneshy on natural rough rock instead.</MEASFR_Zone_LockedCultivation>
+  <MEASFR_Source_Catalyst>solidifying catalyst vial</MEASFR_Source_Catalyst>
+  <MEASFR_Source_Flora>stoneshy</MEASFR_Source_Flora>
+  <MEASFR_Source_Debug>developer action</MEASFR_Source_Debug>
+  <MEASFR_Source_Other>external effect</MEASFR_Source_Other>
+  <MEASFR_Source_Grenade>stiffening grenades</MEASFR_Source_Grenade>
+  <MEASFR_Hint_Ineligible>Not applicable to this character.</MEASFR_Hint_Ineligible>
+  <MEASFR_Hint_Source>Source: {0}.</MEASFR_Hint_Source>
+  <MEASFR_Hint_MaterialStuff>Material profile: {0} ({1}) | Beauty x{2}% (+{3}) | Durability factor x{4}%.</MEASFR_Hint_MaterialStuff>
+  <MEASFR_Hint_MaterialLocal>Material profile: {0}.</MEASFR_Hint_MaterialLocal>
+  <MEASFR_MaterialCat_Stone>Stone</MEASFR_MaterialCat_Stone>
+  <MEASFR_MaterialCat_Metal>Metal</MEASFR_MaterialCat_Metal>
+  <MEASFR_Hint_State>Stage: {0}; solidification: {1}%; resistance: {2}%.</MEASFR_Hint_State>
+  <MEASFR_Hint_Recovering>Solidification is fading; expected to clear in about {0} hours.</MEASFR_Hint_Recovering>
+  <MEASFR_Hint_SealedAntidote>Fully sealed. Normal medical care is ineffective; a resonance unsealing injector is required.</MEASFR_Hint_SealedAntidote>
+  <MEASFR_Hint_SealedResearch>Fully sealed. Normal medical care is ineffective; a resonance unsealing injector is required.</MEASFR_Hint_SealedResearch>
+  <MEASFR_Hint_NextThreshold>Next stage: {0}%.</MEASFR_Hint_NextThreshold>
+  <MEASFR_Hint_TendReady>Ready for medical tending.</MEASFR_Hint_TendReady>
+  <MEASFR_Hint_TendCooldown>Next tending in about {0} hours.</MEASFR_Hint_TendCooldown>
+  <MEASFR_Hint_PrognosisNoTend>Untended; estimated full sealing in about {0} hours without care.</MEASFR_Hint_PrognosisNoTend>
+  <MEASFR_Hint_PrognosisResistFirst>At current care ({0}%), resistance should prevail (in about {1} hours, around {2}% solidification).</MEASFR_Hint_PrognosisResistFirst>
+  <MEASFR_Hint_PrognosisSealRisk>At current care ({0}%), sealing remains likely (in about {1} hours, around {2}% resistance).</MEASFR_Hint_PrognosisSealRisk>
+  <MEASFR_Tip_Events>Recent log</MEASFR_Tip_Events>
+  <MEASFR_Event_Applied>Cause: {0} ({2}, initial {1}%).</MEASFR_Event_Applied>
+  <MEASFR_Event_Adjusted>Altered by {0}: {1}, {2}%.</MEASFR_Event_Adjusted>
+  <MEASFR_Event_Stage>Entered stage: {0}.</MEASFR_Event_Stage>
+  <MEASFR_Event_Feedback>{0} ({1}, prior {3}, {2}): {4} {5}, {6} {7}.</MEASFR_Event_Feedback>
+  <MEASFR_Event_Tended>Tended: {0}% quality, resistance {1}%.</MEASFR_Event_Tended>
+  <MEASFR_Event_Sealed>Fully sealed.</MEASFR_Event_Sealed>
+  <MEASFR_Event_ResistanceFull>Resistance reached; solidification is receding.</MEASFR_Event_ResistanceFull>
+  <MEASFR_Event_AntidoteStart>Resonance unsealing injector active; the shell is loosening.</MEASFR_Event_AntidoteStart>
+  <MEASFR_Event_Released>Solidification has cleared completely.</MEASFR_Event_Released>
+  <MEASFR_Message_AntidoteStarted>{0} is beginning to fade from complete sealing.</MEASFR_Message_AntidoteStarted>
+  <MEASFR_DebugCategory>ASFR solidification</MEASFR_DebugCategory>
+  <MEASFR_Debug_Select>Select an adult character first.</MEASFR_Debug_Select>
+  <MEASFR_Debug_Material_Marble>Switch material: marble</MEASFR_Debug_Material_Marble>
+  <MEASFR_Debug_Material_Gold>Switch material: gold</MEASFR_Debug_Material_Gold>
+  <MEASFR_Debug_Material_Granite>Switch material: granite</MEASFR_Debug_Material_Granite>
+  <MEASFR_Debug_Material_Limestone>Switch material: limestone</MEASFR_Debug_Material_Limestone>
+  <MEASFR_Debug_Material_Sandstone>Switch material: sandstone</MEASFR_Debug_Material_Sandstone>
+  <MEASFR_Debug_Material_Slate>Switch material: slate</MEASFR_Debug_Material_Slate>
+  <MEASFR_Debug_Material_Steel>Switch material: steel</MEASFR_Debug_Material_Steel>
+  <MEASFR_Debug_Material_Plasteel>Switch material: plasteel</MEASFR_Debug_Material_Plasteel>
+  <MEASFR_Debug_Material_Silver>Switch material: silver</MEASFR_Debug_Material_Silver>
+  <MEASFR_Debug_Material_Jade>Switch material: jade</MEASFR_Debug_Material_Jade>
+  <MEASFR_Debug_Material_Obsidian>Switch material: obsidian</MEASFR_Debug_Material_Obsidian>
+  <MEASFR_Debug_Material_Ice>Switch material: ice crystal</MEASFR_Debug_Material_Ice>
+  <MEASFR_Debug_Set25>Set severity to 25%</MEASFR_Debug_Set25>
+  <MEASFR_Debug_Set60>Set severity to 60%</MEASFR_Debug_Set60>
+  <MEASFR_Debug_Set100>Set severity to 100%</MEASFR_Debug_Set100>
+  <MEASFR_Debug_Remove>Remove solidification</MEASFR_Debug_Remove>
+  <MEASFR_Flora_Inspect_Armed>Armed (3.5-cell hazard radius): triggers material solidification when people or ordinary animals approach.</MEASFR_Flora_Inspect_Armed>
+  <MEASFR_Flora_Inspect_ArmedMature>Mature while armed: order Safe Provoke to open a safe window before harvesting.</MEASFR_Flora_Inspect_ArmedMature>
+  <MEASFR_Flora_Inspect_ProvokePending>Designated: waiting for a colonist to safely provoke discharge from standoff range.</MEASFR_Flora_Inspect_ProvokePending>
+  <MEASFR_Flora_Inspect_Growing>Growing: arms at {0}% growth (3.5-cell radius); harvestable at 65% during a safe window.</MEASFR_Flora_Inspect_Growing>
+  <MEASFR_Flora_Inspect_Cooldown>Cooling down: re-arming in about {0} hours.</MEASFR_Flora_Inspect_Cooldown>
+  <MEASFR_Flora_Inspect_SafeWindow>Safe window: safely discharged; re-arming in about {0} hours.</MEASFR_Flora_Inspect_SafeWindow>
+  <MEASFR_Flora_Inspect_SafeHarvestReady>Mature and inside a safe window: ready to harvest petrifying resin safely.</MEASFR_Flora_Inspect_SafeHarvestReady>
+  <MEASFR_Flora_Inspect_NeighborDanger>Caution: covered by an adjacent armed plant within 3.5 cells; pacify nearby armed plants before harvesting.</MEASFR_Flora_Inspect_NeighborDanger>
+  <MEASFR_Catalyst_NotEligible>The solidifying catalyst vial can only be used by an unaffected adult.</MEASFR_Catalyst_NotEligible>
+  <MEASFR_Log_BootstrapFailed>ASFR bootstrap {0} failed: {1}: {2}</MEASFR_Log_BootstrapFailed>
+  <MEASFR_Building_DisplayStand_Label>living statue display stand</MEASFR_Building_DisplayStand_Label>
+  <MEASFR_Building_DisplayStand_Desc>A low indoor plinth for setting and displaying a living statue, from which it can be taken down for a bed or unsealing at any time.\n\nIn the private galleries of certain core worlds, such stands are regarded as the most extravagant—and coldest—of ornaments. Yet the person standing upon it is usually still awake: every lingering glance, close inspection, and wipe of a cloth stays intact in their memory.</MEASFR_Building_DisplayStand_Desc>
+  <MEASFR_Job_CarryToStand>carrying fully sealed pawn to display stand.</MEASFR_Job_CarryToStand>
+  <MEASFR_Job_AdmireSealed>admiring living statue.</MEASFR_Job_AdmireSealed>
+  <MEASFR_Job_WipeSealed>wiping and maintaining living statue.</MEASFR_Job_WipeSealed>
+  <MEASFR_WorkGiver_CarryToStand_Label>carry sealed pawn to display stand</MEASFR_WorkGiver_CarryToStand_Label>
+  <MEASFR_WorkGiver_CarryToStand_Verb>place on display stand</MEASFR_WorkGiver_CarryToStand_Verb>
+  <MEASFR_WorkGiver_CarryToStand_Gerund>placing on display stand</MEASFR_WorkGiver_CarryToStand_Gerund>
+  <MEASFR_WorkGiver_WipeSealed_Label>wipe displayed living statue</MEASFR_WorkGiver_WipeSealed_Label>
+  <MEASFR_WorkGiver_WipeSealed_Verb>wipe</MEASFR_WorkGiver_WipeSealed_Verb>
+  <MEASFR_WorkGiver_WipeSealed_Gerund>wiping</MEASFR_WorkGiver_WipeSealed_Gerund>
+  <MEASFR_Gizmo_AssignSealed_Label>Place sealed pawn</MEASFR_Gizmo_AssignSealed_Label>
+  <MEASFR_Gizmo_CancelAssign_Label>Cancel placement: {0}</MEASFR_Gizmo_CancelAssign_Label>
+  <MEASFR_Gizmo_AssignSealed_Desc>Select a fully sealed colonist to be carried and displayed on this stand. Can be released or unsealed at any time.</MEASFR_Gizmo_AssignSealed_Desc>
+  <MEASFR_Gizmo_WipeStatue_Label>Wipe statue</MEASFR_Gizmo_WipeStatue_Label>
+  <MEASFR_Gizmo_WipeStatue_Desc>Designate a cleaner to wipe the displayed statue. If lucid, the sealed pawn records a real subjective reaction based on relationship and room privacy.</MEASFR_Gizmo_WipeStatue_Desc>
+  <MEASFR_Gizmo_ReleaseStand_Label>Release from stand</MEASFR_Gizmo_ReleaseStand_Label>
+  <MEASFR_Gizmo_ReleaseStand_Desc>Remove the statue from the display stand so it can be moved to a bed or unsealed.</MEASFR_Gizmo_ReleaseStand_Desc>
+  <MEASFR_Float_AssignOption>Place: {0}</MEASFR_Float_AssignOption>
+  <MEASFR_Float_NoSealedAvailable>No eligible fully sealed colonist available</MEASFR_Float_NoSealedAvailable>
+  <MEASFR_Float_AdmireStatue>Admire living statue: {0}</MEASFR_Float_AdmireStatue>
+  <MEASFR_Float_WipeStatue>Wipe living statue: {0}</MEASFR_Float_WipeStatue>
+  <MEASFR_Float_CarryToStand>Carry {0} to display stand</MEASFR_Float_CarryToStand>
+  <MEASFR_Stand_Outdoors>outdoors</MEASFR_Stand_Outdoors>
+  <MEASFR_Stand_InspectDisplaying>Displaying: {0} (room: {1}; material beauty bonus +{2}).</MEASFR_Stand_InspectDisplaying>
+  <MEASFR_Stand_InspectVisitCount>Real visits and interactions recorded while sealed: {0} (latest 10 kept).</MEASFR_Stand_InspectVisitCount>
+  <MEASFR_Stand_InspectRecentRecords>Recent records: {0} (latest {1} kept).</MEASFR_Stand_InspectRecentRecords>
+  <MEASFR_Stand_InspectAssigned>Assigned for placement: {0}.</MEASFR_Stand_InspectAssigned>
+  <MEASFR_VisitKind_Dwell>lingered to observe</MEASFR_VisitKind_Dwell>
+  <MEASFR_VisitKind_Admire>admired</MEASFR_VisitKind_Admire>
+  <MEASFR_VisitKind_Wipe>wiped</MEASFR_VisitKind_Wipe>
+  <MEASFR_VisitKind_Rescue>completed rescue</MEASFR_VisitKind_Rescue>
+  <MEASFR_Social_Unperceived>Unconscious during event; no subjective impression formed.</MEASFR_Social_Unperceived>
+  <MEASFR_Social_React_RescuedGrateful>felt reassured and grateful after being safely rescued</MEASFR_Social_React_RescuedGrateful>
+  <MEASFR_Social_React_RescuedNeutral>aware of being carried to bed, reaction remained guarded</MEASFR_Social_React_RescuedNeutral>
+  <MEASFR_Social_React_WipeReassured>reassured by familiar careful tending</MEASFR_Social_React_WipeReassured>
+  <MEASFR_Social_React_WipeUneasy>felt exposed and embarrassed being wiped while immobile</MEASFR_Social_React_WipeUneasy>
+  <MEASFR_Social_React_WipeNeutral>noticed being wiped, stayed composed</MEASFR_Social_React_WipeNeutral>
+  <MEASFR_Social_React_PublicExposed>felt embarrassed being studied in a public room</MEASFR_Social_React_PublicExposed>
+  <MEASFR_Social_React_PublicIndulgent>did not mind being openly admired</MEASFR_Social_React_PublicIndulgent>
+  <MEASFR_Social_React_QuietReassured>felt comforted by a familiar visit in a quiet room</MEASFR_Social_React_QuietReassured>
+  <MEASFR_Social_React_AdmireAwkward>felt awkward being scrutinized like a statue</MEASFR_Social_React_AdmireAwkward>
+  <MEASFR_Social_React_ObservedCalm>noticed someone lingering nearby, remained calm</MEASFR_Social_React_ObservedCalm>
+  <MEASFR_Social_React_TouchCalm>recognized the touch, stayed composed</MEASFR_Social_React_TouchCalm>
+  <MEASFR_Social_React_TouchAwkward>flinched at the familiar touch, unsure how to take it</MEASFR_Social_React_TouchAwkward>
+  <MEASFR_Social_React_TouchQuietReassured>found comfort in a familiar touch in a quiet room</MEASFR_Social_React_TouchQuietReassured>
+  <MEASFR_Social_React_TouchPublicExposed>felt exposed and embarrassed by a touch others could see</MEASFR_Social_React_TouchPublicExposed>
+  <MEASFR_Social_React_TouchPublicIndulgent>did not mind being touched in front of people who already knew</MEASFR_Social_React_TouchPublicIndulgent>
+  <MEASFR_Social_InspectNoVisits>Lucid sealed log: no real visits recorded yet.</MEASFR_Social_InspectNoVisits>
+  <MEASFR_Social_InspectLatest>Lucid sealed log ({0}): latest by {1} ({2}) - {3}.</MEASFR_Social_InspectLatest>
+  <MEASFR_Social_InspectPostUnseal>Lingering impression toward {0} ({1}): about {2}% of usual willingness to chat.</MEASFR_Social_InspectPostUnseal>
+  <MEASFR_Mind_First_StoicNeat>The feedback from my fingertips is half a beat slow. I need to note this oddity.</MEASFR_Mind_First_StoicNeat>
+  <MEASFR_Mind_First_IronWill>My hands and feet feel heavy. Don't force it yet; let me see what is happening.</MEASFR_Mind_First_IronWill>
+  <MEASFR_Mind_First_Exhausted>My fingertips are stiff. I thought I was just tired, but evidently not.</MEASFR_Mind_First_Exhausted>
+  <MEASFR_Mind_First_Default>My fingers and toes feel tight; moving them is not as smooth as usual.</MEASFR_Mind_First_Default>
+  <MEASFR_Mind_Repeat_StoicNeat>There is that familiar rhythm of stiffening extremities again. I know this beginning.</MEASFR_Mind_Repeat_StoicNeat>
+  <MEASFR_Mind_Repeat_IronWill>That familiar feeling is back. Steady the mind and take it step by step.</MEASFR_Mind_Repeat_IronWill>
+  <MEASFR_Mind_Repeat_Exhausted>That stiffening sensation again. I really don't want to go through this once more.</MEASFR_Mind_Repeat_Exhausted>
+  <MEASFR_Mind_Repeat_Default>I know this tightening feeling. It is starting again.</MEASFR_Mind_Repeat_Default>
+  <MEASFR_Mind_Spread_StoicNeat>The stiffness is spreading, and every movement is visibly delayed.</MEASFR_Mind_Spread_StoicNeat>
+  <MEASFR_Mind_Spread_IronWill>My movements are slowing. I need to conserve strength and not waste it.</MEASFR_Mind_Spread_IronWill>
+  <MEASFR_Mind_Spread_Exhausted>A heavy sensation is crawling up my limbs. Even one motion is exhausting; I will just slow down.</MEASFR_Mind_Spread_Exhausted>
+  <MEASFR_Mind_Spread_Default>More of me is stiff. Even when I want to move fast, my body cannot keep up with my thoughts.</MEASFR_Mind_Spread_Default>
+  <MEASFR_Mind_Restricted_StoicNeat>My lower body has completely lost coordination. I cannot move myself right now.</MEASFR_Mind_Restricted_StoicNeat>
+  <MEASFR_Mind_Restricted_IronWill>My legs can no longer support me. I cannot walk on my own, so I will stay calm and not rush.</MEASFR_Mind_Restricted_IronWill>
+  <MEASFR_Mind_Restricted_Exhausted>I cannot walk at all now. At least I no longer have to struggle to move. That is simpler.</MEASFR_Mind_Restricted_Exhausted>
+  <MEASFR_Mind_Restricted_Default>I cannot walk on my own. So this is what it feels like when my legs stop obeying me.</MEASFR_Mind_Restricted_Default>
+  <MEASFR_Mind_Sealed_StoicNeat>My body has stopped completely, but my mind is still clear. Stay calm for now.</MEASFR_Mind_Sealed_StoicNeat>
+  <MEASFR_Mind_Sealed_IronWill>I cannot move or speak, but my awareness remains. That is enough to hold on.</MEASFR_Mind_Sealed_IronWill>
+  <MEASFR_Mind_Sealed_Exhausted>I can do nothing, yet my mind is clear. Then I will simply rest.</MEASFR_Mind_Sealed_Exhausted>
+  <MEASFR_Mind_Sealed_Default>There is not a single movement in my body, and I cannot make a sound. Only my mind is turning.</MEASFR_Mind_Sealed_Default>
+  <MEASFR_Mind_Tended_StoicNeat>That care was orderly enough. Whether it works remains to be observed.</MEASFR_Mind_Tended_StoicNeat>
+  <MEASFR_Mind_Tended_IronWill>The care is done. Whatever the outcome, at least there has been progress.</MEASFR_Mind_Tended_IronWill>
+  <MEASFR_Mind_Tended_Exhausted>I was just cared for. Hard to say whether it will help; catch my breath and see.</MEASFR_Mind_Tended_Exhausted>
+  <MEASFR_Mind_Tended_Default>I have just received care. I do not know whether it will work; I can only wait and see.</MEASFR_Mind_Tended_Default>
+  <MEASFR_Mind_Reversing_StoicNeat>The stiffness is receding in order. This trend is finally right.</MEASFR_Mind_Reversing_StoicNeat>
+  <MEASFR_Mind_Reversing_IronWill>That tightness has eased a little. A good sign; stay steady.</MEASFR_Mind_Reversing_IronWill>
+  <MEASFR_Mind_Reversing_Exhausted>That dead weight is draining away. I finally feel a little lighter.</MEASFR_Mind_Reversing_Exhausted>
+  <MEASFR_Mind_Reversing_Default>I can feel the stiffness easing back bit by bit, and I let out a breath.</MEASFR_Mind_Reversing_Default>
+  <MEASFR_Mind_Released_StoicNeat>This solidification has finally cleared. I should check my condition first.</MEASFR_Mind_Released_StoicNeat>
+  <MEASFR_Mind_Released_IronWill>The stiffness is gone. I have made it through this, but I should not get careless.</MEASFR_Mind_Released_IronWill>
+  <MEASFR_Mind_Released_Exhausted>It has finally cleared completely. I hope it does not come back so easily.</MEASFR_Mind_Released_Exhausted>
+  <MEASFR_Mind_Released_Default>The stiffness is completely gone. It really is over.</MEASFR_Mind_Released_Default>
+  <MEASFR_Category_LivingStatues_Label>living statues</MEASFR_Category_LivingStatues_Label>
+  <MEASFR_Statue_Base_Label>living statue</MEASFR_Statue_Base_Label>
+  <MEASFR_Statue_Base_Desc>The still shell left behind when material solidification runs its full course. Indistinguishable at a glance from carved stone or cast metal, the person inside remains alive along with their worn gear, and only a resonance unsealing injector can bring them back.\n\nThat hard shell shields them from the weather, yet it is also their greatest vulnerability—if the shell shatters, the life inside ends with it.</MEASFR_Statue_Base_Desc>
+  <MEASFR_Statue_Label>{0} living statue ({1})</MEASFR_Statue_Label>
+  <MEASFR_Statue_ArtTitle>Stillness in {0}: {1}</MEASFR_Statue_ArtTitle>
+  <MEASFR_Statue_ArtDesc>This {1} living statue preserves the posture and likeness of {0}. Records show they were sealed by '{2}' at {3} (ID {4}).</MEASFR_Statue_ArtDesc>
+  <MEASFR_Statue_InspectCore>Material: {0} | Beauty: {1}</MEASFR_Statue_InspectCore>
+  <MEASFR_Statue_InspectArt>Inscription: {0}</MEASFR_Statue_InspectArt>
+  <MEASFR_Statue_InspectOrigin>Origin: {0} ({1}) | Recent records: {2} (latest {3} kept).</MEASFR_Statue_InspectOrigin>
+  <MEASFR_Statue_InspectUnsealQueued>Queued for unsealing with a resonance unsealing injector.</MEASFR_Statue_InspectUnsealQueued>
+  <MEASFR_Statue_NeedResearch>Purchased injectors can be used directly; research only unlocks crafting</MEASFR_Statue_NeedResearch>
+  <MEASFR_Statue_NeedAntidote>No reachable resonance unsealing injector (buy from traders, or research to craft)</MEASFR_Statue_NeedAntidote>
+  <MEASFR_Statue_IncapableDoctor>Incapable of manipulation</MEASFR_Statue_IncapableDoctor>
+  <MEASFR_Statue_UnsealUnavailable>Unavailable for unsealing</MEASFR_Statue_UnsealUnavailable>
+  <MEASFR_Statue_UnsealBlocked>Cannot unseal {0}: no clear standable cell nearby. No injector was consumed.</MEASFR_Statue_UnsealBlocked>
+  <MEASFR_Gizmo_UnsealStatue_Label>Unseal statue</MEASFR_Gizmo_UnsealStatue_Label>
+  <MEASFR_Gizmo_UnsealStatue_Desc>Assign a colonist to bring one resonance unsealing injector to release the person inside into gradual recovery. Purchased doses need no research.</MEASFR_Gizmo_UnsealStatue_Desc>
+  <MEASFR_Gizmo_UnsealStatue_DescWithRisk>{0}. Assign a colonist to bring one resonance unsealing injector to release the person inside. If the shell shatters, they die with it.</MEASFR_Gizmo_UnsealStatue_DescWithRisk>
+  <MEASFR_Gizmo_ReconfirmRisk_Label>Reconfirm unseal risk</MEASFR_Gizmo_ReconfirmRisk_Label>
+  <MEASFR_Statue_InspectDurability>Shell durability: {0} / {1}. While intact, the shell absorbs damage; if shattered, the person inside dies.</MEASFR_Statue_InspectDurability>
+  <MEASFR_Statue_InspectUnsealRisk>Statue damaged: current unseal chance {0}; failure still consumes 1 injector. Builders can repair the shell first.</MEASFR_Statue_InspectUnsealRisk>
+  <MEASFR_Statue_InspectUnsealRiskFull>Shell intact: unsealing is guaranteed (100%) and consumes 1 resonance unsealing injector.</MEASFR_Statue_InspectUnsealRiskFull>
+  <MEASFR_Statue_InspectUnsealRiskConfirmed>Damaged unseal risk confirmed; if damaged again while waiting, unsealing will pause for reconfirmation.</MEASFR_Statue_InspectUnsealRiskConfirmed>
+  <MEASFR_Statue_InspectUnsealRiskAwaiting>Statue is damaged; confirm the unseal risk before administering the injector.</MEASFR_Statue_InspectUnsealRiskAwaiting>
+  <MEASFR_UnsealRisk_InlineFull>Shell intact (100% success), consumes 1 injector</MEASFR_UnsealRisk_InlineFull>
+  <MEASFR_UnsealRisk_InlineDamaged>Statue damaged ({0} success, failure still costs 1 injector; repairable first)</MEASFR_UnsealRisk_InlineDamaged>
+  <MEASFR_Float_UnsealStatueRisk>Unseal {0} ({1} success, failure costs 1 injector; repairable first)</MEASFR_Float_UnsealStatueRisk>
+  <MEASFR_Float_UnsealStatueGuaranteed>Unseal {0} (shell intact, consumes 1 injector)</MEASFR_Float_UnsealStatueGuaranteed>
+  <MEASFR_Float_PrioritizeRepairStatue>Prioritize repairing {0}</MEASFR_Float_PrioritizeRepairStatue>
+  <MEASFR_UnsealRisk_DialogTitle>Confirm damaged-statue unseal risk</MEASFR_UnsealRisk_DialogTitle>
+  <MEASFR_UnsealRisk_DialogText>{0}'s shell is damaged (durability {1}/{2}), giving a {3} unseal chance. Even on failure, 1 resonance unsealing injector is consumed, though the person inside remains unharmed and you can try again.\n\nBuilders can repair the shell first at no material cost to restore full odds. Proceed at the current risk?</MEASFR_UnsealRisk_DialogText>
+  <MEASFR_UnsealRisk_ChangedMessage>{0} took further damage before confirmation, increasing unseal risk. No injector was used; review the current odds and confirm again.</MEASFR_UnsealRisk_ChangedMessage>
+  <MEASFR_UnsealRisk_PausedMessage>{0} was damaged while awaiting unsealing, so the order has been paused. Repair back to the prior durability or reconfirm the current risk.</MEASFR_UnsealRisk_PausedMessage>
+  <MEASFR_UnsealRisk_FailedMessage>Unsealing {0} failed, consuming 1 resonance unsealing injector. Both the statue and the person inside remain unchanged; repair and order again when ready.</MEASFR_UnsealRisk_FailedMessage>
+  <MEASFR_UnsealRisk_NeedsConfirmation>statue is damaged and current unseal risk is not yet confirmed</MEASFR_UnsealRisk_NeedsConfirmation>
+  <MEASFR_Gizmo_RotateStatue_Label>Rotate facing</MEASFR_Gizmo_RotateStatue_Label>
+  <MEASFR_Gizmo_RotateStatue_Desc>Rotate the display orientation of this statue clockwise.</MEASFR_Gizmo_RotateStatue_Desc>
+  <MEASFR_Float_UnsealStatue>Unseal {0} with resonance unsealing injector</MEASFR_Float_UnsealStatue>
+  <MEASFR_Float_UnsealStatue_Disabled>Cannot unseal {0} ({1})</MEASFR_Float_UnsealStatue_Disabled>
+  <MEASFR_Job_UnsealStatue>applying resonance unsealing injector to TargetA.</MEASFR_Job_UnsealStatue>
+  <MEASFR_Job_RepairStatue>repairing the shell of TargetA.</MEASFR_Job_RepairStatue>
+  <MEASFR_WorkGiver_RepairStatue_Label>repair damaged living statue</MEASFR_WorkGiver_RepairStatue_Label>
+  <MEASFR_WorkGiver_RepairStatue_Verb>repair</MEASFR_WorkGiver_RepairStatue_Verb>
+  <MEASFR_WorkGiver_RepairStatue_Gerund>repairing</MEASFR_WorkGiver_RepairStatue_Gerund>
+  <MEASFR_Job_CarryStatueToStand>carrying TargetA to display stand.</MEASFR_Job_CarryStatueToStand>
+  <MEASFR_WorkGiver_UnsealStatue_Label>unseal living statue</MEASFR_WorkGiver_UnsealStatue_Label>
+  <MEASFR_WorkGiver_UnsealStatue_Verb>unseal</MEASFR_WorkGiver_UnsealStatue_Verb>
+  <MEASFR_WorkGiver_UnsealStatue_Gerund>unsealing</MEASFR_WorkGiver_UnsealStatue_Gerund>
+  <MEASFR_WorkGiver_CarryStatueToStand_Label>display living statue</MEASFR_WorkGiver_CarryStatueToStand_Label>
+  <MEASFR_WorkGiver_CarryStatueToStand_Verb>place on display stand</MEASFR_WorkGiver_CarryStatueToStand_Verb>
+  <MEASFR_WorkGiver_CarryStatueToStand_Gerund>placing on display stand</MEASFR_WorkGiver_CarryStatueToStand_Gerund>
+  <MEASFR_Statue_History_Header>History:</MEASFR_Statue_History_Header>
+  <MEASFR_StatueEvt_Materialized>Turned completely still, becoming a living statue.</MEASFR_StatueEvt_Materialized>
+  <MEASFR_StatueEvt_MountedOnStand>Was placed on a display stand.</MEASFR_StatueEvt_MountedOnStand>
+  <MEASFR_StatueEvt_Observed>Someone paused to look.</MEASFR_StatueEvt_Observed>
+  <MEASFR_StatueEvt_Admired>Someone studied it at length.</MEASFR_StatueEvt_Admired>
+  <MEASFR_StatueEvt_Wiped>Someone wiped dust from its surface.</MEASFR_StatueEvt_Wiped>
+  <MEASFR_StatueEvt_GearReleased>Its belongings were returned to its side.</MEASFR_StatueEvt_GearReleased>
+  <MEASFR_Flora_Inspect_CellMaterial>Bedrock material: {0} (harvests {1}/{2})</MEASFR_Flora_Inspect_CellMaterial>
+  <MEASFR_Item_CatalystTyped_Label>{0} catalyst vial</MEASFR_Item_CatalystTyped_Label>
+  <MEASFR_Item_CatalystTyped_Desc>A custom solidifying catalyst vial blended from petrifying resin and finely ground {0} dust. Once taken, the body follows the grain of the vial and steadily turns to {0}.</MEASFR_Item_CatalystTyped_Desc>
+  <MEASFR_Recipe_CatalystTyped_Label>make {0} catalyst vial</MEASFR_Recipe_CatalystTyped_Label>
+  <MEASFR_Recipe_CatalystTyped_Desc>Craft 1 {0} solidifying catalyst vial from petrifying resin and {0}.</MEASFR_Recipe_CatalystTyped_Desc>
+  <MEASFR_Recipe_CatalystTyped_Job>Making {0} catalyst vial.</MEASFR_Recipe_CatalystTyped_Job>
+  <MEASFR_Recipe_CatalystRefinedTyped_Label>refine {0} catalyst vials x3</MEASFR_Recipe_CatalystRefinedTyped_Label>
+  <MEASFR_Recipe_CatalystRefinedTyped_Desc>Refine 3 {0} solidifying catalyst vials from petrifying resin, neutroamine, and {0}.</MEASFR_Recipe_CatalystRefinedTyped_Desc>
+  <MEASFR_Recipe_CatalystRefinedTyped_Job>Refining {0} catalyst vials.</MEASFR_Recipe_CatalystRefinedTyped_Job>
+  <MEASFR_Antidote_UseOnStatue>Use {0_label} on living statue...</MEASFR_Antidote_UseOnStatue>
+  <MEASFR_Statue_UnsealMustBeOnMap>The living statue must be placed on a map before applying an unsealing injector.</MEASFR_Statue_UnsealMustBeOnMap>
+  <MEASFR_Statue_UnsealRecoveryFailed>Could not start unsealing recovery for {0}; kept in statue form without consuming an injector.</MEASFR_Statue_UnsealRecoveryFailed>
+  <MEASFR_Statue_UnsealSucceeded>Applied resonance unsealing injector to {0}; the original person has emerged and begun gradual recovery.</MEASFR_Statue_UnsealSucceeded>
+  <MEASFR_Gizmo_InspectInnerPawn_Label>Inspect bio</MEASFR_Gizmo_InspectInnerPawn_Label>
+  <MEASFR_Gizmo_InspectInnerPawn_Desc>Inspect the sealed person's bio, skills, relations, and history.</MEASFR_Gizmo_InspectInnerPawn_Desc>
+  <MEASFR_StatueEvt_RecoveryCustody>Was set aside and kept safe for a time.</MEASFR_StatueEvt_RecoveryCustody>
+  <MEASFR_StatueEvt_ReturnedFromCustody>Was brought back and set down.</MEASFR_StatueEvt_ReturnedFromCustody>
+  <MEASFR_Hint_StateVanilla>Stage: {0}; solidification: {1}%; immunity: {2}% (gain speed {3}%).</MEASFR_Hint_StateVanilla>
+  <MEASFR_Hint_ImmuneRecovering>Immune; solidification is fading naturally (about {0} hours remaining).</MEASFR_Hint_ImmuneRecovering>
+  <MEASFR_Hint_MigratedVanilla>Integrated into standard medical tending and immunity progression; prior resistance and active tend quality were preserved.</MEASFR_Hint_MigratedVanilla>
+  <MEASFR_Event_MigratedVanilla>Integrated into standard immunity progression: preserved {0}% immunity, tend quality {1}%.</MEASFR_Event_MigratedVanilla>
+  <MEASFR_StatueEvt_OffMapDepart>Left this land.</MEASFR_StatueEvt_OffMapDepart>
+  <MEASFR_StatueEvt_OffMapReturn>Later returned to the ground.</MEASFR_StatueEvt_OffMapReturn>
+  <MEASFR_Job_TouchStatue>touching the living statue.</MEASFR_Job_TouchStatue>
+  <MEASFR_Float_TouchStatue>Touch living statue: {0}</MEASFR_Float_TouchStatue>
+  <MEASFR_Float_TouchStatue_Disabled>Touch living statue: {0} ({1})</MEASFR_Float_TouchStatue_Disabled>
+  <MEASFR_StatueEvt_Touched>Someone reached out and touched it.</MEASFR_StatueEvt_Touched>
+  <MEASFR_Touch_Unavailable>the statue is no longer available</MEASFR_Touch_Unavailable>
+  <MEASFR_Touch_MustBeOnMap>the statue is not on the map</MEASFR_Touch_MustBeOnMap>
+  <MEASFR_Touch_NoInnerPawn>the statue holds no one</MEASFR_Touch_NoInnerPawn>
+  <MEASFR_Touch_NotColonist>only player-controlled colonists can do this</MEASFR_Touch_NotColonist>
+  <MEASFR_Touch_Self>a sealed person cannot touch themself</MEASFR_Touch_Self>
+  <MEASFR_Touch_ActorDowned>the colonist is downed or dead</MEASFR_Touch_ActorDowned>
+  <MEASFR_Touch_ActorOffMap>the colonist is not on the statue's map</MEASFR_Touch_ActorOffMap>
+  <MEASFR_Touch_ActorMental>the colonist is in a mental state</MEASFR_Touch_ActorMental>
+  <MEASFR_Touch_ActorIncapable>the colonist is unconscious or cannot use their hands</MEASFR_Touch_ActorIncapable>
+  <MEASFR_Touch_ActorNotEligible>adult eligibility could not be confirmed for the colonist</MEASFR_Touch_ActorNotEligible>
+  <MEASFR_Touch_StatueNotEligible>adult eligibility could not be confirmed for the sealed person</MEASFR_Touch_StatueNotEligible>
+  <MEASFR_Touch_CannotReach>no reachable spot to touch from</MEASFR_Touch_CannotReach>
+  <MEASFR_Touch_Reserved>the statue is already reserved</MEASFR_Touch_Reserved>
+  <MEASFR_Reason_StatueTouch>being touched while sealed as a living statue</MEASFR_Reason_StatueTouch>
+  <MEASFR_Reason_StatueContact>being touched or tended while sealed as a living statue</MEASFR_Reason_StatueContact>
+  <MEASFR_StatueFeedback_FirstLucid>When your thoughts finally clear, you remember being held motionless while {0} moments of contact brushed against the shell. The warmth and unease of being touched still linger.</MEASFR_StatueFeedback_FirstLucid>
+  <MEASFR_StatueFeedback_TouchOnly>When your thoughts finally clear, you remember the pressure of hands against your sealed shell, and the unease of never learning whose they were.</MEASFR_StatueFeedback_TouchOnly>
+  <MEASFR_StatueFeedback_WipeOnly>When your thoughts finally clear, you remember cloth dragging across your sealed shell, and the quiet unease of not knowing who tended you.</MEASFR_StatueFeedback_WipeOnly>
+  <MEASFR_StatueFeedback_TouchAndWipe>When your thoughts finally clear, you remember hands and cloth brushing your sealed shell. You never learned whose they were; the uncertainty still lingers.</MEASFR_StatueFeedback_TouchAndWipe>
+  <MEASFR_Job_WhisperStatue>gently telling the living statue before carrying.</MEASFR_Job_WhisperStatue>
+  <MEASFR_Float_WhisperStatue>Gently tell before carrying: {0}</MEASFR_Float_WhisperStatue>
+  <MEASFR_Float_WhisperStatue_Disabled>Gently tell before carrying: {0} ({1})</MEASFR_Float_WhisperStatue_Disabled>
+  <MEASFR_Whisper_Unavailable>the statue cannot be told anything right now</MEASFR_Whisper_Unavailable>
+  <MEASFR_Whisper_MustBeOnMap>the statue is not on the map</MEASFR_Whisper_MustBeOnMap>
+  <MEASFR_Whisper_NoInnerPawn>the statue holds no one</MEASFR_Whisper_NoInnerPawn>
+  <MEASFR_Whisper_NotColonist>only player-controlled colonists can do this</MEASFR_Whisper_NotColonist>
+  <MEASFR_Whisper_Self>a sealed person cannot speak to themself</MEASFR_Whisper_Self>
+  <MEASFR_Whisper_ActorDowned>the colonist is downed or dead</MEASFR_Whisper_ActorDowned>
+  <MEASFR_Whisper_ActorOffMap>the colonist is not on the statue's map</MEASFR_Whisper_ActorOffMap>
+  <MEASFR_Whisper_ActorMental>the colonist is in a mental state</MEASFR_Whisper_ActorMental>
+  <MEASFR_Whisper_ActorIncapable>the colonist cannot speak coherently</MEASFR_Whisper_ActorIncapable>
+  <MEASFR_Whisper_CannotSpeak>the colonist is currently unable to speak</MEASFR_Whisper_CannotSpeak>
+  <MEASFR_Whisper_SubjectUnaware>they are not lucid enough to hear right now</MEASFR_Whisper_SubjectUnaware>
+  <MEASFR_Whisper_SubjectDeaf>they cannot hear right now</MEASFR_Whisper_SubjectDeaf>
+  <MEASFR_StatueEvt_HeardTell>Someone spoke softly nearby.</MEASFR_StatueEvt_HeardTell>
+  <MEASFR_StatueEvt_Carried>Was lifted and carried.</MEASFR_StatueEvt_Carried>
+  <MEASFR_VisitKind_Whisper>quietly told</MEASFR_VisitKind_Whisper>
+  <MEASFR_VisitKind_Carry>carried</MEASFR_VisitKind_Carry>
+  <MEASFR_Social_React_SealedAnonymousContact>felt a touch without learning who it was</MEASFR_Social_React_SealedAnonymousContact>
+  <MEASFR_Social_React_RecognizedVoice>recognised that familiar voice</MEASFR_Social_React_RecognizedVoice>
+  <MEASFR_Social_React_RecognizedVoiceReassured>recognised a trusted familiar voice and felt steadied</MEASFR_Social_React_RecognizedVoiceReassured>
+  <MEASFR_Social_React_RecognizedVoiceUneasy>recognised a familiar voice they felt uneasy or wary of</MEASFR_Social_React_RecognizedVoiceUneasy>
+  <MEASFR_Social_React_CarriedExposed>felt embarrassed being lifted by someone familiar in front of others</MEASFR_Social_React_CarriedExposed>
+  <MEASFR_Social_React_CarriedKindly>felt reassured being lifted steadily by someone trusted</MEASFR_Social_React_CarriedKindly>
+  <MEASFR_Social_React_CarriedUneasy>still felt uneasy when someone familiar lifted them</MEASFR_Social_React_CarriedUneasy>
+  <MEASFR_Social_React_CarriedCalm>recognised a familiar person doing the carrying, stayed composed</MEASFR_Social_React_CarriedCalm>
+  <MEASFR_SubjectiveTime_Fragment>barely a fleeting instant</MEASFR_SubjectiveTime_Fragment>
+  <MEASFR_SubjectiveTime_Brief>a brief moment</MEASFR_SubjectiveTime_Brief>
+  <MEASFR_SubjectiveTime_Intermittent>a broken, stop-and-start stretch</MEASFR_SubjectiveTime_Intermittent>
+  <MEASFR_SubjectiveTime_Lingering>a long, drawn-out passage</MEASFR_SubjectiveTime_Lingering>
+  <MEASFR_SubjectiveTime_Unspecified>a moment impossible to name</MEASFR_SubjectiveTime_Unspecified>
+  <MEASFR_StatueFeedback_B2_AnonymousContact>Hands pressed against your sealed shell, and you never learned whose they were.</MEASFR_StatueFeedback_B2_AnonymousContact>
+  <MEASFR_StatueFeedback_B2_RecognizedContact>You recognised {0}'s touch, though even now you cannot say whether it was truly a comfort.</MEASFR_StatueFeedback_B2_RecognizedContact>
+  <MEASFR_StatueFeedback_B2_AnonymousCarry>Hands you could not name lifted you, jolted you along and set you down; it felt like {0}.</MEASFR_StatueFeedback_B2_AnonymousCarry>
+  <MEASFR_StatueFeedback_B2_RecognizedCarry>It was {0} who lifted you, carried you with every jolt and set you down; it felt like {1}.</MEASFR_StatueFeedback_B2_RecognizedCarry>
+  <MEASFR_StatueFeedback_B2_HeardVoice>You heard someone quietly say they were about to lift you, but you could not tell who it was.</MEASFR_StatueFeedback_B2_HeardVoice>
+  <MEASFR_StatueFeedback_B2_RecognizedVoice>You recognised {0}'s voice quietly saying they were about to lift you.</MEASFR_StatueFeedback_B2_RecognizedVoice>
+  <MEASFR_Job_ReclaimStatue>processing TargetA.</MEASFR_Job_ReclaimStatue>
+  <MEASFR_Float_ReclaimStatue_Smelt>Smelt statue: {0}</MEASFR_Float_ReclaimStatue_Smelt>
+  <MEASFR_Float_ReclaimStatue_Decompose>Decompose statue: {0}</MEASFR_Float_ReclaimStatue_Decompose>
+  <MEASFR_Float_ReclaimStatue_Blocked>Process statue: {0} ({1})</MEASFR_Float_ReclaimStatue_Blocked>
+  <MEASFR_Float_ReclaimStatue_Disabled>{0} ({1})</MEASFR_Float_ReclaimStatue_Disabled>
+  <MEASFR_Reclamation_DialogTitle_Smelt>Smelt statue</MEASFR_Reclamation_DialogTitle_Smelt>
+  <MEASFR_Reclamation_DialogTitle_Decompose>Decompose statue</MEASFR_Reclamation_DialogTitle_Decompose>
+  <MEASFR_Reclamation_Confirm_Smelt>Smelting will permanently kill {0}; they can never be unsealed.</MEASFR_Reclamation_Confirm_Smelt>
+  <MEASFR_Reclamation_Confirm_Decompose>Decomposing will permanently kill {0}; they can never be unsealed.</MEASFR_Reclamation_Confirm_Decompose>
+  <MEASFR_Reclamation_DialogIdentity>Sealed person: {0} (ID {1}, biological age {2})</MEASFR_Reclamation_DialogIdentity>
+  <MEASFR_Reclamation_DialogIdentity_Animal>Animal: {0} (species: {1}, ID {2}, sealed body size {3})</MEASFR_Reclamation_DialogIdentity_Animal>
+  <MEASFR_Reclamation_DialogMaterial>Material: {0}</MEASFR_Reclamation_DialogMaterial>
+  <MEASFR_Reclamation_DialogWorker>Crafter: {0}</MEASFR_Reclamation_DialogWorker>
+  <MEASFR_Reclamation_DialogProduct>Expected output: {0} x {1}</MEASFR_Reclamation_DialogProduct>
+  <MEASFR_Reclamation_DialogStation>Workstation: {0}</MEASFR_Reclamation_DialogStation>
+  <MEASFR_Reclamation_Succeeded_Smelt>{0}'s {1} statue has been smelted. Received {2} {3}.</MEASFR_Reclamation_Succeeded_Smelt>
+  <MEASFR_Reclamation_Succeeded_Decompose>{0}'s {1} statue has been deconstructed. Received {2} {3}.</MEASFR_Reclamation_Succeeded_Decompose>
+  <MEASFR_Reclamation_Rejected>Cannot process {0}'s statue: {1}</MEASFR_Reclamation_Rejected>
+  <MEASFR_Reclamation_Reason_InvalidMaterial>invalid material information</MEASFR_Reclamation_Reason_InvalidMaterial>
+  <MEASFR_Reclamation_Reason_NoRecoverableMaterial>no recoverable materials</MEASFR_Reclamation_Reason_NoRecoverableMaterial>
+  <MEASFR_Reclamation_Reason_NotOnMap>the statue is not on the map</MEASFR_Reclamation_Reason_NotOnMap>
+  <MEASFR_Reclamation_Reason_Carried>the statue is being carried</MEASFR_Reclamation_Reason_Carried>
+  <MEASFR_Reclamation_Reason_Custody>the statue is in custody</MEASFR_Reclamation_Reason_Custody>
+  <MEASFR_Reclamation_Reason_OnStand>take the statue off display first</MEASFR_Reclamation_Reason_OnStand>
+  <MEASFR_Reclamation_Reason_UnsealQueued>unsealing is already queued</MEASFR_Reclamation_Reason_UnsealQueued>
+  <MEASFR_Reclamation_Reason_MissingInner>no one is inside the statue</MEASFR_Reclamation_Reason_MissingInner>
+  <MEASFR_Reclamation_Reason_InnerDead>the person inside is already dead</MEASFR_Reclamation_Reason_InnerDead>
+  <MEASFR_Reclamation_Reason_NotAdult>the person inside is not a confirmed adult</MEASFR_Reclamation_Reason_NotAdult>
+  <MEASFR_Reclamation_Reason_StaleIdentity>the target has changed</MEASFR_Reclamation_Reason_StaleIdentity>
+  <MEASFR_Reclamation_Reason_StaleConfirmation>the situation changed; please order again</MEASFR_Reclamation_Reason_StaleConfirmation>
+  <MEASFR_Reclamation_Reason_HasGear>the person inside still holds items that cannot be preserved</MEASFR_Reclamation_Reason_HasGear>
+  <MEASFR_Reclamation_Reason_QuestGear>the person inside still holds locked or quest items</MEASFR_Reclamation_Reason_QuestGear>
+  <MEASFR_Reclamation_Reason_GearPending>belongings are not settled yet</MEASFR_Reclamation_Reason_GearPending>
+  <MEASFR_Reclamation_Reason_GearUnloadPending>belongings are waiting to be unloaded</MEASFR_Reclamation_Reason_GearUnloadPending>
+  <MEASFR_Reclamation_Reason_WorkerUnavailable>the crafter cannot work right now</MEASFR_Reclamation_Reason_WorkerUnavailable>
+  <MEASFR_Reclamation_Reason_WorkerNotColonist>not a controllable colonist</MEASFR_Reclamation_Reason_WorkerNotColonist>
+  <MEASFR_Reclamation_Reason_CraftingDisabled>crafting work is disabled</MEASFR_Reclamation_Reason_CraftingDisabled>
+  <MEASFR_Reclamation_Reason_NoCraftingSkill>no crafting skill</MEASFR_Reclamation_Reason_NoCraftingSkill>
+  <MEASFR_Reclamation_Reason_WorkerCarrying>the crafter is carrying something</MEASFR_Reclamation_Reason_WorkerCarrying>
+  <MEASFR_Reclamation_Reason_StatueUnreachable>cannot reach the statue</MEASFR_Reclamation_Reason_StatueUnreachable>
+  <MEASFR_Reclamation_Reason_StatueBusy>the statue is already reserved</MEASFR_Reclamation_Reason_StatueBusy>
+  <MEASFR_Reclamation_Reason_StatueForbidden>the statue is forbidden</MEASFR_Reclamation_Reason_StatueForbidden>
+  <MEASFR_Reclamation_Reason_NoStation>no suitable workstation found</MEASFR_Reclamation_Reason_NoStation>
+  <MEASFR_Reclamation_Reason_NoPower>the workstation has no power</MEASFR_Reclamation_Reason_NoPower>
+  <MEASFR_Reclamation_Reason_StationUnreachable>cannot reach the workstation</MEASFR_Reclamation_Reason_StationUnreachable>
+  <MEASFR_Reclamation_Reason_StationBusy>the workstation is in use</MEASFR_Reclamation_Reason_StationBusy>
+  <MEASFR_Reclamation_Reason_StationNoSpace>no free spot beside the workstation</MEASFR_Reclamation_Reason_StationNoSpace>
+  <MEASFR_Reclamation_Reason_StationInvalid>the workstation is unavailable</MEASFR_Reclamation_Reason_StationInvalid>
+  <MEASFR_Reclamation_Reason_NoOutputSpace>no room for the output</MEASFR_Reclamation_Reason_NoOutputSpace>
+  <MEASFR_Reclamation_Reason_NoDropCell>no clear spot nearby to step out</MEASFR_Reclamation_Reason_NoDropCell>
+  <MEASFR_Reclamation_Reason_TooFar>too far from the workstation</MEASFR_Reclamation_Reason_TooFar>
+  <MEASFR_Reclamation_Reason_WorkInterrupted>processing was interrupted</MEASFR_Reclamation_Reason_WorkInterrupted>
+  <MEASFR_Reclamation_Reason_ReleaseFailed>could not release the person from the statue</MEASFR_Reclamation_Reason_ReleaseFailed>
+  <MEASFR_Reclamation_Reason_DeathNotCommitted>the death could not be completed</MEASFR_Reclamation_Reason_DeathNotCommitted>
+  <MEASFR_Reclamation_Reason_OutputInvalid>invalid output information</MEASFR_Reclamation_Reason_OutputInvalid>
+  <MEASFR_Reclamation_Reason_OrderMismatch>the order does not match the target</MEASFR_Reclamation_Reason_OrderMismatch>
+  <MEASFR_Reclamation_Reason_NotEligibleAnimal>the target is not an eligible animal statue</MEASFR_Reclamation_Reason_NotEligibleAnimal>
+  <MEASFR_Reclamation_Reason_AnimalSnapshotInvalid>no valid sealed body-size snapshot is available</MEASFR_Reclamation_Reason_AnimalSnapshotInvalid>
+  <MEASFR_Reclamation_Reason_AnimalSnapshotMismatch>the sealed body-size snapshot does not match this target</MEASFR_Reclamation_Reason_AnimalSnapshotMismatch>
+  <MEASFR_Reclamation_Reason_NoYield>this body size is too small to yield any recoverable material</MEASFR_Reclamation_Reason_NoYield>
+  <MEASFR_Job_AdministerAnimalCatalyst>administering catalyst to an animal.</MEASFR_Job_AdministerAnimalCatalyst>
+  <MEASFR_Float_AdministerAnimalCatalyst>Administer {1} catalyst to {0} ({2})</MEASFR_Float_AdministerAnimalCatalyst>
+  <MEASFR_Float_AdministerAnimalCatalyst_Blocked>Cannot administer catalyst to {0}: {1} ({2})</MEASFR_Float_AdministerAnimalCatalyst_Blocked>
+  <MEASFR_Animal_Risk_High>high risk: may retaliate and interrupt the injection when awake</MEASFR_Animal_Risk_High>
+  <MEASFR_Animal_Risk_Low>low risk: normally will not retaliate</MEASFR_Animal_Risk_Low>
+  <MEASFR_Animal_Apply_ActorIncapable>the operator cannot administer right now</MEASFR_Animal_Apply_ActorIncapable>
+  <MEASFR_Animal_Apply_TargetIneligible>the target is not a susceptible animal</MEASFR_Animal_Apply_TargetIneligible>
+  <MEASFR_Animal_Apply_AlreadyAffected>the target already has solidification</MEASFR_Animal_Apply_AlreadyAffected>
+  <MEASFR_Animal_Apply_NeedVial>no usable solidifying catalyst vial is available</MEASFR_Animal_Apply_NeedVial>
+  <MEASFR_Animal_Apply_Interrupted>the administration was interrupted; no vial was consumed</MEASFR_Animal_Apply_Interrupted>
+  <MEASFR_Animal_Apply_OutOfContact>the target left contact range</MEASFR_Animal_Apply_OutOfContact>
+  <MEASFR_Animal_Apply_NoTargetPath>cannot reach the target animal</MEASFR_Animal_Apply_NoTargetPath>
+  <MEASFR_Animal_Apply_NoVialPath>cannot reach or reserve that catalyst vial</MEASFR_Animal_Apply_NoVialPath>
+  <MEASFR_Animal_Apply_Failed>the administration failed; no vial was consumed</MEASFR_Animal_Apply_Failed>
+  <MEASFR_Message_AnimalCatalystApplied>Administered {1} catalyst to {0} (solidification {2}%).</MEASFR_Message_AnimalCatalystApplied>
+  <MEASFR_Hint_AnimalSealed>Fully sealed; a resonance unsealing injector is required.</MEASFR_Hint_AnimalSealed>
+  <MEASFR_Event_AdministeredBy>Administered by: {0}.</MEASFR_Event_AdministeredBy>
+  <MEASFR_AnimalStatue_ArtDesc>This {1} animal statue preserves the silhouette and posture of {0}. Records show it was sealed by '{2}' at {3} (ID {4}).</MEASFR_AnimalStatue_ArtDesc>
+  <MEASFR_Flora_Triggered_MultiTargets>Stoneshy startled and discharged, initiating material solidification on {0} and {1} total targets!</MEASFR_Flora_Triggered_MultiTargets>
+  <MEASFR_Source_SolidificationRing>solidification ring</MEASFR_Source_SolidificationRing>
+  <MEASFR_Ring_Label>solidification ring</MEASFR_Ring_Label>
+  <MEASFR_Ring_Desc>A wall-mounted high-tech recreation installation rumored to have originated in decadent glitterworld clubs. When a consenting adult steps onto the circular platform, a horizontal ring glides up the rail and temporarily seals them into a living statue of a chosen material, leaving their clothes and gear piled at their feet.\n\nThe rail side requires a solid supporting wall, and active use draws only electricity. Roughly a day later, a timer returns the person to the living—provided the statue is resting safely on the ground when the time comes.</MEASFR_Ring_Desc>
+  <MEASFR_Ring_Time_RemainingHours>Timed restoration in about {0} hour(s).</MEASFR_Ring_Time_RemainingHours>
+  <MEASFR_Ring_Why_Accepts>The current recreation need is low and no ordinary recreation that this person accepts is available</MEASFR_Ring_Why_Accepts>
+  <MEASFR_Ring_Why_AlreadySatisfied>The person is content enough right now and declines a day-long solidification</MEASFR_Ring_Why_AlreadySatisfied>
+  <MEASFR_Ring_Why_PrefersOrdinaryJoy>The person would rather do an available ordinary recreation activity and declines</MEASFR_Ring_Why_PrefersOrdinaryJoy>
+  <MEASFR_Ring_Why_RingNotAcceptable>The person does not find this ring activity acceptable</MEASFR_Ring_Why_RingNotAcceptable>
+  <MEASFR_Ring_Why_WillingnessProbeFailed>Could not safely determine whether ordinary recreation is available; this request was aborted without consent</MEASFR_Ring_Why_WillingnessProbeFailed>
+  <MEASFR_Ring_Reason_NotPlayerColonist>only a player-controlled colonist can be requested</MEASFR_Ring_Reason_NotPlayerColonist>
+  <MEASFR_Ring_Reason_NotAdult>the person must be an adult</MEASFR_Ring_Reason_NotAdult>
+  <MEASFR_Ring_Reason_NotAlive>the person is dead or destroyed</MEASFR_Ring_Reason_NotAlive>
+  <MEASFR_Ring_Reason_NotAwake>the person is not conscious and awake</MEASFR_Ring_Reason_NotAwake>
+  <MEASFR_Ring_Reason_CannotAct>the person cannot move or act independently right now</MEASFR_Ring_Reason_CannotAct>
+  <MEASFR_Ring_Reason_Hostile>the person is hostile</MEASFR_Ring_Reason_Hostile>
+  <MEASFR_Ring_Reason_AlreadySolidifying>the person already has an active solidification process</MEASFR_Ring_Reason_AlreadySolidifying>
+  <MEASFR_Ring_Reason_Recovering>the person is already recovering from solidification</MEASFR_Ring_Reason_Recovering>
+  <MEASFR_Ring_Reason_InMentalState>the person is in a mental state</MEASFR_Ring_Reason_InMentalState>
+  <MEASFR_Ring_Reason_Drafted>the person is drafted; dismiss the draft before making this request</MEASFR_Ring_Reason_Drafted>
+  <MEASFR_Ring_Reason_Carried>the person is being carried</MEASFR_Ring_Reason_Carried>
+  <MEASFR_Ring_Reason_OffMap>the person is not on this map</MEASFR_Ring_Reason_OffMap>
+  <MEASFR_Ring_Reason_NoRing>the solidification ring is unavailable</MEASFR_Ring_Reason_NoRing>
+  <MEASFR_Ring_Reason_WrongMap>the person and ring must be on the same map</MEASFR_Ring_Reason_WrongMap>
+  <MEASFR_Ring_Reason_Busy>the ring already has an active request</MEASFR_Ring_Reason_Busy>
+  <MEASFR_Ring_Reason_CenterOccupied>the ring footprint or its locked work cell is occupied by another person or statue</MEASFR_Ring_Reason_CenterOccupied>
+  <MEASFR_Ring_Reason_NoWallSupport>no supporting wall is behind the ring in its current facing</MEASFR_Ring_Reason_NoWallSupport>
+  <MEASFR_Ring_Reason_WrongFacing>the support is not in the facing direction; rotate the ring toward a wall</MEASFR_Ring_Reason_WrongFacing>
+  <MEASFR_Ring_Reason_DoorSupport>doors cannot support the solidification ring</MEASFR_Ring_Reason_DoorSupport>
+  <MEASFR_Ring_Reason_OverlapBuilding>the ring's 2×2 footprint overlaps another building, door, device, or display stand</MEASFR_Ring_Reason_OverlapBuilding>
+  <MEASFR_Ring_Reason_NoPower>the solidification ring has no power</MEASFR_Ring_Reason_NoPower>
+  <MEASFR_Ring_Reason_NoGearDropCell>there is no safe place to put down the person's gear</MEASFR_Ring_Reason_NoGearDropCell>
+  <MEASFR_Ring_Reason_NoStatueCell>a cell in the ring's 2×2 footprint is not standable or cannot hold the exact statue drop</MEASFR_Ring_Reason_NoStatueCell>
+  <MEASFR_Ring_Reason_NoWorkCell>no free cell in the ring's 2×2 footprint is both standable and reachable by the requester</MEASFR_Ring_Reason_NoWorkCell>
+  <MEASFR_Ring_Reason_JobRejected>the person could not take the ordered job</MEASFR_Ring_Reason_JobRejected>
+  <MEASFR_Ring_Reason_StaleRequest>the request no longer matches this ring and person</MEASFR_Ring_Reason_StaleRequest>
+  <MEASFR_Ring_Reason_SourceMismatch>the saved request source no longer matches</MEASFR_Ring_Reason_SourceMismatch>
+  <MEASFR_Ring_Reason_MaterialInvalid>the selected material is not one of the ten supported materials</MEASFR_Ring_Reason_MaterialInvalid>
+  <MEASFR_Ring_Reason_Withdrawn>the request was withdrawn</MEASFR_Ring_Reason_Withdrawn>
+  <MEASFR_Ring_Reason_Interrupted>the work was interrupted before completion</MEASFR_Ring_Reason_Interrupted>
+  <MEASFR_Ring_Reason_BuildingRemoved>the ring was removed or lost its wall before completion</MEASFR_Ring_Reason_BuildingRemoved>
+  <MEASFR_Ring_Reason_NotEnoughWork>the ring work is not complete yet</MEASFR_Ring_Reason_NotEnoughWork>
+  <MEASFR_Ring_Reason_InternalFailure>the ring could not complete safely; nothing was committed</MEASFR_Ring_Reason_InternalFailure>
+  <MEASFR_Ring_Message_Accepted>{0} accepts the request: the solidification ring will use {1}. The person will now walk to the centre.</MEASFR_Ring_Message_Accepted>
+  <MEASFR_Ring_Message_Withdrawn>Solidification request for {0} ended before completion: {1}.</MEASFR_Ring_Message_Withdrawn>
+  <MEASFR_Ring_Message_Completed>The solidification ring has sealed {0} in {1}. Timed restoration is due in about one day; equipment has been left on the ground.</MEASFR_Ring_Message_Completed>
+  <MEASFR_Ring_Message_Recovered>Timed restoration returned {0} from the solidification ring.</MEASFR_Ring_Message_Recovered>
+  <MEASFR_Ring_Message_Rejected>{0} was not admitted to the solidification ring: {1}.</MEASFR_Ring_Message_Rejected>
+  <MEASFR_Ring_Message_StillWaitingLanding>Timed restoration for {0} is waiting for a safe landing.</MEASFR_Ring_Message_StillWaitingLanding>
+  <MEASFR_Ring_Message_RecoveryDeferred>Timed restoration for {0} was deferred: {1}.</MEASFR_Ring_Message_RecoveryDeferred>
+  <MEASFR_Ring_Inspect_Idle>Idle. Next requested material: {0}.</MEASFR_Ring_Inspect_Idle>
+  <MEASFR_Ring_Inspect_Active>Active request: {0}; material: {1}; progress: {2}%.</MEASFR_Ring_Inspect_Active>
+  <MEASFR_Ring_Inspect_Selected>Selected material for the next request: {0}.</MEASFR_Ring_Inspect_Selected>
+  <MEASFR_Ring_Inspect_Powered>Power: on.</MEASFR_Ring_Inspect_Powered>
+  <MEASFR_Ring_Inspect_Unpowered>Power: off - cannot start or continue.</MEASFR_Ring_Inspect_Unpowered>
+  <MEASFR_Ring_Inspect_NoSupport>Support/orientation problem: {0}.</MEASFR_Ring_Inspect_NoSupport>
+  <MEASFR_Ring_Inspect_WithdrawHint>Right-click the requester or use the ring gizmo to withdraw before completion.</MEASFR_Ring_Inspect_WithdrawHint>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Label>Ring material: {0}</MEASFR_Ring_Gizmo_SelectMaterial_Label>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>Choose which of the ten supported materials the next request will use. Changing this does not change an active request.</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
+  <MEASFR_Ring_Gizmo_Request_Label>Request ring use...</MEASFR_Ring_Gizmo_Request_Label>
+  <MEASFR_Ring_Gizmo_Request_Desc>Choose a colonist to invite. They will decide on their own whether to accept based on their current recreation need.</MEASFR_Ring_Gizmo_Request_Desc>
+  <MEASFR_Ring_Gizmo_Cancel_Label>Withdraw request for {0}</MEASFR_Ring_Gizmo_Cancel_Label>
+  <MEASFR_Ring_Gizmo_Cancel_Desc>Before completion this stops the job and releases reservations without dropping gear or writing solidification history.</MEASFR_Ring_Gizmo_Cancel_Desc>
+  <MEASFR_Ring_Float_Request>Request {0} to use the solidification ring ({1})</MEASFR_Ring_Float_Request>
+  <MEASFR_Ring_Float_RequestBlocked>Cannot request {0}: {1}</MEASFR_Ring_Float_RequestBlocked>
+  <MEASFR_Ring_Float_Cancel>Withdraw solidification request for {0}</MEASFR_Ring_Float_Cancel>
+  <MEASFR_Ring_Float_BusyBy>Solidification ring is busy with {0}</MEASFR_Ring_Float_BusyBy>
+  <MEASFR_Ring_Float_NoColonists>No free colonists on this map</MEASFR_Ring_Float_NoColonists>
+  <MEASFR_Ring_Float_MaterialOption>{0}</MEASFR_Ring_Float_MaterialOption>
+  <MEASFR_Ring_Dialog_Title>Request use of the solidification ring</MEASFR_Ring_Dialog_Title>
+  <MEASFR_Ring_Dialog_Text>Invite {0} to try the solidification ring ({1})? Sealing lasts about a day before automatic restoration. Only power is drawn during use, worn apparel and gear drop on the spot upon sealing, and you can withdraw before completion.\n\nConfirming sends the invitation; {0} will decide whether to accept.</MEASFR_Ring_Dialog_Text>
+  <MEASFR_Ring_Inspect_ActiveRequest>Current request: {0}; material: {1}; progress: {2}%.</MEASFR_Ring_Inspect_ActiveRequest>
+  <MEASFR_Statue_InspectTimedRemaining>Timed restoration: {0}</MEASFR_Statue_InspectTimedRemaining>
+  <MEASFR_Statue_InspectTimedWaitingLanding>Timed restoration: due - waiting for a safe landing.</MEASFR_Statue_InspectTimedWaitingLanding>
+  <MEASFR_Job_UseSolidificationRing>using the solidification ring.</MEASFR_Job_UseSolidificationRing>
+  <MEASFR_Reclamation_Reason_TimedRecoveryDue>timed restoration is due and the statue is about to revert</MEASFR_Reclamation_Reason_TimedRecoveryDue>
+  <MEASFR_Item_SteelificationLance_Label>steelification lance</MEASFR_Item_SteelificationLance_Label>
+  <MEASFR_Item_SteelificationLance_Desc>A rare single-use artifact whose inner workings remain a mystery. It instantly seals a target into a living steel statue—the person inside stays alive, yet will never awaken on their own without a resonance unsealing injector. It has a long range, but requires line of sight.\n\nWith grim irony, even a mind sealed in steel cannot escape the gunfire of the battlefield.</MEASFR_Item_SteelificationLance_Desc>
+  <MEASFR_Lance_Verb_Label>steelify</MEASFR_Lance_Verb_Label>
+  <MEASFR_Lance_InvalidTargetPawn>cannot be steelified</MEASFR_Lance_InvalidTargetPawn>
+  <MEASFR_Category_SteelificationLance_Label>steelification lances</MEASFR_Category_SteelificationLance_Label>
+  <MEASFR_Source_SteelificationLance>steelification lance</MEASFR_Source_SteelificationLance>
+  <MEASFR_Lance_Reason_InvalidCaster>cannot use the steelification lance right now</MEASFR_Lance_Reason_InvalidCaster>
+  <MEASFR_Lance_Reason_InvalidTarget>not a valid target</MEASFR_Lance_Reason_InvalidTarget>
+  <MEASFR_Lance_Reason_Self>cannot target self</MEASFR_Lance_Reason_Self>
+  <MEASFR_Lance_Reason_NotAlive>target is dead</MEASFR_Lance_Reason_NotAlive>
+  <MEASFR_Lance_Reason_OffMap>target is not on this map</MEASFR_Lance_Reason_OffMap>
+  <MEASFR_Lance_Reason_NotEligibleAdultHuman>living humans only</MEASFR_Lance_Reason_NotEligibleAdultHuman>
+  <MEASFR_Lance_Reason_Downed>target is downed</MEASFR_Lance_Reason_Downed>
+  <MEASFR_Lance_Reason_Boss>cannot target bosses</MEASFR_Lance_Reason_Boss>
+  <MEASFR_Lance_Reason_AlreadySolidified>target already has real solidification or is a statue</MEASFR_Lance_Reason_AlreadySolidified>
+  <MEASFR_Lance_Reason_Recovering>target is recovering from solidification</MEASFR_Lance_Reason_Recovering>
+  <MEASFR_Lance_Reason_Busy>target is already being steelified</MEASFR_Lance_Reason_Busy>
+  <MEASFR_Lance_Reason_NoCharge>no charges remaining</MEASFR_Lance_Reason_NoCharge>
+  <MEASFR_Lance_Reason_NoSafePlacement>no safe space nearby to place the statue</MEASFR_Lance_Reason_NoSafePlacement>
+  <MEASFR_Lance_Reason_InternalFailure>could not complete safely; lance not consumed</MEASFR_Lance_Reason_InternalFailure>
+  <MEASFR_Lance_Message_Rejected>{0} cannot steelify {1}: {2}.</MEASFR_Lance_Message_Rejected>
+  <MEASFR_Lance_Message_Hit>{0} sealed {1} into a steel statue with the steelification lance. The lance is spent.</MEASFR_Lance_Message_Hit>
+  <MEASFR_Ring_Reason_StripForbiddenGear>the person has gear that cannot safely be taken off before the scan</MEASFR_Ring_Reason_StripForbiddenGear>
+  <MEASFR_Ring_Reason_StripFailed>some gear could not be put down outside the ring; the scan was not started</MEASFR_Ring_Reason_StripFailed>
+  <MEASFR_TempPetrification_Label>temporary stiffening</MEASFR_TempPetrification_Label>
+  <MEASFR_TempPetrification_Desc>Inhaling or touching stiffening grenade dust leaves limbs heavy and rigid, slowing movement and speech while dulling pain, though consciousness remains clear. Repeated exposure deepens the stiffness until standing becomes impossible, yet the effect never lasts long and fades on its own.\n\nThis passing rigidity cannot truly seal someone into a statue, nor does it overwrite an existing material solidification course.</MEASFR_TempPetrification_Desc>
+</LanguageData>

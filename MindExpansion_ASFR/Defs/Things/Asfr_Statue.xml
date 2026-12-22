@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingCategoryDef>
+    <defName>MEASFR_LivingStatues</defName>
+    <label>MEASFR_Category_LivingStatues_Label</label>
+    <parent>Manufactured</parent>
+    <iconPath>Things/Building/MEASFR_LivingDisplayStand</iconPath>
+  </ThingCategoryDef>
+
+  <ThingDef>
+    <defName>MEASFR_LivingStatue</defName>
+    <label>MEASFR_Statue_Base_Label</label>
+    <description>MEASFR_Statue_Base_Desc</description>
+    <thingClass>MindExpansion.ASFR.Thing_AsfrLivingStatue</thingClass>
+    <category>Item</category>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>ItemImportant</altitudeLayer>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <tradeability>None</tradeability>
+    <!-- M3.4 38-0R: no formal retrieval route yet; vanilla stealing must not select a living statue. -->
+    <stealable>false</stealable>
+    <destroyOnDrop>false</destroyOnDrop>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <thingCategories>
+      <li>MEASFR_LivingStatues</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Building/MEASFR_LivingDisplayStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15, 1.15)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>35</Beauty>
+      <MarketValue>250</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+</Defs>

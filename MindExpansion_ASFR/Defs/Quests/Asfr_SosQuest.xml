@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    39-1 independent ASFR variant of RimWorld Core 1.6.4871
+    QuestScriptDefs/Script_DownedRefugee.xml. The generic quest utilities, site
+    selection, threat/points/timer wiring and reward-preview node are referenced
+    in place. The root DefName, candidate tag, text and payload are ASFR-owned.
+    The vanilla defName is never overridden.
+  -->
+  <QuestScriptDef>
+    <defName>MEASFR_OpportunitySite_SosRefugee</defName>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <rootIncreasesPopulation>true</rootIncreasesPopulation>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->A Voice in the Static</li>
+        <li>questName->The Marble Promise</li>
+        <li>questName->SOS from [refugee_nameDef]</li>
+        <li>questName->[refugee_nameDef]'s Last Transmission</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->A broken radio call finds your channel. [refugee_nameDef], a [refugee_age]-year-old [refugee_title], says that a strange stiffness is spreading through the body and that [refugee_pronoun] can no longer move at all. The signal is fading, and [refugee_nameDef] does not know how much longer [refugee_pronoun] can speak.
+\n[refugee_nameDef] promises to join your colony if you reach [refugee_objective] before the signal is lost and rescue [refugee_objective]. No one has been able to examine [refugee_objective] yet; only this broadcast remains.
+\n[refugee_nameDef]'s last clear words say that [allSitePartsDescriptionsExceptFirst][pawnInvolvedInQuestInfo]</li>
+        <li>pawnInvolvedInQuestInfo(priority=1)->[refugee_pawnInvolvedInQuestInfo]</li>
+        <li>pawnInvolvedInQuestInfo-></li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_SubScript">
+          <def>Util_RandomizePointsChallengeRating</def>
+          <parms>
+            <pointsFactorTwoStar>1.5</pointsFactorTwoStar>
+            <pointsFactorThreeStar>2</pointsFactorThreeStar>
+          </parms>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GetDefaultRewardValueFromPoints</def>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <selectLandmarkChance>0.5</selectLandmarkChance>
+          <allowedLandmarks>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Oasis</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Lake</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">LakeWithIsland</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">LakeWithIslands</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Pond</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">DryLake</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">ToxicLake</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Wetland</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">HotSprings</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Archipelago</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">CoastalIsland</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Peninsula</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Bay</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Fjord</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">CoastalAtoll</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Iceberg</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Valley</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Cavern</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Chasm</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Crevasse</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Plateau</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">IceDunes</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Cliffs</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Hollow</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Basin</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">TerraformingScar</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">LavaLake</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">LavaCrater</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">LavaFlow</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Dunes</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Ruins</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">FrozenRuins</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientSmokeVent</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientToxVent</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientHeatVent</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientQuarry</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AbandonedColonyTribal</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AbandonedColonyOutlander</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientLaunchSite</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">Harbor</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientGarrison</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientWarehouse</li>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">AncientChemfuelRefinery</li>
+          </allowedLandmarks>
+        </li>
+        <li Class="QuestNode_ViolentQuestsAllowed">
+          <node Class="QuestNode_Set">
+            <name>siteThreatChance</name>
+            <value>0.7</value>
+          </node>
+          <elseNode Class="QuestNode_Set">
+            <name>siteThreatChance</name>
+            <value>0</value>
+          </elseNode>
+        </li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <!-- ASFR-only tag: never DownedRefugee. -->
+            <li>
+              <tag>MEASFR_SosRefugee</tag>
+            </li>
+            <!-- Vanilla threat pool only; no ASFR part is added to that pool. -->
+            <li>
+              <tag>DownedRefugeeQuestThreat</tag>
+              <chance>$siteThreatChance</chance>
+            </li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>true</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="MindExpansion.ASFR.QuestNode_RegisterAsfrSosPromise" />
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(7,15)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label TKey="MEASFR_Sos_ExpiredLabel">SOS signal lost: [resolvedQuestName]</label>
+                <text TKey="MEASFR_Sos_ExpiredText">[refugee_nameDef]'s radio call has gone silent before anyone could reach [refugee_objective]. The promise to join your colony is lost with the signal. The quest [resolvedQuestName] has expired.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <!-- Preview only: the vanilla signal marks the reward used on arrival; it does not recruit anyone. -->
+        <li Class="QuestNode_AddPawnReward">
+          <pawn>$refugee</pawn>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <rewardDetailsHidden>true</rewardDetailsHidden>
+        </li>
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

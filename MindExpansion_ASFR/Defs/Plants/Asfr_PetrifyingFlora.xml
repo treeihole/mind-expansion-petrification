@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="PlantBase" Name="MEASFR_PetrifyingFloraBase" Abstract="True">
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <neverMultiSelect>false</neverMultiSelect>
+    <pathCost>14</pathCost>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Beauty>-4</Beauty>
+      <BeautyOutdoors>-4</BeautyOutdoors>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Plant</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+    </ingestible>
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>MEASFR_PetrifyingResin</harvestedThingDef>
+      <harvestWork>280</harvestWork>
+      <harvestMinGrowth>0.65</harvestMinGrowth>
+      <harvestAfterGrowth>0</harvestAfterGrowth>
+      <harvestFailable>true</harvestFailable>
+      <growMinGlow>0.3</growMinGlow>
+      <topWindExposure>0.1</topWindExposure>
+      <visualSizeRange>0.38~1.12</visualSizeRange>
+      <allowAutoCut>false</allowAutoCut>
+      <purpose>Misc</purpose>
+    </plant>
+    <comps>
+      <li Class="MindExpansion.ASFR.CompProperties_AsfrPetrifyingFlora">
+        <radius>3.5</radius>
+        <cooldownTicks>180000</cooldownTicks>
+        <provokeSafeWindowTicks>30000</provokeSafeWindowTicks>
+        <minSeverity>0.10</minSeverity>
+        <maxSeverity>0.20</maxSeverity>
+        <minGrowth>0.5</minGrowth>
+        <maxHarvests>1</maxHarvests>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MEASFR_PetrifyingFloraBase">
+    <defName>MEASFR_PetrifyingFloraWild</defName>
+    <label>MEASFR_PlantWild_Label</label>
+    <description>MEASFR_PlantWild_Desc</description>
+    <graphicData>
+      <texPath>Things/Plant/MEASFR_PetrifyingFloraWild</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <plant>
+      <immatureGraphicPath>Things/Plant/MEASFR_PetrifyingFloraWild_Immature</immatureGraphicPath>
+      <completelyIgnoreFertility>true</completelyIgnoreFertility>
+      <fertilityMin>0</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <growDays>8</growDays>
+      <lifespanDaysPerGrowDays>4</lifespanDaysPerGrowDays>
+      <harvestYield>3</harvestYield>
+      <wildOrder>2</wildOrder>
+    </plant>
+  </ThingDef>
+
+  <!-- Legacy Def preserved strictly for old-save compatibility; all public sowing entries removed. -->
+  <ThingDef ParentName="MEASFR_PetrifyingFloraBase">
+    <defName>MEASFR_PetrifyingFlora</defName>
+    <label>MEASFR_Plant_Label</label>
+    <description>MEASFR_Plant_Desc</description>
+    <graphicData>
+      <texPath>Things/Plant/MEASFR_PetrifyingFlora</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <plant>
+      <immatureGraphicPath>Things/Plant/MEASFR_PetrifyingFlora_Immature</immatureGraphicPath>
+      <completelyIgnoreFertility>true</completelyIgnoreFertility>
+      <fertilityMin>0</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <growDays>5</growDays>
+      <lifespanDaysPerGrowDays>6</lifespanDaysPerGrowDays>
+      <harvestYield>3</harvestYield>
+      <wildOrder>0</wildOrder>
+    </plant>
+  </ThingDef>
+</Defs>

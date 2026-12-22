@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>MEASFR_Solidification</defName>
+    <label>MEASFR_Hediff_DefLabel</label>
+    <description>MEASFR_Hediff_Desc</description>
+    <hediffClass>MindExpansion.ASFR.Hediff_AsfrSolidification</hediffClass>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>true</tendable>
+    <isBad>true</isBad>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>12</baseTendDurationHours>
+        <severityPerDayTended>-0.45</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.55</severityPerDayNotImmune>
+        <immunityPerDaySick>0.38</immunityPerDaySick>
+        <severityPerDayImmune>-0.65</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.08</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_Pedestal</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_Pedestal</workerClass>
+        <debugLabel>ASFR pedestal</debugLabel>
+        <shaderTypeDef>Transparent</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>-5</baseLayer>
+      </li>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_Body</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_Body</workerClass>
+        <debugLabel>ASFR body material overlay</debugLabel>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>45</baseLayer>
+      </li>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_AnimalPart</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_AnimalPart</workerClass>
+        <debugLabel>ASFR animal material overlay</debugLabel>
+        <pawnType>NonHumanlikeOnly</pawnType>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>20</baseLayer>
+      </li>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_Head</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_Head</workerClass>
+        <debugLabel>ASFR head material overlay</debugLabel>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>51</baseLayer>
+      </li>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_Beard</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_Beard</workerClass>
+        <debugLabel>ASFR beard material overlay</debugLabel>
+        <parentTagDef>Head</parentTagDef>
+        <skipFlag>Beard</skipFlag>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>61</baseLayer>
+      </li>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_Hair</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_Hair</workerClass>
+        <debugLabel>ASFR hair material overlay</debugLabel>
+        <parentTagDef>Head</parentTagDef>
+        <skipFlag>Hair</skipFlag>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>63</baseLayer>
+      </li>
+      <li>
+        <nodeClass>MindExpansion.ASFR.AsfrRenderNode_GlassesGlint</nodeClass>
+        <workerClass>MindExpansion.ASFR.AsfrRenderNodeWorker_GlassesGlint</workerClass>
+        <debugLabel>ASFR glasses glint</debugLabel>
+        <parentTagDef>Head</parentTagDef>
+        <shaderTypeDef>Transparent</shaderTypeDef>
+        <useSkinShader>false</useSkinShader>
+        <baseLayer>76</baseLayer>
+      </li>
+    </renderNodeProperties>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>0.31</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>0.71</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>1.00</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MEASFR_TemporaryPetrification</defName>
+    <label>MEASFR_TempPetrification_Label</label>
+    <description>MEASFR_TempPetrification_Desc</description>
+    <hediffClass>MindExpansion.ASFR.Hediff_AsfrTempPetrification</hediffClass>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>0.80</maxSeverity>
+    <tendable>false</tendable>
+    <isBad>true</isBad>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>MEASFR_SolidificationThought</defName>
+    <workerClass>MindExpansion.ASFR.ThoughtWorker_AsfrSolidification</workerClass>
+    <stages>
+      <li>
+        <label>MEASFR_Thought_Stage0</label>
+        <description>MEASFR_Thought_Stage0_Desc</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>MEASFR_Thought_Stage1</label>
+        <description>MEASFR_Thought_Stage1_Desc</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

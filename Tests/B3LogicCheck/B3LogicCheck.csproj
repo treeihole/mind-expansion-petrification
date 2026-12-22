@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <!-- Pass -p:RimWorldDir=<RimWorld 1.6 root> (or -p:RimWorldManagedDir=<...\Managed>).
+         No machine-local path is baked into the repository. -->
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)'=='' and '$(RimWorldDir)'!=''">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MindExpansion.Core">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\..\mind-expansion-core\MindExpansion_Core\1.6\Assemblies\MindExpansion.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MindExpansion.ASFR">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\MindExpansion_ASFR\1.6\Assemblies\MindExpansion.ASFR.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RimWorldManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <!-- R4: load the real living-statue history/pending classes for host logic checks.
+         Their static initializer resolves a DamageFlasher field through Harmony.AccessTools. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(RimWorldDir)\Mods\Harmony\1.6\Assemblies\0Harmony.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Directory.Build.targets intentionally keeps the pinned Core out of normal mod outputs.
+       This host test instantiates production history/pending types directly, so it needs the
+       already-verified Core assembly beside its own test binary at runtime. -->
+  <Target Name="CopyPinnedCoreForHostCheck" AfterTargets="Build">
+    <Copy SourceFiles="$(CoreAssemblyPath)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

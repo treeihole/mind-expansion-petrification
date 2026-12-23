@@ -404,15 +404,25 @@ namespace MindExpansion.ASFR
             bool added;
             if (pawn.Spawned)
             {
-                if (pawn.jobs != null)
+                int prevSuppressCarry = AsfrGearRelease.SuppressVanillaCarryDropForPawnId;
+                AsfrGearRelease.SuppressVanillaCarryDropForPawnId = pawn.thingIDNumber;
+                try
                 {
-                    pawn.jobs.ClearQueuedJobs(false);
-                    if (pawn.jobs.curJob != null)
+                    if (pawn.jobs != null)
                     {
-                        pawn.jobs.EndCurrentJob(Verse.AI.JobCondition.InterruptForced, startNewJob: false, canReturnToPool: true);
+                        pawn.jobs.ClearQueuedJobs(false);
+                        if (pawn.jobs.curJob != null)
+                        {
+                            pawn.jobs.EndCurrentJob(Verse.AI.JobCondition.InterruptForced, startNewJob: false, canReturnToPool: true);
+                        }
                     }
+                    pawn.DeSpawn(DestroyMode.Vanish);
                 }
-                pawn.DeSpawn(DestroyMode.Vanish);
+                finally
+                {
+                    AsfrGearRelease.SuppressVanillaCarryDropForPawnId = prevSuppressCarry;
+                }
+
                 added = innerContainer.TryAdd(pawn, false);
             }
             else if (pawn.holdingOwner != null)
@@ -774,6 +784,14 @@ namespace MindExpansion.ASFR
         public override void ExposeData()
         {
             base.ExposeData();
+            // Alpha.1/Alpha.2 saves had tradeability=None so vanilla Thing.ExposeData omitted
+            // <stackCount>; with tradeability=All vanilla reads a missing <stackCount> as 0.
+            // Restore stackCount=1 for any legacy statue before Map.FinalizeLoading spawns it.
+            if ((Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
+                && stackCount <= 0)
+            {
+                stackCount = 1;
+            }
             Scribe_Deep.Look(ref innerContainer, "MEASFR_InnerContainer", this);
             Scribe_Values.Look(ref statueUid, "MEASFR_StatueUid", string.Empty);
             Scribe_Values.Look(ref originalPawnId, "MEASFR_OriginalPawnId", -1);
@@ -802,6 +820,9 @@ namespace MindExpansion.ASFR
             // One-time gear release state (partial class file). Old saves default to
             // NotApplicable + empty ledger and are never stripped on load.
             ExposeGearReleaseData();
+            // Alpha.3 trade metadata (partial class file). Old saves default cleanly to
+            // PlayerCreated / Player / None without mutating inner Pawn or forbidden state.
+            ExposeTradeData();
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -887,6 +908,14 @@ namespace MindExpansion.ASFR
             // Only real runtime spawns reconcile ownership; a cold reload never replays a pickup.
             if (!respawningAfterLoad && Scribe.mode == LoadSaveMode.Inactive)
             {
+                // If a trader-owned statue lands on a map without going through PreTraded(PlayerBuys)
+                // (e.g., trader/pack animal was attacked, downed, or killed), clear trader ownership so
+                // it is protected as a world-dropped statue rather than trader stock.
+                if (IsCurrentlyOwnedByTrader)
+                {
+                    MarkWorldDroppedFromTrader();
+                }
+
                 try
                 {
                     int tick = AsfrSolidificationRules.CurrentTick;
@@ -940,35 +969,44 @@ namespace MindExpansion.ASFR
 
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {
-            // P0 Safety invariant: NEVER silently destroy a statue that still contains a real Pawn!
+            // P0 Safety invariant: NEVER silently destroy a player/world statue that still contains a real Pawn!
+            // Exception: legitimate trader stock disposal (TradeShip.Depart, Settlement restock, or
+            // trader caravan discard) cleanly discards the trader-owned inner Pawn without leaking WorldPawns.
             if (InnerPawn != null)
             {
                 Pawn trapped = InnerPawn;
-                bool rescuedToMap = false;
-                if (mode != DestroyMode.Vanish)
+                if (mode == DestroyMode.Vanish && (AsfrTradeLifecycle.InTraderStockDisposal || IsCurrentlyOwnedByTrader))
                 {
-                    Map dropMap = MapHeld;
-                    IntVec3 dropPos = PositionHeld;
-                    if (dropMap != null && dropPos.IsValid)
-                    {
-                        Pawn rescued;
-                        Building_AsfrDisplayStand _;
-                        rescuedToMap = TryReleasePawn(dropPos, dropMap, out rescued, out _) && rescued != null && rescued.Spawned;
-                    }
+                    DiscardInnerPawnForTraderStockDisposal(trapped);
                 }
-
-                // If release to map failed (or unexpected Vanish with a trapped Pawn), hand off sole
-                // ownership cleanly to WorldPawns (KeepForever) so the real Pawn is NEVER lost!
-                if (!rescuedToMap && InnerPawn != null)
+                else
                 {
-                    innerContainer.Remove(trapped);
-                    if (Find.WorldPawns != null && !Find.WorldPawns.Contains(trapped))
+                    bool rescuedToMap = false;
+                    if (mode != DestroyMode.Vanish)
                     {
-                        Find.WorldPawns.PassToWorld(trapped, RimWorld.Planet.PawnDiscardDecideMode.KeepForever);
+                        Map dropMap = MapHeld;
+                        IntVec3 dropPos = PositionHeld;
+                        if (dropMap != null && dropPos.IsValid)
+                        {
+                            Pawn rescued;
+                            Building_AsfrDisplayStand _;
+                            rescuedToMap = TryReleasePawn(dropPos, dropMap, out rescued, out _) && rescued != null && rescued.Spawned;
+                        }
                     }
 
-                    Log.Warning("[ASFR] Protected trapped pawn " + trapped.LabelShort
-                        + " via KeepForever handoff during statue Destroy(" + mode + ").");
+                    // If release to map failed (or unexpected Vanish with a trapped Pawn), hand off sole
+                    // ownership cleanly to WorldPawns (KeepForever) so the real Pawn is NEVER lost!
+                    if (!rescuedToMap && InnerPawn != null)
+                    {
+                        innerContainer.Remove(trapped);
+                        if (Find.WorldPawns != null && !Find.WorldPawns.Contains(trapped))
+                        {
+                            Find.WorldPawns.PassToWorld(trapped, RimWorld.Planet.PawnDiscardDecideMode.KeepForever);
+                        }
+
+                        Log.Warning("[ASFR] Protected trapped pawn " + trapped.LabelShort
+                            + " via KeepForever handoff during statue Destroy(" + mode + ").");
+                    }
                 }
             }
 
@@ -1219,14 +1257,20 @@ namespace MindExpansion.ASFR
                     });
             }
 
+            // Alpha.3 Task A: Reclamation menu runs BEFORE the adult-humanlike interaction gate
+            // so eligible animal statues show "Decompose statue" (or explicit disabled reason),
+            // while children, mechanoids, insects, and mutants remain strictly excluded.
+            if (AsfrReclamationRules.IsReclamationSubjectKindEligible(InnerPawn))
+            {
+                foreach (FloatMenuOption reclaimOption in AsfrReclamationUi.GetFloatMenuOptions(selPawn, this))
+                {
+                    yield return reclaimOption;
+                }
+            }
+
             if (!AsfrAnimalRules.IsHumanSubject(InnerPawn))
             {
                 yield break;
-            }
-
-            foreach (FloatMenuOption reclaimOption in AsfrReclamationUi.GetFloatMenuOptions(selPawn, this))
-            {
-                yield return reclaimOption;
             }
 
             yield return new FloatMenuOption(

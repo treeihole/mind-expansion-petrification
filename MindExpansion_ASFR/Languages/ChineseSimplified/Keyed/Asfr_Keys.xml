@@ -14,7 +14,7 @@
   <MEASFR_Item_Resin_Label>石化晶髓</MEASFR_Item_Resin_Label>
   <MEASFR_Item_Resin_Desc>从石羞草切口凝结出的灰白半固态树脂，触手微凉、略带矿石般的脆感。它本身并无直接用途，却带着令血肉趋于僵凝的奇异活性，是调配固化催化液与装填僵化手榴弹的关键原料。\n\n唯有趁植株泄力后的短暂平息期，才能把它安然割下。</MEASFR_Item_Resin_Desc>
   <MEASFR_Item_Catalyst_Label>固化催化液</MEASFR_Item_Catalyst_Label>
-  <MEASFR_Item_Catalyst_Desc>以石化晶髓提纯的浓稠药液，封在小小的玻璃瓶中。服下后，异样的矿物凝结便会从四肢末端悄然蔓延，开启真正的材质固化。\n\n它算不上食物，也没人会把它当成寻常补给顺手喝下——唯有在得到明确指令、且身体尚未开始固化时，才会被成年人饮用。</MEASFR_Item_Catalyst_Desc>
+  <MEASFR_Item_Catalyst_Desc>以石化晶髓提纯的浓稠药液，封在小小的玻璃瓶中。服下后，异样的矿物凝结便会从四肢末端悄然蔓延，开启真正的材质固化。\n\n它不是食物，不会被自动选用；殖民者仅在明确指令下自行饮用，也可通过健康页“手术”对尚未固化的人类（含俘虏、奴隶、倒地者）施用。相关心理反馈与成人互动仍由核心模块独立控制。</MEASFR_Item_Catalyst_Desc>
   <MEASFR_Item_Catalyst_IngestCommand>使用{0}</MEASFR_Item_Catalyst_IngestCommand>
   <MEASFR_Item_Catalyst_IngestReport>正在使用{0}。</MEASFR_Item_Catalyst_IngestReport>
   <MEASFR_Item_Grenade_Label>僵化手榴弹</MEASFR_Item_Grenade_Label>
@@ -157,7 +157,7 @@
   <MEASFR_Flora_Inspect_SafeWindow>安全窗口：已泄能，约 {0} 小时后重新蓄势。</MEASFR_Flora_Inspect_SafeWindow>
   <MEASFR_Flora_Inspect_SafeHarvestReady>当前已成熟且处于安全窗口，可直接采收石化晶髓。</MEASFR_Flora_Inspect_SafeHarvestReady>
   <MEASFR_Flora_Inspect_NeighborDanger>注意：相邻仍有蓄势植株覆盖此处，需先将周围蓄势植株泄能后再采收。</MEASFR_Flora_Inspect_NeighborDanger>
-  <MEASFR_Catalyst_NotEligible>固化催化液只能由尚未固化的成年人使用。</MEASFR_Catalyst_NotEligible>
+  <MEASFR_Catalyst_NotEligible>固化催化液只能对尚未固化的活体人类使用。</MEASFR_Catalyst_NotEligible>
   <MEASFR_Log_BootstrapFailed>ASFR 初始化 {0} 失败：{1}: {2}</MEASFR_Log_BootstrapFailed>
   <MEASFR_Building_DisplayStand_Label>活体雕像展台</MEASFR_Building_DisplayStand_Label>
   <MEASFR_Building_DisplayStand_Desc>用来在室内安放与陈列活体雕像的低矮台座，随时可以将雕像请下、送去病床或安排解封。\n\n在某些核心世界的富人厅堂里，这被视作最奢侈也最冷酷的摆设。只是立在台上的那个人通常还清醒着——每一道驻足的目光、每一次端详与擦拭，都会原封不动地留在他的记忆里。</MEASFR_Building_DisplayStand_Desc>
@@ -564,4 +564,53 @@
   <MEASFR_Ring_Reason_StripFailed>部分装备未能放到环外；扫描未开始</MEASFR_Ring_Reason_StripFailed>
   <MEASFR_TempPetrification_Label>临时僵化</MEASFR_TempPetrification_Label>
   <MEASFR_TempPetrification_Desc>吸入或沾染僵化手榴弹的尘雾后，四肢会发沉发紧，动作与说话变慢，痛觉也随之迟钝，但意识始终清醒。反复笼罩在尘雾里会让人越发僵滞，甚至站立不稳而倒地；好在它撑不了太久，过一阵子便会自行散去。\n\n这种短暂的僵滞不会把人真正封成雕像，也不会盖掉原本已经开始的材质固化。</MEASFR_TempPetrification_Desc>
+  <MEASFR_Source_TraderStock>商人库存</MEASFR_Source_TraderStock>
+  <MEASFR_Statue_SoldByTrader>由{0}出售</MEASFR_Statue_SoldByTrader>
+  <MEASFR_Statue_SoldByTraderWithFaction>由{1}的{0}出售</MEASFR_Statue_SoldByTraderWithFaction>
+  <MEASFR_Statue_TraderArtDesc>封存有{0}的{1}活体雕像。来源：{2}。编号：{3}。</MEASFR_Statue_TraderArtDesc>
+  <MEASFR_StatueEvt_SoldToTrader>出售给商人</MEASFR_StatueEvt_SoldToTrader>
+  <MEASFR_StatueEvt_BoughtFromTrader>从商人购入</MEASFR_StatueEvt_BoughtFromTrader>
+  <MEASFR_Stat_ValueBreakdown_Label>价格构成</MEASFR_Stat_ValueBreakdown_Label>
+  <MEASFR_Stat_ValueBreakdown_Total>市场价值：{0}</MEASFR_Stat_ValueBreakdown_Total>
+  <MEASFR_Stat_ValueBreakdown_Material>材质：{0}</MEASFR_Stat_ValueBreakdown_Material>
+  <MEASFR_Stat_ValueBreakdown_InnerHuman>内部人员：{0}（基础 {1} × {2}%）</MEASFR_Stat_ValueBreakdown_InnerHuman>
+  <MEASFR_Stat_ValueBreakdown_InnerAnimal>内部动物：{0}（基础 {1} × {2}%）</MEASFR_Stat_ValueBreakdown_InnerAnimal>
+  <MEASFR_Stat_ValueBreakdown_Gear>装备：{0}</MEASFR_Stat_ValueBreakdown_Gear>
+  <MEASFR_Stat_ValueBreakdown_Durability>耐久修正：{0}%</MEASFR_Stat_ValueBreakdown_Durability>
+  <MEASFR_Stat_InnerSubject_Label>内部对象</MEASFR_Stat_InnerSubject_Label>
+  <MEASFR_Stat_Loyalty_Label>忠诚状态</MEASFR_Stat_Loyalty_Label>
+  <MEASFR_Stat_PostUnsealIdentity_Label>解封后身份</MEASFR_Stat_PostUnsealIdentity_Label>
+  <MEASFR_TradeInfo_InnerName>姓名：{0}</MEASFR_TradeInfo_InnerName>
+  <MEASFR_TradeInfo_Species>物种：{0}</MEASFR_TradeInfo_Species>
+  <MEASFR_TradeInfo_Material>材质：{0}</MEASFR_TradeInfo_Material>
+  <MEASFR_TradeInfo_Health>健康：{0}</MEASFR_TradeInfo_Health>
+  <MEASFR_TradeInfo_HealthDetail>{0}%（永久伤/缺失 {1}，植入物 {2}）</MEASFR_TradeInfo_HealthDetail>
+  <MEASFR_TradeInfo_UnwaveringlyLoyal>坚定忠诚：解封后无法通过常规方式招募，仅可作为奴隶或囚犯处置。</MEASFR_TradeInfo_UnwaveringlyLoyal>
+  <MEASFR_TradeInfo_UnwaveringlyLoyalShort>坚定忠诚</MEASFR_TradeInfo_UnwaveringlyLoyalShort>
+  <MEASFR_TradeInfo_PostUnsealIdentity>解封后身份：{0}</MEASFR_TradeInfo_PostUnsealIdentity>
+  <MEASFR_TradeInfo_SellHumanConsequence>出售人类活体雕像视同出售奴隶，并触发相应戒律与心情后果。</MEASFR_TradeInfo_SellHumanConsequence>
+  <MEASFR_TradeIdentity_None>无变化</MEASFR_TradeIdentity_None>
+  <MEASFR_TradeIdentity_Slave>奴隶</MEASFR_TradeIdentity_Slave>
+  <MEASFR_TradeIdentity_Colonist>殖民者</MEASFR_TradeIdentity_Colonist>
+  <MEASFR_TradeIdentity_Prisoner>囚犯</MEASFR_TradeIdentity_Prisoner>
+  <MEASFR_TradeIdentity_PlayerAnimal>殖民地动物</MEASFR_TradeIdentity_PlayerAnimal>
+  <MEASFR_TradeIdentity_WildAnimal>野生动物</MEASFR_TradeIdentity_WildAnimal>
+  <MEASFR_TradeIdentity_OriginalFaction>原派系成员</MEASFR_TradeIdentity_OriginalFaction>
+  <MEASFR_Trade_CannotGift>活体雕像不能作为礼物赠送。</MEASFR_Trade_CannotGift>
+  <MEASFR_Trade_InvalidState>雕像状态不完整，无法交易。</MEASFR_Trade_InvalidState>
+  <MEASFR_Trade_OnDisplayStand>展台上的雕像需先取下才可出售。</MEASFR_Trade_OnDisplayStand>
+  <MEASFR_Trade_Forbidden>已禁用的雕像不可出售。</MEASFR_Trade_Forbidden>
+  <MEASFR_Trade_GearReleasePending>随身装备尚未释放完成，暂不可出售。</MEASFR_Trade_GearReleasePending>
+  <MEASFR_Trade_UnsealQueued>已排队解封的雕像不可出售。</MEASFR_Trade_UnsealQueued>
+  <MEASFR_Trade_TraderAntiSlavery>该商人的意识形态反对奴隶交易，不交易活体雕像。</MEASFR_Trade_TraderAntiSlavery>
+  <MEASFR_Trade_NegotiatorRefusesSlaveSale>{0}的意识形态禁止出售奴隶，无法出售人类活体雕像。</MEASFR_Trade_NegotiatorRefusesSlaveSale>
+  <MEASFR_Recipe_AdministerCatalyst_Label>施用{0}固化催化液</MEASFR_Recipe_AdministerCatalyst_Label>
+  <MEASFR_Recipe_AdministerCatalyst_Desc>对尚未固化的人类施用一剂{0}固化催化液，使其开始{0}材质固化。仅在地图上存在可用药剂时显示。</MEASFR_Recipe_AdministerCatalyst_Desc>
+  <MEASFR_Recipe_AdministerCatalyst_Job>正在施用{0}固化催化液。</MEASFR_Recipe_AdministerCatalyst_Job>
+  <MEASFR_Message_HumanCatalystApplied>已对{0}施用{1}固化催化液（固化 {2}%）。</MEASFR_Message_HumanCatalystApplied>
+  <MEASFR_Message_HumanCatalystFailed>未能对{0}施用固化催化液，药剂未被消耗。</MEASFR_Message_HumanCatalystFailed>
+  <MEASFR_Message_RecoveryFinishedNamed>{0}：{1}</MEASFR_Message_RecoveryFinishedNamed>
+  <MEASFR_Message_SolidificationCleared>{0}的材质固化已完全消退。</MEASFR_Message_SolidificationCleared>
+  <MEASFR_Message_CaravanSolidificationImmune>远征队中的{0}已对材质固化产生免疫，固化开始消退。</MEASFR_Message_CaravanSolidificationImmune>
+  <MEASFR_Message_CaravanSolidificationSealed>远征队中的{0}已进入完全封存状态。</MEASFR_Message_CaravanSolidificationSealed>
 </LanguageData>

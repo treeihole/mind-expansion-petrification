@@ -14,7 +14,7 @@
   <MEASFR_Item_Resin_Label>petrifying resin</MEASFR_Item_Resin_Label>
   <MEASFR_Item_Resin_Desc>Pale grey, semi-solid mineral resin bled from the cut stems of a stoneshy bush, cool to the touch and faintly brittle like soft stone. Useless on its own, it carries a strange mineralizing potency essential for brewing solidifying catalyst vials and packing stiffening grenades.\n\nIt can only be harvested safely during the brief lull after the plant spends its charge.</MEASFR_Item_Resin_Desc>
   <MEASFR_Item_Catalyst_Label>solidifying catalyst vial</MEASFR_Item_Catalyst_Label>
-  <MEASFR_Item_Catalyst_Desc>A thick liquid refined from petrifying resin and sealed in a small glass vial. Once swallowed, a creeping mineral rigidity spreads inward from the extremities, initiating real material solidification.\n\nIt is no food and no one will drink it on a whim—only an unaffected adult given a direct order will consume it.</MEASFR_Item_Catalyst_Desc>
+  <MEASFR_Item_Catalyst_Desc>A thick liquid refined from petrifying resin and sealed in a small glass vial. Once taken, mineral rigidity spreads inward from the extremities, initiating material solidification.\n\nIt is not food and will never be consumed automatically. Colonists only drink it on a direct order, and doctors can administer it to unaffected humans (including prisoners, slaves, and downed targets) via Health &gt; Operations. Mental feedback and adult interactions remain gated separately by the core module.</MEASFR_Item_Catalyst_Desc>
   <MEASFR_Item_Catalyst_IngestCommand>Use {0}</MEASFR_Item_Catalyst_IngestCommand>
   <MEASFR_Item_Catalyst_IngestReport>Using {0}.</MEASFR_Item_Catalyst_IngestReport>
   <MEASFR_Item_Grenade_Label>stiffening grenades</MEASFR_Item_Grenade_Label>
@@ -157,7 +157,7 @@
   <MEASFR_Flora_Inspect_SafeWindow>Safe window: safely discharged; re-arming in about {0} hours.</MEASFR_Flora_Inspect_SafeWindow>
   <MEASFR_Flora_Inspect_SafeHarvestReady>Mature and inside a safe window: ready to harvest petrifying resin safely.</MEASFR_Flora_Inspect_SafeHarvestReady>
   <MEASFR_Flora_Inspect_NeighborDanger>Caution: covered by an adjacent armed plant within 3.5 cells; pacify nearby armed plants before harvesting.</MEASFR_Flora_Inspect_NeighborDanger>
-  <MEASFR_Catalyst_NotEligible>The solidifying catalyst vial can only be used by an unaffected adult.</MEASFR_Catalyst_NotEligible>
+  <MEASFR_Catalyst_NotEligible>The solidifying catalyst vial can only be used on an unaffected living human.</MEASFR_Catalyst_NotEligible>
   <MEASFR_Log_BootstrapFailed>ASFR bootstrap {0} failed: {1}: {2}</MEASFR_Log_BootstrapFailed>
   <MEASFR_Building_DisplayStand_Label>living statue display stand</MEASFR_Building_DisplayStand_Label>
   <MEASFR_Building_DisplayStand_Desc>A low indoor plinth for setting and displaying a living statue, from which it can be taken down for a bed or unsealing at any time.\n\nIn the private galleries of certain core worlds, such stands are regarded as the most extravagant—and coldest—of ornaments. Yet the person standing upon it is usually still awake: every lingering glance, close inspection, and wipe of a cloth stays intact in their memory.</MEASFR_Building_DisplayStand_Desc>
@@ -564,4 +564,53 @@
   <MEASFR_Ring_Reason_StripFailed>some gear could not be put down outside the ring; the scan was not started</MEASFR_Ring_Reason_StripFailed>
   <MEASFR_TempPetrification_Label>temporary stiffening</MEASFR_TempPetrification_Label>
   <MEASFR_TempPetrification_Desc>Inhaling or touching stiffening grenade dust leaves limbs heavy and rigid, slowing movement and speech while dulling pain, though consciousness remains clear. Repeated exposure deepens the stiffness until standing becomes impossible, yet the effect never lasts long and fades on its own.\n\nThis passing rigidity cannot truly seal someone into a statue, nor does it overwrite an existing material solidification course.</MEASFR_TempPetrification_Desc>
+  <MEASFR_Source_TraderStock>trader stock</MEASFR_Source_TraderStock>
+  <MEASFR_Statue_SoldByTrader>Sold by {0}</MEASFR_Statue_SoldByTrader>
+  <MEASFR_Statue_SoldByTraderWithFaction>Sold by {0} ({1})</MEASFR_Statue_SoldByTraderWithFaction>
+  <MEASFR_Statue_TraderArtDesc>A living {1} statue containing {0}. Provenance: {2}. ID: {3}.</MEASFR_Statue_TraderArtDesc>
+  <MEASFR_StatueEvt_SoldToTrader>Sold to trader</MEASFR_StatueEvt_SoldToTrader>
+  <MEASFR_StatueEvt_BoughtFromTrader>Bought from trader</MEASFR_StatueEvt_BoughtFromTrader>
+  <MEASFR_Stat_ValueBreakdown_Label>Value breakdown</MEASFR_Stat_ValueBreakdown_Label>
+  <MEASFR_Stat_ValueBreakdown_Total>Market value: {0}</MEASFR_Stat_ValueBreakdown_Total>
+  <MEASFR_Stat_ValueBreakdown_Material>Material: {0}</MEASFR_Stat_ValueBreakdown_Material>
+  <MEASFR_Stat_ValueBreakdown_InnerHuman>Inner person: {0} (base {1} × {2}%)</MEASFR_Stat_ValueBreakdown_InnerHuman>
+  <MEASFR_Stat_ValueBreakdown_InnerAnimal>Inner animal: {0} (base {1} × {2}%)</MEASFR_Stat_ValueBreakdown_InnerAnimal>
+  <MEASFR_Stat_ValueBreakdown_Gear>Residual gear: {0}</MEASFR_Stat_ValueBreakdown_Gear>
+  <MEASFR_Stat_ValueBreakdown_Durability>Durability modifier: {0}%</MEASFR_Stat_ValueBreakdown_Durability>
+  <MEASFR_Stat_InnerSubject_Label>Inner subject</MEASFR_Stat_InnerSubject_Label>
+  <MEASFR_Stat_Loyalty_Label>Loyalty</MEASFR_Stat_Loyalty_Label>
+  <MEASFR_Stat_PostUnsealIdentity_Label>Post-unseal identity</MEASFR_Stat_PostUnsealIdentity_Label>
+  <MEASFR_TradeInfo_InnerName>Name: {0}</MEASFR_TradeInfo_InnerName>
+  <MEASFR_TradeInfo_Species>Species: {0}</MEASFR_TradeInfo_Species>
+  <MEASFR_TradeInfo_Material>Material: {0}</MEASFR_TradeInfo_Material>
+  <MEASFR_TradeInfo_Health>Health: {0}</MEASFR_TradeInfo_Health>
+  <MEASFR_TradeInfo_HealthDetail>{0}% (permanent/missing {1}, implants {2})</MEASFR_TradeInfo_HealthDetail>
+  <MEASFR_TradeInfo_UnwaveringlyLoyal>Unwaveringly loyal: cannot be recruited normally after unsealing.</MEASFR_TradeInfo_UnwaveringlyLoyal>
+  <MEASFR_TradeInfo_UnwaveringlyLoyalShort>Unwaveringly loyal</MEASFR_TradeInfo_UnwaveringlyLoyalShort>
+  <MEASFR_TradeInfo_PostUnsealIdentity>Post-unseal identity: {0}</MEASFR_TradeInfo_PostUnsealIdentity>
+  <MEASFR_TradeInfo_SellHumanConsequence>Selling a human living statue counts as selling a slave and triggers slavery precepts and mood effects.</MEASFR_TradeInfo_SellHumanConsequence>
+  <MEASFR_TradeIdentity_None>Unchanged</MEASFR_TradeIdentity_None>
+  <MEASFR_TradeIdentity_Slave>Slave</MEASFR_TradeIdentity_Slave>
+  <MEASFR_TradeIdentity_Colonist>Colonist</MEASFR_TradeIdentity_Colonist>
+  <MEASFR_TradeIdentity_Prisoner>Prisoner</MEASFR_TradeIdentity_Prisoner>
+  <MEASFR_TradeIdentity_PlayerAnimal>Colony animal</MEASFR_TradeIdentity_PlayerAnimal>
+  <MEASFR_TradeIdentity_WildAnimal>Wild animal</MEASFR_TradeIdentity_WildAnimal>
+  <MEASFR_TradeIdentity_OriginalFaction>Original faction member</MEASFR_TradeIdentity_OriginalFaction>
+  <MEASFR_Trade_CannotGift>Living statues cannot be given as gifts.</MEASFR_Trade_CannotGift>
+  <MEASFR_Trade_InvalidState>Statue state is incomplete and cannot be traded.</MEASFR_Trade_InvalidState>
+  <MEASFR_Trade_OnDisplayStand>Remove the statue from its display stand before selling.</MEASFR_Trade_OnDisplayStand>
+  <MEASFR_Trade_Forbidden>Forbidden statues cannot be sold.</MEASFR_Trade_Forbidden>
+  <MEASFR_Trade_GearReleasePending>Carried gear release is still pending; cannot sell yet.</MEASFR_Trade_GearReleasePending>
+  <MEASFR_Trade_UnsealQueued>Statues queued for unsealing cannot be sold.</MEASFR_Trade_UnsealQueued>
+  <MEASFR_Trade_TraderAntiSlavery>This trader's ideology opposes slavery and will not trade living statues.</MEASFR_Trade_TraderAntiSlavery>
+  <MEASFR_Trade_NegotiatorRefusesSlaveSale>{0}'s ideology forbids selling slaves and refuses to sell human living statues.</MEASFR_Trade_NegotiatorRefusesSlaveSale>
+  <MEASFR_Recipe_AdministerCatalyst_Label>administer {0} solidification catalyst</MEASFR_Recipe_AdministerCatalyst_Label>
+  <MEASFR_Recipe_AdministerCatalyst_Desc>Administer one dose of {0} solidification catalyst to an unaffected human, initiating {0} solidification. Appears only when a usable vial is available on the map.</MEASFR_Recipe_AdministerCatalyst_Desc>
+  <MEASFR_Recipe_AdministerCatalyst_Job>Administering {0} solidification catalyst.</MEASFR_Recipe_AdministerCatalyst_Job>
+  <MEASFR_Message_HumanCatalystApplied>Administered {1} solidification catalyst to {0} (solidification {2}%).</MEASFR_Message_HumanCatalystApplied>
+  <MEASFR_Message_HumanCatalystFailed>Could not administer solidification catalyst to {0}; no dose was consumed.</MEASFR_Message_HumanCatalystFailed>
+  <MEASFR_Message_RecoveryFinishedNamed>{0}: {1}</MEASFR_Message_RecoveryFinishedNamed>
+  <MEASFR_Message_SolidificationCleared>{0}'s material solidification has completely subsided.</MEASFR_Message_SolidificationCleared>
+  <MEASFR_Message_CaravanSolidificationImmune>{0} in the caravan has developed immunity to material solidification and is beginning to recover.</MEASFR_Message_CaravanSolidificationImmune>
+  <MEASFR_Message_CaravanSolidificationSealed>{0} in the caravan has become completely sealed.</MEASFR_Message_CaravanSolidificationSealed>
 </LanguageData>

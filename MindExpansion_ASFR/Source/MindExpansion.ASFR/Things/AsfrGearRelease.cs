@@ -80,6 +80,38 @@ namespace MindExpansion.ASFR
         public const string SourceApparel = "apparel";
         public const string SourceEquipment = "equipment";
         public const string SourceInventory = "inventory";
+        public const string SourceCarry = "carry";
+
+        /// <summary>
+        /// Scoped guard used while TryAcceptPawn ends a pawn's current job and despawns them
+        /// so vanilla CleanupCurrentJob does not drop/destroy Pawn_CarryTracker.CarriedThing
+        /// before the persistent gear-release ledger captures it.
+        /// </summary>
+        internal static int SuppressVanillaCarryDropForPawnId = -1;
+
+        /// <summary>
+        /// True when a pawn has reached 100% full solidification and is about to be materialized
+        /// into a living statue: deferring vanilla MakeDowned/DropAndForbidEverything's carry drop
+        /// lets the persistent AsfrGearRelease ledger handle questTags, destroyOnDrop, display-stand
+        /// avoidance, and Pending retry uniformly.
+        /// </summary>
+        internal static bool ShouldDeferCarryDropToStatueLedger(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || Scribe.mode != LoadSaveMode.Inactive)
+            {
+                return false;
+            }
+
+            if (pawn.thingIDNumber == SuppressVanillaCarryDropForPawnId)
+            {
+                return true;
+            }
+
+            return pawn.carryTracker != null
+                && pawn.carryTracker.CarriedThing != null
+                && AsfrApi.IsFullySealed(pawn)
+                && !Thing_AsfrLivingStatue.IsPawnMaterialized(pawn);
+        }
 
         internal const string OutcomePending = "Pending";
         internal const string OutcomeDropped = "Dropped";
@@ -107,12 +139,14 @@ namespace MindExpansion.ASFR
         {
             GearDropGateHook = null;
             GearPostDropHook = null;
+            SuppressVanillaCarryDropForPawnId = -1;
         }
 
         /// <summary>
         /// Filters items that may be removed safely without force. Implants / body parts / genes are
-        /// never in the three trackers and are never inspected here. A haul target lives in
-        /// Pawn_CarryTracker (not in these trackers) and is deliberately left alone.
+        /// never in the four trackers and are never inspected here. Alpha.3 Task C adds
+        /// Pawn_CarryTracker.CarriedThing as the fourth release source sharing the same ledger,
+        /// questTags/destroyOnDrop retention, stand-cell avoidance, and Pending retry.
         /// </summary>
         internal static bool IsEligible(Thing thing, Pawn pawn, string source)
         {
@@ -173,6 +207,16 @@ namespace MindExpansion.ASFR
                 return pawn.inventory.innerContainer.Contains(thing);
             }
 
+            if (source == SourceCarry)
+            {
+                if (pawn.carryTracker == null)
+                {
+                    return false;
+                }
+
+                return ReferenceEquals(pawn.carryTracker.CarriedThing, thing);
+            }
+
             return false;
         }
 
@@ -224,6 +268,15 @@ namespace MindExpansion.ASFR
                     {
                         ledger.Add(NewEntry(item, SourceInventory));
                     }
+                }
+            }
+
+            if (pawn.carryTracker != null && pawn.carryTracker.CarriedThing != null)
+            {
+                Thing carried = pawn.carryTracker.CarriedThing;
+                if (IsEligible(carried, pawn, SourceCarry))
+                {
+                    ledger.Add(NewEntry(carried, SourceCarry));
                 }
             }
         }
@@ -307,6 +360,17 @@ namespace MindExpansion.ASFR
                 return null;
             }
 
+            if (entry.source == SourceCarry)
+            {
+                if (pawn.carryTracker == null)
+                {
+                    return null;
+                }
+
+                Thing carried = pawn.carryTracker.CarriedThing;
+                return carried != null && carried.thingIDNumber == entry.thingId ? carried : null;
+            }
+
             return null;
         }
 
@@ -330,6 +394,11 @@ namespace MindExpansion.ASFR
             if (source == SourceInventory)
             {
                 return pawn.inventory != null ? ((IThingHolder)pawn.inventory).GetDirectlyHeldThings() : null;
+            }
+
+            if (source == SourceCarry)
+            {
+                return pawn.carryTracker != null ? ((IThingHolder)pawn.carryTracker).GetDirectlyHeldThings() : null;
             }
 
             return null;
@@ -431,16 +500,15 @@ namespace MindExpansion.ASFR
             }
 
             Thing resulting = null;
+            bool isPawnTarget = held is Pawn;
             bool ok;
             try
             {
                 // Same owner-level call made by the vanilla trackers, with the statue's map and
                 // position passed explicitly so the drop can be validated. The near validator keeps
                 // every gear piece off display-stand cells so a Direct-placed statue can still be
-                // mounted (JobDriver_CarryStatueToStand uses ThingPlaceMode.Direct).
-                // Non-generic ThingOwner::TryDrop(thing, dropLoc, map, mode, count, out result,
-                // placedAction, nearPlaceValidator). count == whole stack is the same whole-stack
-                // path the generic trackers end up calling (GenDrop.TryDropSpawn + Remove).
+                // mounted (JobDriver_CarryStatueToStand uses ThingPlaceMode.Direct). For a carried
+                // live Pawn, the validator also requires a standable cell.
                 ok = owner.TryDrop(
                     held,
                     statue.Position,
@@ -449,7 +517,7 @@ namespace MindExpansion.ASFR
                     held.stackCount,
                     out resulting,
                     null,
-                    guardMap => IsAllowedGearDropCell(guardMap, map));
+                    guardCell => IsAllowedGearDropCell(guardCell, map, isPawnTarget));
             }
             catch (Exception ex)
             {
@@ -462,8 +530,13 @@ namespace MindExpansion.ASFR
             bool leftOwner = !owner.Contains(held);
             if (!ok || !leftOwner)
             {
-                outcome = ok ? OutcomeDropFailed : OutcomeDropFailed;
+                outcome = OutcomeDropFailed;
                 return false;
+            }
+
+            if (entry.source == SourceCarry && map.resourceCounter != null)
+            {
+                map.resourceCounter.UpdateResourceCounts();
             }
 
             // Post-drop / pre-bookkeeping fault injection point.
@@ -475,9 +548,14 @@ namespace MindExpansion.ASFR
             return true;
         }
 
-        internal static bool IsAllowedGearDropCell(IntVec3 c, Map map)
+        internal static bool IsAllowedGearDropCell(IntVec3 c, Map map, bool requireStandableForPawn = false)
         {
             if (map == null || !c.InBounds(map))
+            {
+                return false;
+            }
+
+            if (requireStandableForPawn && (!c.Standable(map) || c.Fogged(map)))
             {
                 return false;
             }
@@ -496,9 +574,9 @@ namespace MindExpansion.ASFR
 
         /// <summary>
         /// Mirrors the quality-zero conditions of GenPlace.PlaceSpotQualityAt for our drop items
-        /// (Category Item, no buildings) so that an obviously full area is skipped without log spam.
-        /// A false result never removes anything; a true result still goes through the real vanilla
-        /// placement and may still fail safely.
+        /// (Category Item, Corpse, LivingStatue, and carried Pawn) so that an obviously full area
+        /// is skipped without log spam. A false result never removes anything; a true result still
+        /// goes through the real vanilla placement and may still fail safely.
         /// </summary>
         internal static bool HasCandidateDropCell(Thing thing, Map map, IntVec3 anchor)
         {
@@ -508,7 +586,8 @@ namespace MindExpansion.ASFR
             }
 
             int radial = GenRadial.NumCellsInRadius(12.9f);
-            bool isItem = thing.def.category == ThingCategory.Item;
+            bool isPawn = thing is Pawn;
+            bool isItem = !isPawn && thing.def.category == ThingCategory.Item;
             for (int i = 0; i < radial; i++)
             {
                 IntVec3 c = anchor + GenRadial.RadialPattern[i];
@@ -517,8 +596,18 @@ namespace MindExpansion.ASFR
                     continue;
                 }
 
-                if (!IsAllowedGearDropCell(c, map))
+                if (!IsAllowedGearDropCell(c, map, isPawn))
                 {
+                    continue;
+                }
+
+                if (isPawn)
+                {
+                    if (c.GetEdifice(map) == null)
+                    {
+                        return true;
+                    }
+
                     continue;
                 }
 

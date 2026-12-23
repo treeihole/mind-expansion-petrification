@@ -44,6 +44,13 @@ namespace MindExpansion.ASFR
         private PawnCapacityModifier cachedManipulationMod;
         private PawnCapacityModifier cachedTalkingMod;
 
+        /// <summary>
+        /// Scoped valuation bypass: while computing a sealed Pawn's true MarketValue inside
+        /// Thing_AsfrLivingStatue, temporarily suppress solidification's Moving/Manipulation/Talking
+        /// capacity penalties so skills, health, implants, and age are priced accurately.
+        /// </summary>
+        internal static bool SuppressCapModsForValuation;
+
         public string MaterialDefName
         {
             get
@@ -117,6 +124,21 @@ namespace MindExpansion.ASFR
             get { return recoveryMode || IsVanillaFullyImmune; }
         }
 
+        public bool IsAntidoteRecovering
+        {
+            get { return recoveryMode; }
+        }
+
+        public bool IsImmuneNotified
+        {
+            get { return immuneNotified; }
+        }
+
+        public bool IsCourseFrozen
+        {
+            get { return AsfrCourseFreezeRules.ShouldFreezeHediffProgression(pawn, this); }
+        }
+
         public bool IsRepeatExposure
         {
             get { return repeatExposure; }
@@ -137,9 +159,9 @@ namespace MindExpansion.ASFR
             get
             {
                 HediffStage baseStage = base.CurStage;
-                if (baseStage == null)
+                if (baseStage == null || SuppressCapModsForValuation)
                 {
-                    return null;
+                    return baseStage;
                 }
 
                 int stageIdx = CurStageIndex;
@@ -561,6 +583,24 @@ namespace MindExpansion.ASFR
                 RequestRenderRefresh();
             }
 
+            // Fix2-B: Freeze severity, stage transitions, tend cooldown, recovery timer,
+            // and background notifications while off-map (non-player-caravan) or inside a living statue.
+            if (AsfrCourseFreezeRules.ShouldFreezeHediffProgression(owner, this))
+            {
+                if (recoveryMode)
+                {
+                    recoveryStartTick += delta;
+                    recoveryEndTick += delta;
+                }
+
+                if (lastTendTick >= 0)
+                {
+                    lastTendTick += delta;
+                }
+
+                return;
+            }
+
             if (recoveryMode)
             {
                 UpdateRecovery(now);
@@ -596,7 +636,9 @@ namespace MindExpansion.ASFR
                 {
                     UpdateStageObservation();
                     EnsureSealedState(now);
-                    if (!IsRecovering && !Thing_AsfrLivingStatue.IsPawnMaterialized(owner))
+                    if (!IsRecovering
+                        && AsfrCourseFreezeRules.IsOnActiveMap(owner)
+                        && !Thing_AsfrLivingStatue.IsPawnMaterialized(owner))
                     {
                         GameComponent_AsfrMigration.RequestMaterialization(owner);
                     }
@@ -662,6 +704,13 @@ namespace MindExpansion.ASFR
         {
             Pawn owner = pawn;
             if (owner == null || owner.health == null)
+            {
+                return;
+            }
+
+            // Fix2-B: Skip vanilla Immunizable & TendDuration comp ticks while frozen
+            // (off-map non-caravan or inside a living statue) so severity and tendTicksLeft stay exact.
+            if (AsfrCourseFreezeRules.ShouldFreezeHediffProgression(owner, this))
             {
                 return;
             }
@@ -906,6 +955,19 @@ namespace MindExpansion.ASFR
         }
 
         /// <summary>
+        /// Alpha.3 Phase 2: marks an off-map trader-generated Pawn's sealed hediff as already
+        /// notified so it never emits a player letter or queues a map materialization while
+        /// inside trader stock, while preserving full reversible unseal compatibility.
+        /// </summary>
+        internal void MarkTraderStockSealedSilent()
+        {
+            if (IsFullySealed)
+            {
+                sealedNotified = true;
+            }
+        }
+
+        /// <summary>
         /// Direct timed recovery: after the same real Pawn was safely released from the
         /// statue, complete the existing release semantics immediately. No doctor, drug
         /// or 12500-tick antidote course is involved.
@@ -1063,6 +1125,18 @@ namespace MindExpansion.ASFR
                 {
                     MindExpansionApi.NotifySymptomStateChanged(owner);
                 }
+
+                if (AsfrCourseFreezeRules.IsInPlayerCaravan(owner)
+                    && AsfrCourseFreezeRules.ShouldEmitCourseNotification(owner))
+                {
+                    Messages.Message(
+                        MindExpansionText.T(
+                            "MEASFR_Message_CaravanSolidificationImmune",
+                            owner.LabelShort),
+                        new LookTargets(owner),
+                        MessageTypeDefOf.PositiveEvent,
+                        false);
+                }
             }
         }
 
@@ -1143,18 +1217,35 @@ namespace MindExpansion.ASFR
             }
 
             AddEvent("MEASFR_Event_Released");
-            if (AsfrAnimalRules.IsHumanSubject(owner)
-                && owner.health != null
-                && owner.health.capacities != null
-                && owner.health.capacities.CanBeAwake)
+            if (AsfrCourseFreezeRules.ShouldEmitCourseNotification(owner))
             {
-                string key = AsfrSolidificationRules.CurrentMonologueKey(
-                    owner,
-                    AsfrSolidificationRules.ScenarioReleased);
-                Messages.Message(
-                    MindExpansionText.T(key),
-                    MessageTypeDefOf.NeutralEvent,
-                    false);
+                if (AsfrAnimalRules.IsHumanSubject(owner)
+                    && owner.health != null
+                    && owner.health.capacities != null
+                    && owner.health.capacities.CanBeAwake)
+                {
+                    string key = AsfrSolidificationRules.CurrentMonologueKey(
+                        owner,
+                        AsfrSolidificationRules.ScenarioReleased);
+                    Messages.Message(
+                        MindExpansionText.T(
+                            "MEASFR_Message_RecoveryFinishedNamed",
+                            owner.LabelShort,
+                            MindExpansionText.T(key)),
+                        new LookTargets(owner),
+                        MessageTypeDefOf.NeutralEvent,
+                        false);
+                }
+                else
+                {
+                    Messages.Message(
+                        MindExpansionText.T(
+                            "MEASFR_Message_SolidificationCleared",
+                            owner.LabelShort),
+                        new LookTargets(owner),
+                        MessageTypeDefOf.NeutralEvent,
+                        false);
+                }
             }
 
             if (owner.health != null)
@@ -1176,12 +1267,30 @@ namespace MindExpansion.ASFR
                 AddEvent("MEASFR_Event_Sealed");
                 if (IsHumanMentalSubject)
                 {
-                    MindExpansionEvents.NotifySurfaceSealed(pawn);
+                    if (AsfrCourseFreezeRules.ShouldEmitCourseNotification(pawn))
+                    {
+                        MindExpansionEvents.NotifySurfaceSealed(pawn);
+                    }
+
                     MindExpansionApi.NotifySymptomStateChanged(pawn);
+                }
+
+                if (AsfrCourseFreezeRules.IsInPlayerCaravan(pawn)
+                    && AsfrCourseFreezeRules.ShouldEmitCourseNotification(pawn))
+                {
+                    Messages.Message(
+                        MindExpansionText.T(
+                            "MEASFR_Message_CaravanSolidificationSealed",
+                            pawn.LabelShort),
+                        new LookTargets(pawn),
+                        MessageTypeDefOf.NegativeEvent,
+                        false);
                 }
             }
 
-            if (Scribe.mode == LoadSaveMode.Inactive && !Thing_AsfrLivingStatue.IsPawnMaterialized(pawn))
+            if (Scribe.mode == LoadSaveMode.Inactive
+                && AsfrCourseFreezeRules.IsOnActiveMap(pawn)
+                && !Thing_AsfrLivingStatue.IsPawnMaterialized(pawn))
             {
                 GameComponent_AsfrMigration.RequestMaterialization(pawn);
             }

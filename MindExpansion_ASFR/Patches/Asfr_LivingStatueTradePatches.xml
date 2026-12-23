@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Alpha.3 Living Statue Trade (D03/D04/D05/D06 + Fix1):
+    - Buying pool (5 TraderKindDefs only):
+        Orbital_Exotic, Base_Outlander_Standard, Orbital_PirateMerchant,
+        Caravan_Outlander_PirateMerchant, Caravan_Neolithic_Slaver
+    - Stock generation pool (2 TraderKindDefs only, adult humanlike only, max 1):
+        Orbital_Exotic (baseChance=0.35), Base_Outlander_Standard (baseChance=0.25)
+    - Uses dedicated tag MEASFR_LivingStatue; never enters vanilla Art or quest reward pools.
+  -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators/li[@Class="MindExpansion.ASFR.StockGenerator_AsfrLivingStatues"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+      <value>
+        <li Class="MindExpansion.ASFR.StockGenerator_AsfrLivingStatues">
+          <baseChance>0.35</baseChance>
+          <maxCount>1</maxCount>
+          <respectPopulationIntent>true</respectPopulationIntent>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators/li[@Class="MindExpansion.ASFR.StockGenerator_AsfrLivingStatues"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+      <value>
+        <li Class="MindExpansion.ASFR.StockGenerator_AsfrLivingStatues">
+          <baseChance>0.25</baseChance>
+          <maxCount>1</maxCount>
+          <respectPopulationIntent>true</respectPopulationIntent>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Orbital_PirateMerchant"]/stockGenerators/li[tag="MEASFR_LivingStatue"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Orbital_PirateMerchant"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>MEASFR_LivingStatue</tag>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_PirateMerchant"]/stockGenerators/li[tag="MEASFR_LivingStatue"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_PirateMerchant"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>MEASFR_LivingStatue</tag>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Neolithic_Slaver"]/stockGenerators/li[tag="MEASFR_LivingStatue"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Caravan_Neolithic_Slaver"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>MEASFR_LivingStatue</tag>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

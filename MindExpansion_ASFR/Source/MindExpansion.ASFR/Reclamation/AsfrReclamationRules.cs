@@ -337,6 +337,33 @@ namespace MindExpansion.ASFR
         }
 
         /// <summary>
+        /// Alpha.3 Task A: gate deciding whether a statue's inner Pawn belongs to an eligible
+        /// reclamation subject kind (adult humanlike OR opened eligible animal). Children,
+        /// mechanoids, insects, mutants, and closed/special-death animal species return false
+        /// so they never show any reclamation float-menu entry.
+        /// </summary>
+        public static bool IsReclamationSubjectKindEligible(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed)
+            {
+                return false;
+            }
+
+            if (AsfrAnimalRules.IsHumanSubject(pawn))
+            {
+                return true;
+            }
+
+            if (AsfrAnimalRules.IsAnimalSubject(pawn))
+            {
+                return AsfrAnimalPolicy.Evaluate(AsfrAnimalRules.BuildCandidate(pawn, true))
+                    == AsfrAnimalRejection.None;
+            }
+
+            return false;
+        }
+
+        /// <summary>
         /// Reclamation eligibility for an animal already held inside an on-map statue. It
         /// deliberately does not reuse the live-administration "must be spawned on map"
         /// predicate: instead the exact parent statue, non-spawned-but-materialized policy

@@ -1,4 +1,4 @@
-# 意识拓展：石化 / Mind Expansion: Petrification — 0.4.0-alpha.2（公开 Alpha）
+# 意识拓展：石化 / Mind Expansion: Petrification — 0.4.0-alpha.3（公开 Alpha）
 
 > **AI 内容标注**：Mr.G 立意发起并裁定；代码、文案、本地化与贴图主要由 AI 协作者生成，Mr.G 本人未编写代码、未绘制贴图。
 >
@@ -6,8 +6,8 @@
 
 ## 下载（请下 Release 附件，不要下 Source code）
 
-- **《意识拓展》Core 安装包**：[MindExpansion-Core-0.4.0-alpha.2.zip](https://github.com/treeihole/mind-expansion-core/releases/download/v0.4.0-alpha.2/MindExpansion-Core-0.4.0-alpha.2.zip)
-- **《意识拓展：石化》安装包**：[MindExpansion-Petrification-0.4.0-alpha.2.zip](https://github.com/treeihole/mind-expansion-petrification/releases/download/v0.4.0-alpha.2/MindExpansion-Petrification-0.4.0-alpha.2.zip)
+- **《意识拓展》Core 安装包**：[MindExpansion-Core-0.4.0-alpha.3.zip](https://github.com/treeihole/mind-expansion-core/releases/download/v0.4.0-alpha.3/MindExpansion-Core-0.4.0-alpha.3.zip)
+- **《意识拓展：石化》安装包**：[MindExpansion-Petrification-0.4.0-alpha.3.zip](https://github.com/treeihole/mind-expansion-petrification/releases/download/v0.4.0-alpha.3/MindExpansion-Petrification-0.4.0-alpha.3.zip)
 
 > ⚠️ 请下载上面 Release 的附件 zip，**不要下载 GitHub 自动生成的 `Source code (zip)`**——那是源码包，解压后是 `mind-expansion-*-main` 源码目录，放进 `Mods` 无法加载。附件解压后应得到 `MindExpansion_Core` / `MindExpansion_ASFR` 文件夹，把它们放进 RimWorld 的 `Mods` 目录。Windows 若提示「打开这些文件可能对你的计算机有害」，那是网络下载文件的常规警告，确认来源为本仓库后点「确定」即可。
 >

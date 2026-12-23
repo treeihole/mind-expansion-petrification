@@ -123,6 +123,11 @@ namespace MindExpansion.ASFR.Smoke
         public static bool Alpha2LiveEnabled;
         public static bool Alpha2ReloadEnabled;
         public static bool Alpha2LegacyReloadEnabled;
+        public static bool Alpha3LiveEnabled;
+        public static bool Alpha3ReloadEnabled;
+        public static bool Alpha3LegacyReloadEnabled;
+        public static bool Fix2LiveEnabled;
+        public static bool Fix2ReloadEnabled;
         private static bool initialized;
         private static bool started;
         private static bool active;
@@ -241,9 +246,14 @@ namespace MindExpansion.ASFR.Smoke
             bool hasAlpha2Live = HasArg(args, "-me-asfr-alpha2");
             bool hasAlpha2Reload = HasArg(args, "-me-asfr-alpha2-reload");
             bool hasAlpha2LegacyReload = HasArg(args, "-me-asfr-alpha2-legacy-reload");
+            bool hasAlpha3Live = HasArg(args, "-me-asfr-alpha3");
+            bool hasAlpha3Reload = HasArg(args, "-me-asfr-alpha3-reload");
+            bool hasAlpha3LegacyReload = HasArg(args, "-me-asfr-alpha3-legacy-reload");
+            bool hasFix2Live = HasArg(args, "-me-asfr-fix2");
+            bool hasFix2Reload = HasArg(args, "-me-asfr-fix2-reload");
             Enabled = hasSmoke
                 && sandbox
-                && (hasQuicktest || hasReload || hasM3B1Reload || hasM3B3Reload || hasNextB1Reload || hasNextB1Mig || hasNextB2Reload || hasNextB1P0Reload || hasNextB3Reload || hasNextB4Reload || hasNextB4Reload2 || hasM33Reload || hasB10 || hasB10Reload || hasB11 || hasB11Reload || hasB12 || hasB12Reload || hasB2 || hasB2Reload || hasB3Probe || hasB3 || hasM31Reload || hasM32Reload || hasGrenadeReload || hasGrenadeOldSave || hasFix34A || hasFix34AReload || hasFix34ARepro || hasFix34AReproReload || hasFix34B || hasFix34Gear || hasFix34GearReload || hasFix34GearOldSave || hasM34Prep || hasM34Main || hasM34Reload || hasM34Faults || hasM34FaultsReload || hasM380Live || hasM380Reload || hasM380RLive || hasM380RReload1 || hasM380RReload2 || hasR2NeonSupp || hasVisual36V || hasR3Live || hasR3Cold1 || hasR4IntLive || hasR4IntCold1 || hasR4IntCold2 || hasM37EProbe || hasR5SuppLive || hasR5SuppCold1 || hasR6ZhDiag || hasR6AnimalReclaim || hasR6RingLive || hasR6RingCold1 || hasR6RingCold2 || hasR7Live || hasR7Cold1 || hasR7Cold2 || hasR7En || hasR8Live || hasR8Cold1 || hasR8Cold2 || hasR8En || hasR9SosLive1 || hasR9SosColdA || hasR9SosColdB || hasR9SosBranches || hasR9SosEn || hasAlpha2Live || hasAlpha2Reload || hasAlpha2LegacyReload);
+                && (hasQuicktest || hasReload || hasM3B1Reload || hasM3B3Reload || hasNextB1Reload || hasNextB1Mig || hasNextB2Reload || hasNextB1P0Reload || hasNextB3Reload || hasNextB4Reload || hasNextB4Reload2 || hasM33Reload || hasB10 || hasB10Reload || hasB11 || hasB11Reload || hasB12 || hasB12Reload || hasB2 || hasB2Reload || hasB3Probe || hasB3 || hasM31Reload || hasM32Reload || hasGrenadeReload || hasGrenadeOldSave || hasFix34A || hasFix34AReload || hasFix34ARepro || hasFix34AReproReload || hasFix34B || hasFix34Gear || hasFix34GearReload || hasFix34GearOldSave || hasM34Prep || hasM34Main || hasM34Reload || hasM34Faults || hasM34FaultsReload || hasM380Live || hasM380Reload || hasM380RLive || hasM380RReload1 || hasM380RReload2 || hasR2NeonSupp || hasVisual36V || hasR3Live || hasR3Cold1 || hasR4IntLive || hasR4IntCold1 || hasR4IntCold2 || hasM37EProbe || hasR5SuppLive || hasR5SuppCold1 || hasR6ZhDiag || hasR6AnimalReclaim || hasR6RingLive || hasR6RingCold1 || hasR6RingCold2 || hasR7Live || hasR7Cold1 || hasR7Cold2 || hasR7En || hasR8Live || hasR8Cold1 || hasR8Cold2 || hasR8En || hasR9SosLive1 || hasR9SosColdA || hasR9SosColdB || hasR9SosBranches || hasR9SosEn || hasAlpha2Live || hasAlpha2Reload || hasAlpha2LegacyReload || hasAlpha3Live || hasAlpha3Reload || hasAlpha3LegacyReload || hasFix2Live || hasFix2Reload);
             if (!Enabled)
             {
                 return;
@@ -433,6 +443,11 @@ namespace MindExpansion.ASFR.Smoke
             Alpha2LiveEnabled = hasQuicktest && hasSmoke && sandbox && hasAlpha2Live;
             Alpha2ReloadEnabled = hasSmoke && sandbox && hasAlpha2Reload;
             Alpha2LegacyReloadEnabled = hasSmoke && sandbox && hasAlpha2LegacyReload;
+            Alpha3LiveEnabled = hasQuicktest && hasSmoke && sandbox && hasAlpha3Live;
+            Alpha3ReloadEnabled = hasSmoke && sandbox && hasAlpha3Reload;
+            Alpha3LegacyReloadEnabled = hasSmoke && sandbox && hasAlpha3LegacyReload;
+            Fix2LiveEnabled = hasQuicktest && hasSmoke && sandbox && hasFix2Live;
+            Fix2ReloadEnabled = hasSmoke && sandbox && hasFix2Reload;
             VisualEdgeEnabled = hasQuicktest
                 && hasSmoke
                 && sandbox
@@ -534,7 +549,12 @@ namespace MindExpansion.ASFR.Smoke
                 + (R9SosEnEnabled ? 1 : 0)
                 + (Alpha2LiveEnabled ? 1 : 0)
                 + (Alpha2ReloadEnabled ? 1 : 0)
-                + (Alpha2LegacyReloadEnabled ? 1 : 0);
+                + (Alpha2LegacyReloadEnabled ? 1 : 0)
+                + (Alpha3LiveEnabled ? 1 : 0)
+                + (Alpha3ReloadEnabled ? 1 : 0)
+                + (Alpha3LegacyReloadEnabled ? 1 : 0)
+                + (Fix2LiveEnabled ? 1 : 0)
+                + (Fix2ReloadEnabled ? 1 : 0);
             if (modeCount > 1)
             {
                 string conflictLine = Prefix + "CONFLICT multiple ASFR test modes active";
@@ -1228,6 +1248,18 @@ namespace MindExpansion.ASFR.Smoke
                 return;
             }
 
+            if (Alpha3LiveEnabled)
+            {
+                AsfrAlpha3Runner.BeginLive();
+                return;
+            }
+
+            if (Fix2LiveEnabled)
+            {
+                AsfrFix2Runner.BeginLive();
+                return;
+            }
+
             step = Step.WaitForPawn;
             Info("new game armed; looking for a healthy awake eligible adult colonist");
         }
@@ -1651,6 +1683,33 @@ namespace MindExpansion.ASFR.Smoke
                 active = true;
                 AsfrAlpha2Runner.BeginLegacyReload();
                 AsfrAlpha2Runner.OnColdLoaded();
+                return;
+            }
+
+            if (Alpha3ReloadEnabled)
+            {
+                started = true;
+                active = true;
+                AsfrAlpha3Runner.BeginReload();
+                AsfrAlpha3Runner.OnColdLoaded();
+                return;
+            }
+
+            if (Alpha3LegacyReloadEnabled)
+            {
+                started = true;
+                active = true;
+                AsfrAlpha3Runner.BeginLegacyReload();
+                AsfrAlpha3Runner.OnColdLoaded();
+                return;
+            }
+
+            if (Fix2ReloadEnabled)
+            {
+                started = true;
+                active = true;
+                AsfrFix2Runner.BeginReload();
+                AsfrFix2Runner.OnColdLoaded();
                 return;
             }
         }
@@ -2082,6 +2141,18 @@ namespace MindExpansion.ASFR.Smoke
                 return;
             }
 
+            if (Alpha3LiveEnabled || Alpha3ReloadEnabled || Alpha3LegacyReloadEnabled)
+            {
+                AsfrAlpha3Runner.Tick();
+                return;
+            }
+
+            if (Fix2LiveEnabled || Fix2ReloadEnabled)
+            {
+                AsfrFix2Runner.Tick();
+                return;
+            }
+
             if (step == Step.Done)
             {
                 return;
@@ -2489,6 +2560,16 @@ namespace MindExpansion.ASFR.Smoke
             if (Alpha2LiveEnabled || Alpha2ReloadEnabled || Alpha2LegacyReloadEnabled)
             {
                 AsfrAlpha2Runner.Update();
+            }
+
+            if (Alpha3LiveEnabled || Alpha3ReloadEnabled || Alpha3LegacyReloadEnabled)
+            {
+                AsfrAlpha3Runner.Update();
+            }
+
+            if (Fix2LiveEnabled || Fix2ReloadEnabled)
+            {
+                AsfrFix2Runner.Update();
             }
 
             if (quitFrames >= 0)
@@ -4188,6 +4269,48 @@ namespace MindExpansion.ASFR.Smoke
                 }
                 Log.Message("[ASFR-Alpha2Legacy] Auto-loading " + AsfrAlpha2Runner.LegacySaveName);
                 GameDataSaveLoader.LoadGame(AsfrAlpha2Runner.LegacySaveName);
+                return;
+            }
+
+            if (SmokeRunner.Alpha3ReloadEnabled)
+            {
+                attempted = true;
+                if (!AsfrAlpha3Runner.CanAutoLoadReload())
+                {
+                    Log.Error("[ASFR-Alpha3Reload] RESULT=FAIL missing " + AsfrAlpha3Runner.SaveName);
+                    Application.Quit();
+                    return;
+                }
+                Log.Message("[ASFR-Alpha3Reload] Auto-loading " + AsfrAlpha3Runner.SaveName);
+                GameDataSaveLoader.LoadGame(AsfrAlpha3Runner.SaveName);
+                return;
+            }
+
+            if (SmokeRunner.Alpha3LegacyReloadEnabled)
+            {
+                attempted = true;
+                if (!AsfrAlpha3Runner.CanAutoLoadLegacy())
+                {
+                    Log.Error("[ASFR-Alpha3Legacy] RESULT=FAIL missing " + AsfrAlpha3Runner.LegacySaveName);
+                    Application.Quit();
+                    return;
+                }
+                Log.Message("[ASFR-Alpha3Legacy] Auto-loading " + AsfrAlpha3Runner.LegacySaveName);
+                GameDataSaveLoader.LoadGame(AsfrAlpha3Runner.LegacySaveName);
+                return;
+            }
+
+            if (SmokeRunner.Fix2ReloadEnabled)
+            {
+                attempted = true;
+                if (!AsfrFix2Runner.CanAutoLoadReload())
+                {
+                    Log.Error("[ASFR-Fix2Reload] RESULT=FAIL missing " + AsfrFix2Runner.SaveName);
+                    Application.Quit();
+                    return;
+                }
+                Log.Message("[ASFR-Fix2Reload] Auto-loading " + AsfrFix2Runner.SaveName);
+                GameDataSaveLoader.LoadGame(AsfrFix2Runner.SaveName);
                 return;
             }
 

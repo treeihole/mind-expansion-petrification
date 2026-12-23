@@ -492,6 +492,7 @@ namespace MindExpansion.ASFR
                 AsfrStatueRecoveryFlow.CompleteHandoffAfterPhysicalSuccess(lease);
 
                 Pawn released = lease.releasedPawn;
+                AsfrTradeSettlement.ApplyPendingJoinAfterUnseal(statue, released);
                 if (!record.joyGranted)
                 {
                     // Mark before invoking the one-shot reward so any repeated callback or

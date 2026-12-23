@@ -540,6 +540,19 @@ namespace MindExpansion.ASFR
                 legacyStand.BindDisplayedStatue(statue, "Migration");
             }
 
+            // Alpha.3 Task B: After placement succeeds and the final landing cell is fixed,
+            // forbid wild/environmental non-player statues by default. Never runs on load,
+            // caravan unload, trader purchases, SOS statues, or player-related Pawns.
+            try
+            {
+                AsfrStatueForbidRules.ApplyInitialForbidOnMaterialization(statue, pawn, targetMap);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("[ASFR] Initial forbid check failed for " + statue.StatueUid + ": "
+                    + ex.GetType().Name + ": " + ex.Message);
+            }
+
             // Step 3: The statue is spawned on a valid map cell. Release the ledgered originals
             // through vanilla ThingOwner.TryDrop, anchored on the spawned statue's map/cell.
             // Failures stay Pending for safe retry; an exception here must never undo or falsify

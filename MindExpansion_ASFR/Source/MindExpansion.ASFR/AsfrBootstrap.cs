@@ -84,9 +84,26 @@ namespace MindExpansion.ASFR
 
         private static void AddSurgeryRecipeToHumanlikes()
         {
-            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(
+            List<RecipeDef> surgeries = new List<RecipeDef>();
+            RecipeDef antidoteRecipe = DefDatabase<RecipeDef>.GetNamedSilentFail(
                 "MEASFR_AdministerResonanceAntidote");
-            if (recipe == null)
+            if (antidoteRecipe != null)
+            {
+                surgeries.Add(antidoteRecipe);
+            }
+
+            for (int m = 0; m < AsfrSolidificationRules.MaterialDefNames.Length; m++)
+            {
+                RecipeDef catSurgery = DefDatabase<RecipeDef>.GetNamedSilentFail(
+                    AsfrCatalystSurgeryRules.GetSurgeryRecipeDefName(
+                        AsfrSolidificationRules.MaterialDefNames[m]));
+                if (catSurgery != null)
+                {
+                    surgeries.Add(catSurgery);
+                }
+            }
+
+            if (surgeries.Count == 0)
             {
                 return;
             }
@@ -101,7 +118,8 @@ namespace MindExpansion.ASFR
                 if (def == null
                     || def.category != ThingCategory.Pawn
                     || def.race == null
-                    || !def.race.Humanlike)
+                    || !def.race.Humanlike
+                    || def.race.IsMechanoid)
                 {
                     continue;
                 }
@@ -111,9 +129,12 @@ namespace MindExpansion.ASFR
                     def.recipes = new List<RecipeDef>();
                 }
 
-                if (!def.recipes.Contains(recipe))
+                for (int r = 0; r < surgeries.Count; r++)
                 {
-                    def.recipes.Add(recipe);
+                    if (!def.recipes.Contains(surgeries[r]))
+                    {
+                        def.recipes.Add(surgeries[r]);
+                    }
                 }
 
                 if (allRecipesCache != null)
@@ -147,7 +168,10 @@ namespace MindExpansion.ASFR
                 BindingFlags.Instance | BindingFlags.NonPublic);
             if (surgeryCache != null)
             {
-                surgeryCache.SetValue(recipe, null);
+                for (int r = 0; r < surgeries.Count; r++)
+                {
+                    surgeryCache.SetValue(surgeries[r], null);
+                }
             }
         }
 
@@ -463,6 +487,15 @@ namespace MindExpansion.ASFR
                     refined.label = MindExpansionText.T("MEASFR_Recipe_CatalystRefinedTyped_Label", matLabel);
                     refined.description = MindExpansionText.T("MEASFR_Recipe_CatalystRefinedTyped_Desc", matLabel);
                     refined.jobString = MindExpansionText.T("MEASFR_Recipe_CatalystRefinedTyped_Job", matLabel);
+                }
+
+                RecipeDef adminSurgery = DefDatabase<RecipeDef>.GetNamedSilentFail(
+                    AsfrCatalystSurgeryRules.GetSurgeryRecipeDefName(matDefName));
+                if (adminSurgery != null)
+                {
+                    adminSurgery.label = MindExpansionText.T("MEASFR_Recipe_AdministerCatalyst_Label", matLabel);
+                    adminSurgery.description = MindExpansionText.T("MEASFR_Recipe_AdministerCatalyst_Desc", matLabel);
+                    adminSurgery.jobString = MindExpansionText.T("MEASFR_Recipe_AdministerCatalyst_Job", matLabel);
                 }
             }
         }

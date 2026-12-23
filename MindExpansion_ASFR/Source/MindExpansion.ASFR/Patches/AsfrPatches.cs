@@ -88,9 +88,7 @@ namespace MindExpansion.ASFR
                 return;
             }
 
-            Hediff_AsfrSolidification existing;
-            if (!MindExpansionEligibility.IsEligibleAdult(pawn)
-                || AsfrApi.TryGet(pawn, out existing))
+            if (!AsfrCatalystSurgeryRules.CanHumanSelfDrinkCatalyst(pawn))
             {
                 __result = null;
             }
@@ -144,9 +142,7 @@ namespace MindExpansion.ASFR
                 return false;
             }
 
-            Hediff_AsfrSolidification existing;
-            if (!MindExpansionEligibility.IsEligibleAdult(pawn)
-                || AsfrApi.TryGet(pawn, out existing))
+            if (!AsfrCatalystSurgeryRules.CanHumanSelfDrinkCatalyst(pawn))
             {
                 Messages.Message(
                     MindExpansionText.T("MEASFR_Catalyst_NotEligible"),
@@ -782,9 +778,9 @@ namespace MindExpansion.ASFR
                 {
                     __result = statue.GetMaterialBeautyValue();
                 }
-                else if (stat == StatDefOf.MarketValue)
+                else if (stat == StatDefOf.MarketValue || stat == StatDefOf.MarketValueIgnoreHp)
                 {
-                    __result = statue.GetMaterialMarketValue();
+                    __result = AsfrStatueValueRules.GetUnfinalizedMarketValue(statue);
                 }
             }
         }
@@ -852,10 +848,79 @@ namespace MindExpansion.ASFR
             }
 
             if (Thing_AsfrLivingStatue.IsPawnMaterialized(pawn)
+                || IsHeldInsideLivingStatueChain(pawn)
                 || (WorldComponent_AsfrCustody.Current != null && WorldComponent_AsfrCustody.Current.ContainsPawn(pawn)))
             {
                 __result = "ASFR_LivingStatue";
             }
+        }
+
+        private static bool IsHeldInsideLivingStatueChain(Thing thing)
+        {
+            IThingHolder holder = thing != null ? thing.ParentHolder : null;
+            int guard = 0;
+            while (holder != null && guard++ < 12)
+            {
+                Thing_AsfrLivingStatue statue = holder as Thing_AsfrLivingStatue;
+                if (statue != null && !statue.Destroyed)
+                {
+                    return true;
+                }
+
+                holder = holder.ParentHolder;
+            }
+
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Alpha.3 Task C: suppresses vanilla CleanupCurrentJob's premature TryDropCarriedThing
+    /// during the exact TryAcceptPawn EndCurrentJob/DeSpawn scope so the carried thing enters
+    /// the persistent AsfrGearRelease ledger (respecting questTags, destroyOnDrop, display-stand
+    /// avoidance, and Pending retry on no-drop-cell).
+    /// </summary>
+    [HarmonyPatch(
+        typeof(Pawn_CarryTracker),
+        nameof(Pawn_CarryTracker.TryDropCarriedThing),
+        new[] { typeof(IntVec3), typeof(ThingPlaceMode), typeof(Thing), typeof(System.Action<Thing, int>) },
+        new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+    internal static class Patch_AsfrSuppressCarryDropWhole
+    {
+        [HarmonyPrefix]
+        private static bool Prefix(Pawn_CarryTracker __instance, out Thing resultingThing, ref bool __result)
+        {
+            resultingThing = null;
+            if (__instance != null
+                && AsfrGearRelease.ShouldDeferCarryDropToStatueLedger(__instance.pawn))
+            {
+                __result = false;
+                return false;
+            }
+
+            return true;
+        }
+    }
+
+    [HarmonyPatch(
+        typeof(Pawn_CarryTracker),
+        nameof(Pawn_CarryTracker.TryDropCarriedThing),
+        new[] { typeof(IntVec3), typeof(int), typeof(ThingPlaceMode), typeof(Thing), typeof(System.Action<Thing, int>) },
+        new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+    internal static class Patch_AsfrSuppressCarryDropCount
+    {
+        [HarmonyPrefix]
+        private static bool Prefix(Pawn_CarryTracker __instance, out Thing resultingThing, ref bool __result)
+        {
+            resultingThing = null;
+            if (__instance != null
+                && AsfrGearRelease.ShouldDeferCarryDropToStatueLedger(__instance.pawn))
+            {
+                __result = false;
+                return false;
+            }
+
+            return true;
         }
     }
 

@@ -10,6 +10,11 @@ namespace MindExpansion.ASFR
 
         protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
         {
+            if (!AsfrCatalystSurgeryRules.CanHumanSelfDrinkCatalyst(pawn))
+            {
+                return;
+            }
+
             string resolved = !string.IsNullOrEmpty(materialDefName)
                 && DefDatabase<AsfrMaterialDef>.GetNamedSilentFail(materialDefName) != null
                 ? materialDefName
@@ -20,7 +25,8 @@ namespace MindExpansion.ASFR
                 resolved,
                 AsfrSolidificationRules.CatalystSeverity,
                 AsfrSolidificationRules.SourceCatalystKey,
-                false);
+                false,
+                pawn);
         }
     }
 }

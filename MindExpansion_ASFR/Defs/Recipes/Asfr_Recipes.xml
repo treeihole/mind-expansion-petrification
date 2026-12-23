@@ -451,6 +451,114 @@
   </RecipeDef>
 
   <!--
+    Alpha.3 Fix2-A: Material-specific human catalyst administration surgeries (Luciferium-style).
+    Unlocked in the Operations tab only when at least one usable vial of that exact material
+    is present on the map (dontShowIfAnyIngredientMissing + Recipe_AdministerAsfrCatalyst).
+    Never uses random material and never inflicts surgery organ damage or death on failure.
+  -->
+  <RecipeDef Name="MEASFR_AdministerCatalystSurgeryBase" ParentName="SurgeryFlesh" Abstract="True">
+    <workerClass>MindExpansion.ASFR.Recipe_AdministerAsfrCatalyst</workerClass>
+    <workAmount>600</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>false</anesthetize>
+    <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
+    <surgerySuccessChanceFactor>99999</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <skillRequirements />
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Marble</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Gold</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Gold</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Gold</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Granite</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Granite</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Granite</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Limestone</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Limestone</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Limestone</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Sandstone</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Sandstone</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Sandstone</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Slate</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Slate</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Slate</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Steel</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Steel</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Steel</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Plasteel</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Plasteel</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Plasteel</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Silver</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Silver</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Jade</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Jade</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Jade</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <!--
     M3 small item: single-material (marble) petrifying grenade prototype.
     Crafted at the Machining Table after the vanilla Machining research.
     Trial cost: 6 Petrifying Resin + 1 marble catalyst vial + 10 Steel + 8 Chemfuel.

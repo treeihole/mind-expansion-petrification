@@ -14,7 +14,7 @@
   <MEASFR_Item_Resin_Label>石化樹脂</MEASFR_Item_Resin_Label>
   <MEASFR_Item_Resin_Desc>石羞草の切り口から滲み出て固まった灰白色の半固体樹脂。ひんやりと冷たく、柔らかい鉱石のような脆さがある。単体では使い道がないものの、生身をこわばらせる奇妙な活性を秘めており、固化触媒液の調合や硬直手榴弾の充填に欠かせない原料となる。\n\n株が力を出し切って一時的に静まった隙にしか、安全に切り出すことはできない。</MEASFR_Item_Resin_Desc>
   <MEASFR_Item_Catalyst_Label>固化触媒液</MEASFR_Item_Catalyst_Label>
-  <MEASFR_Item_Catalyst_Desc>石化樹脂から精製し、小さなガラス瓶に封じたとろみのある薬液。飲み下すと、異様な鉱物化が手足の先から静かに広がり、本来の材質固化が始まる。\n\n食料ではなく、誰も気まぐれに口にすることはない——明確な指示を受け、まだ固化が始まっていない成人だけが服用する。</MEASFR_Item_Catalyst_Desc>
+  <MEASFR_Item_Catalyst_Desc>石化樹脂から精製し、小さなガラス瓶に封じたとろみのある薬液。服用すると鉱物化が手足の先から広がり、材質固化が始まる。\n\n食料ではなく自動で口にされることはない。入植者は明確な指示がある場合のみ自ら服用でき、未固化の人間（囚人・奴隷・ダウン中の対象を含む）には健康タブの「手術」から医師が投与できる。心理反応や成人向け要素はコアモジュール側で個別に判定される。</MEASFR_Item_Catalyst_Desc>
   <MEASFR_Item_Catalyst_IngestCommand>{0}を使用</MEASFR_Item_Catalyst_IngestCommand>
   <MEASFR_Item_Catalyst_IngestReport>{0}を使用中。</MEASFR_Item_Catalyst_IngestReport>
   <MEASFR_Item_Grenade_Label>硬直手榴弾</MEASFR_Item_Grenade_Label>
@@ -157,7 +157,7 @@
   <MEASFR_Flora_Inspect_SafeWindow>安全ウィンドウ：放電済み。約 {0} 時間後に再び警戒状態になります。</MEASFR_Flora_Inspect_SafeWindow>
   <MEASFR_Flora_Inspect_SafeHarvestReady>成熟済みかつ安全ウィンドウ中：石化樹脂を安全に採取できます。</MEASFR_Flora_Inspect_SafeHarvestReady>
   <MEASFR_Flora_Inspect_NeighborDanger>注意：隣接する別の警戒株の 3.5 マス範囲内です。先に周囲の警戒株を放電させてください。</MEASFR_Flora_Inspect_NeighborDanger>
-  <MEASFR_Catalyst_NotEligible>固化触媒液は、まだ固化していない成人しか使用できません。</MEASFR_Catalyst_NotEligible>
+  <MEASFR_Catalyst_NotEligible>固化触媒液は、まだ固化していない生存中の人間にのみ使用できます。</MEASFR_Catalyst_NotEligible>
   <MEASFR_Log_BootstrapFailed>ASFR 初期化 {0} に失敗：{1}: {2}</MEASFR_Log_BootstrapFailed>
   <MEASFR_Building_DisplayStand_Label>生きた彫像の展示台</MEASFR_Building_DisplayStand_Label>
   <MEASFR_Building_DisplayStand_Desc>生きた彫像を室内に安置・展示するための低い台座。いつでも彫像を下ろしてベッドへ運んだり、解封へ回したりできる。\n\nある中核世界の富豪たちの館では、もっとも豪奢で冷酷な調度品とみなされているという。ただし台座の上に立つ人物の意識はたいてい覚めたままだ——立ち止まる視線も、品定めも、布で拭われる感触も、すべてそのまま記憶に残る。</MEASFR_Building_DisplayStand_Desc>
@@ -564,4 +564,53 @@
   <MEASFR_Ring_Reason_StripFailed>一部の装備をリング外へ下ろせなかったため、スキャンを開始できなかった</MEASFR_Ring_Reason_StripFailed>
   <MEASFR_TempPetrification_Label>一時硬直</MEASFR_TempPetrification_Label>
   <MEASFR_TempPetrification_Desc>硬直手榴弾の粉塵を吸い込んだり浴びたりすると四肢が重くこわばり、動作と会話が鈍って痛みも感じにくくなるが、意識ははっきり保たれる。何度も粉塵を浴びると硬直が深まって立っていられなくなるものの、そう長くは続かず、しばらくすれば自然に消えていく。\n\nこの一時的なこわばりだけで人を彫像へ封入することはできず、すでに始まっている材質固化を上書きすることもない。</MEASFR_TempPetrification_Desc>
+  <MEASFR_Source_TraderStock>商人の在庫</MEASFR_Source_TraderStock>
+  <MEASFR_Statue_SoldByTrader>{0}より購入可能</MEASFR_Statue_SoldByTrader>
+  <MEASFR_Statue_SoldByTraderWithFaction>{1}の{0}より販売</MEASFR_Statue_SoldByTraderWithFaction>
+  <MEASFR_Statue_TraderArtDesc>{0}を封入した{1}の生きた彫像。出所：{2}。番号：{3}。</MEASFR_Statue_TraderArtDesc>
+  <MEASFR_StatueEvt_SoldToTrader>商人へ売却</MEASFR_StatueEvt_SoldToTrader>
+  <MEASFR_StatueEvt_BoughtFromTrader>商人から購入</MEASFR_StatueEvt_BoughtFromTrader>
+  <MEASFR_Stat_ValueBreakdown_Label>価値の内訳</MEASFR_Stat_ValueBreakdown_Label>
+  <MEASFR_Stat_ValueBreakdown_Total>市場価値：{0}</MEASFR_Stat_ValueBreakdown_Total>
+  <MEASFR_Stat_ValueBreakdown_Material>材質：{0}</MEASFR_Stat_ValueBreakdown_Material>
+  <MEASFR_Stat_ValueBreakdown_InnerHuman>内部人物：{0}（基本 {1} × {2}%）</MEASFR_Stat_ValueBreakdown_InnerHuman>
+  <MEASFR_Stat_ValueBreakdown_InnerAnimal>内部動物：{0}（基本 {1} × {2}%）</MEASFR_Stat_ValueBreakdown_InnerAnimal>
+  <MEASFR_Stat_ValueBreakdown_Gear>残留装備：{0}</MEASFR_Stat_ValueBreakdown_Gear>
+  <MEASFR_Stat_ValueBreakdown_Durability>耐久補正：{0}%</MEASFR_Stat_ValueBreakdown_Durability>
+  <MEASFR_Stat_InnerSubject_Label>内部対象</MEASFR_Stat_InnerSubject_Label>
+  <MEASFR_Stat_Loyalty_Label>忠誠状態</MEASFR_Stat_Loyalty_Label>
+  <MEASFR_Stat_PostUnsealIdentity_Label>解封後の立場</MEASFR_Stat_PostUnsealIdentity_Label>
+  <MEASFR_TradeInfo_InnerName>名前：{0}</MEASFR_TradeInfo_InnerName>
+  <MEASFR_TradeInfo_Species>種族：{0}</MEASFR_TradeInfo_Species>
+  <MEASFR_TradeInfo_Material>材質：{0}</MEASFR_TradeInfo_Material>
+  <MEASFR_TradeInfo_Health>健康：{0}</MEASFR_TradeInfo_Health>
+  <MEASFR_TradeInfo_HealthDetail>{0}%（永続傷・欠損 {1}、インプラント {2}）</MEASFR_TradeInfo_HealthDetail>
+  <MEASFR_TradeInfo_UnwaveringlyLoyal>揺るぎない忠誠：解封後に通常の方法では勧誘できません。</MEASFR_TradeInfo_UnwaveringlyLoyal>
+  <MEASFR_TradeInfo_UnwaveringlyLoyalShort>揺るぎない忠誠</MEASFR_TradeInfo_UnwaveringlyLoyalShort>
+  <MEASFR_TradeInfo_PostUnsealIdentity>解封後の立場：{0}</MEASFR_TradeInfo_PostUnsealIdentity>
+  <MEASFR_TradeInfo_SellHumanConsequence>人間の生きた彫像の売却は奴隷売却として扱われ、戒律と心情に影響します。</MEASFR_TradeInfo_SellHumanConsequence>
+  <MEASFR_TradeIdentity_None>変更なし</MEASFR_TradeIdentity_None>
+  <MEASFR_TradeIdentity_Slave>奴隷</MEASFR_TradeIdentity_Slave>
+  <MEASFR_TradeIdentity_Colonist>入植者</MEASFR_TradeIdentity_Colonist>
+  <MEASFR_TradeIdentity_Prisoner>囚人</MEASFR_TradeIdentity_Prisoner>
+  <MEASFR_TradeIdentity_PlayerAnimal>コロニーの動物</MEASFR_TradeIdentity_PlayerAnimal>
+  <MEASFR_TradeIdentity_WildAnimal>野生動物</MEASFR_TradeIdentity_WildAnimal>
+  <MEASFR_TradeIdentity_OriginalFaction>元派閥のメンバー</MEASFR_TradeIdentity_OriginalFaction>
+  <MEASFR_Trade_CannotGift>生きた彫像は贈り物として渡せません。</MEASFR_Trade_CannotGift>
+  <MEASFR_Trade_InvalidState>彫像の状態が不完全なため取引できません。</MEASFR_Trade_InvalidState>
+  <MEASFR_Trade_OnDisplayStand>展示台から下ろしてから売却してください。</MEASFR_Trade_OnDisplayStand>
+  <MEASFR_Trade_Forbidden>禁止状態の彫像は売却できません。</MEASFR_Trade_Forbidden>
+  <MEASFR_Trade_GearReleasePending>所持装備の解放が完了していないため、まだ売却できません。</MEASFR_Trade_GearReleasePending>
+  <MEASFR_Trade_UnsealQueued>解封予約中の彫像は売却できません。</MEASFR_Trade_UnsealQueued>
+  <MEASFR_Trade_TraderAntiSlavery>この商人のイデオロギーは奴隷取引に反対しているため、生きた彫像を取引しません。</MEASFR_Trade_TraderAntiSlavery>
+  <MEASFR_Trade_NegotiatorRefusesSlaveSale>{0}のイデオロギーは奴隷売却を禁じているため、人間の生きた彫像を売却できません。</MEASFR_Trade_NegotiatorRefusesSlaveSale>
+  <MEASFR_Recipe_AdministerCatalyst_Label>{0}固化触媒液を投与</MEASFR_Recipe_AdministerCatalyst_Label>
+  <MEASFR_Recipe_AdministerCatalyst_Desc>未固化の人間に対して{0}固化触媒液を 1 本投与し、{0}の材質固化を開始させる。マップ上に使用可能な薬液がある場合にのみ表示される。</MEASFR_Recipe_AdministerCatalyst_Desc>
+  <MEASFR_Recipe_AdministerCatalyst_Job>{0}固化触媒液を投与中。</MEASFR_Recipe_AdministerCatalyst_Job>
+  <MEASFR_Message_HumanCatalystApplied>{0} に{1}固化触媒液を投与した（固化 {2}%）。</MEASFR_Message_HumanCatalystApplied>
+  <MEASFR_Message_HumanCatalystFailed>{0} への固化触媒液の投与に失敗した。薬液は消費されていない。</MEASFR_Message_HumanCatalystFailed>
+  <MEASFR_Message_RecoveryFinishedNamed>{0}：{1}</MEASFR_Message_RecoveryFinishedNamed>
+  <MEASFR_Message_SolidificationCleared>{0} の材質固化は完全に収まった。</MEASFR_Message_SolidificationCleared>
+  <MEASFR_Message_CaravanSolidificationImmune>キャラバンの {0} は材質固化への免疫を獲得し、回復が始まった。</MEASFR_Message_CaravanSolidificationImmune>
+  <MEASFR_Message_CaravanSolidificationSealed>キャラバンの {0} は完全封入状態になった。</MEASFR_Message_CaravanSolidificationSealed>
 </LanguageData>

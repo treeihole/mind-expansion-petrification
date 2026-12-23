@@ -24,7 +24,12 @@
     <pathCost>14</pathCost>
     <tickerType>Rare</tickerType>
     <useHitPoints>true</useHitPoints>
-    <tradeability>None</tradeability>
+    <tradeability>All</tradeability>
+    <tradeNeverStack>true</tradeNeverStack>
+    <genericMarketSellable>false</genericMarketSellable>
+    <tradeTags>
+      <li>MEASFR_LivingStatue</li>
+    </tradeTags>
     <!-- M3.4 38-0R: no formal retrieval route yet; vanilla stealing must not select a living statue. -->
     <stealable>false</stealable>
     <destroyOnDrop>false</destroyOnDrop>
@@ -45,6 +50,7 @@
       <DeteriorationRate>0</DeteriorationRate>
       <Beauty>35</Beauty>
       <MarketValue>250</MarketValue>
+      <SellPriceFactor>1.1</SellPriceFactor>
     </statBases>
     <comps>
       <li Class="CompProperties_Forbiddable" />

@@ -300,6 +300,11 @@ namespace MindExpansion.ASFR
                     // refused/rolled-back unseal above left the timer intact.
                     GameComponent_AsfrTimedRecovery.CancelForManualUnsealStatic(lease.statue);
 
+                    // Alpha.3 Tasks E/F: apply any pending post-unseal join identity (e.g.
+                    // trader-purchased human -> Slave/Colonist, or settlement-buyback animal
+                    // -> PlayerAnimal) EXACTLY ONCE after physical unseal has committed.
+                    AsfrTradeSettlement.ApplyPendingJoinAfterUnseal(targetStatue, released);
+
                     // Success confirmed: consume EXACTLY ONE antidote, destroy now-empty statue,
                     // and emit completion message once.
                     Thing used = carried.SplitOff(1);

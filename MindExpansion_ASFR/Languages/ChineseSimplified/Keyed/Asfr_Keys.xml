@@ -2,7 +2,7 @@
 <LanguageData>
   <MEASFR_Hediff_DefLabel>材质固化</MEASFR_Hediff_DefLabel>
   <MEASFR_Hediff_Label>材质固化（{0}）</MEASFR_Hediff_Label>
-  <MEASFR_Hediff_Desc>身体正逐渐固化为固态材质。移动、操作与说话能力随进度下降，但意识始终清醒。封存前接受医疗照护可减缓恶化并争取免疫；完全封存后常规医疗无效，需使用谐振解封针剂解封。</MEASFR_Hediff_Desc>
+  <MEASFR_Hediff_Desc>身体正逐渐固化为固态材质。移动、操作与说话能力随进度下降，但意识始终清醒。封存前接受医疗照护可减缓恶化并争取免疫；完全封存后常规医疗无效，需使用谐振解封针剂解封（成品可向商人购买并直接使用，研究仅解锁自制）。</MEASFR_Hediff_Desc>
   <MEASFR_Stage_0>早期固化</MEASFR_Stage_0>
   <MEASFR_Stage_1>扩散</MEASFR_Stage_1>
   <MEASFR_Stage_2>受限期</MEASFR_Stage_2>
@@ -23,7 +23,7 @@
   <MEASFR_Proj_Grenade_Label>僵化手榴弹</MEASFR_Proj_Grenade_Label>
   <MEASFR_Proj_Grenade_Desc>投出的僵化手榴弹。落地片刻后炸开一团灰白尘雾，令附近无遮挡的人陷入可自然消退的临时僵化，不造成爆炸伤害。</MEASFR_Proj_Grenade_Desc>
   <MEASFR_Item_Antidote_Label>谐振解封针剂</MEASFR_Item_Antidote_Label>
-  <MEASFR_Item_Antidote_Desc>专为逆转完全封存而配制的一次性高频谐振针剂。注入活体雕像的微小裂隙后，细密的共振会自内而外松动僵死的外壳，让困在其中的人在数小时内缓缓挣脱出来。\n\n这种针剂只对已经彻底成型的活体雕像起效，封存前注射毫无用处。边缘星球的奇货商偶尔会带几支现成的在身，买来便能直接施针。</MEASFR_Item_Antidote_Desc>
+  <MEASFR_Item_Antidote_Desc>专为逆转完全封存而配制的一次性高频谐振针剂。注入活体雕像的微小裂隙后，细密的共振会自内而外松动僵死的外壳，让困在其中的人在数小时内缓缓挣脱出来。\n\n这种针剂只对已经彻底成型的活体雕像起效，封存前注射毫无用处。边缘星球的商人偶尔会带几支现成的在身，买来即可无需研究直接施针；完成研究则可解锁在药物实验台自制。</MEASFR_Item_Antidote_Desc>
   <MEASFR_Plant_Label>栽培石羞草</MEASFR_Plant_Label>
   <MEASFR_Plant_Desc>早年殖民者试图在农田里驯化的石羞草变种。可惜它骨子里的危险脾性始终没能磨掉，如今早已无人再行播种，只在少数旧田里偶见残株。\n\n与野生种一样，它长到半熟便会暗暗蓄势，靠近的人与寻常动物依旧难逃石化波及；唯有等它泄力平息，才能安然采收枝间的石化晶髓。</MEASFR_Plant_Desc>
   <MEASFR_PlantWild_Label>野生石羞草</MEASFR_PlantWild_Label>
@@ -54,6 +54,8 @@
   <MEASFR_Material_Silver_Desc>柔和亮银的贵金属，光泽清冽雅致。</MEASFR_Material_Silver_Desc>
   <MEASFR_Material_Jade_Label>翡翠</MEASFR_Material_Jade_Label>
   <MEASFR_Material_Jade_Desc>翠绿温润的珍贵玉石，兼具观赏与收藏价值。</MEASFR_Material_Jade_Desc>
+  <MEASFR_Material_Uranium_Label>铀</MEASFR_Material_Uranium_Label>
+  <MEASFR_Material_Uranium_Desc>暗沉致密的重金属，分量极沉且坚硬难损，不带辐射。</MEASFR_Material_Uranium_Desc>
   <MEASFR_Material_Obsidian_Label>暗色黑曜石</MEASFR_Material_Obsidian_Label>
   <MEASFR_Material_Obsidian_Desc>深邃暗沉的火山玻璃材质，表面泛着幽微冷光。</MEASFR_Material_Obsidian_Desc>
   <MEASFR_Material_Ice_Label>浅青冰晶</MEASFR_Material_Ice_Label>
@@ -112,8 +114,8 @@
   <MEASFR_MaterialCat_Metal>金属</MEASFR_MaterialCat_Metal>
   <MEASFR_Hint_State>阶段：{0}；固化：{1}%；抵抗：{2}%。</MEASFR_Hint_State>
   <MEASFR_Hint_Recovering>固化正在消退，约 {0} 小时后散尽。</MEASFR_Hint_Recovering>
-  <MEASFR_Hint_SealedAntidote>已完全封存，常规医疗无效，需使用谐振解封针剂解封。</MEASFR_Hint_SealedAntidote>
-  <MEASFR_Hint_SealedResearch>已完全封存，常规医疗无效，需使用谐振解封针剂解封。</MEASFR_Hint_SealedResearch>
+  <MEASFR_Hint_SealedAntidote>已完全封存，常规医疗无效，需使用谐振解封针剂解封（可向商人购买成品直接使用，研究仅解锁自制）。</MEASFR_Hint_SealedAntidote>
+  <MEASFR_Hint_SealedResearch>已完全封存，常规医疗无效；可向商人购买成品谐振解封针剂直接使用，完成研究后方可自制。</MEASFR_Hint_SealedResearch>
   <MEASFR_Hint_NextThreshold>下一阶段：{0}%。</MEASFR_Hint_NextThreshold>
   <MEASFR_Hint_TendReady>目前可接受医疗照护。</MEASFR_Hint_TendReady>
   <MEASFR_Hint_TendCooldown>距下次照护约 {0} 小时。</MEASFR_Hint_TendCooldown>
@@ -143,6 +145,7 @@
   <MEASFR_Debug_Material_Plasteel>切换材质：玻璃钢</MEASFR_Debug_Material_Plasteel>
   <MEASFR_Debug_Material_Silver>切换材质：白银</MEASFR_Debug_Material_Silver>
   <MEASFR_Debug_Material_Jade>切换材质：翡翠</MEASFR_Debug_Material_Jade>
+  <MEASFR_Debug_Material_Uranium>切换材质：铀</MEASFR_Debug_Material_Uranium>
   <MEASFR_Debug_Material_Obsidian>切换材质：黑曜石</MEASFR_Debug_Material_Obsidian>
   <MEASFR_Debug_Material_Ice>切换材质：冰晶</MEASFR_Debug_Material_Ice>
   <MEASFR_Debug_Set25>设定固化：25%</MEASFR_Debug_Set25>
@@ -465,7 +468,7 @@
   <MEASFR_Flora_Triggered_MultiTargets>石羞草受惊喷发，{0} 等 {1} 个目标开始出现材质固化！</MEASFR_Flora_Triggered_MultiTargets>
   <MEASFR_Source_SolidificationRing>固化环</MEASFR_Source_SolidificationRing>
   <MEASFR_Ring_Label>固化环</MEASFR_Ring_Label>
-  <MEASFR_Ring_Desc>靠墙架设的高科技娱乐装置，据传最早流行于纸醉金迷的闪耀世界俱乐部。自愿体验的成年人站上圆形地台后，水平圆环便会沿导轨缓缓升起，将其暂时封成一尊自选材质的活体雕像；随身衣物与装备则会齐齐卸落在脚边。\n\n装置的导轨背侧须紧靠实墙支撑，运转期间只耗电力。大约一天后，定时程序便会自动把人放回人间——只要那尊雕像那时还安稳地立在地面上。</MEASFR_Ring_Desc>
+  <MEASFR_Ring_Desc>靠墙架设的 2×2 高科技娱乐装置，据传最早流行于纸醉金迷的闪耀世界俱乐部。自愿体验的成年人站上圆形地台后，水平圆环便会沿导轨缓缓升起，将其暂时封成一尊自选材质（支持十一种材质）的活体雕像；随身衣物与装备则会齐齐卸落在脚边。\n\n装置的导轨背侧须紧靠实墙支撑，运转期间只耗电力。大约一天后，定时程序便会自动把人放回人间——只要那尊雕像那时还安稳地立在地面上。</MEASFR_Ring_Desc>
   <MEASFR_Ring_Time_RemainingHours>定时复原：约 {0} 小时后。</MEASFR_Ring_Time_RemainingHours>
   <MEASFR_Ring_Why_Accepts>本人当前娱乐需求较低，且没有本人可接受的普通娱乐活动</MEASFR_Ring_Why_Accepts>
   <MEASFR_Ring_Why_AlreadySatisfied>本人现在已足够满足，不愿接受长达一天的固化体验</MEASFR_Ring_Why_AlreadySatisfied>
@@ -499,7 +502,7 @@
   <MEASFR_Ring_Reason_JobRejected>本人无法接受这项指令工作</MEASFR_Ring_Reason_JobRejected>
   <MEASFR_Ring_Reason_StaleRequest>该请求已不再与这台固化环和本人匹配</MEASFR_Ring_Reason_StaleRequest>
   <MEASFR_Ring_Reason_SourceMismatch>保存的请求来源不再匹配</MEASFR_Ring_Reason_SourceMismatch>
-  <MEASFR_Ring_Reason_MaterialInvalid>所选材质不在已支持的十种材质中</MEASFR_Ring_Reason_MaterialInvalid>
+  <MEASFR_Ring_Reason_MaterialInvalid>所选材质不在已支持的材质列表中</MEASFR_Ring_Reason_MaterialInvalid>
   <MEASFR_Ring_Reason_Withdrawn>请求已撤回</MEASFR_Ring_Reason_Withdrawn>
   <MEASFR_Ring_Reason_Interrupted>工作在完成前被打断</MEASFR_Ring_Reason_Interrupted>
   <MEASFR_Ring_Reason_BuildingRemoved>固化环在完成前被移除或失去墙体支撑</MEASFR_Ring_Reason_BuildingRemoved>
@@ -520,7 +523,7 @@
   <MEASFR_Ring_Inspect_NoSupport>支撑或朝向问题：{0}。</MEASFR_Ring_Inspect_NoSupport>
   <MEASFR_Ring_Inspect_WithdrawHint>完成前可右键请求人或使用固化环按钮撤回。</MEASFR_Ring_Inspect_WithdrawHint>
   <MEASFR_Ring_Gizmo_SelectMaterial_Label>固化环材质：{0}</MEASFR_Ring_Gizmo_SelectMaterial_Label>
-  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>选择下一次请求使用的十种已支持材质之一。更改这里不会改变进行中的请求。</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>选择下一次请求使用的已支持材质。更改这里不会改变进行中的请求。</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
   <MEASFR_Ring_Gizmo_Request_Label>请求使用固化环…</MEASFR_Ring_Gizmo_Request_Label>
   <MEASFR_Ring_Gizmo_Request_Desc>选择一位殖民者提出体验请求。殖民者会根据当前娱乐需求自行决定是否接受。</MEASFR_Ring_Gizmo_Request_Desc>
   <MEASFR_Ring_Gizmo_Cancel_Label>撤回{0}的请求</MEASFR_Ring_Gizmo_Cancel_Label>
@@ -532,19 +535,20 @@
   <MEASFR_Ring_Float_NoColonists>这张地图上没有自由殖民者</MEASFR_Ring_Float_NoColonists>
   <MEASFR_Ring_Float_MaterialOption>{0}</MEASFR_Ring_Float_MaterialOption>
   <MEASFR_Ring_Dialog_Title>请求使用固化环</MEASFR_Ring_Dialog_Title>
-  <MEASFR_Ring_Dialog_Text>是否邀请{0}体验固化环（{1}）？封存约持续一天，到期后会自动复原；期间只需供电，封存完成时随身衣物与装备会卸落在原地，开始前随时可以撤回。\n\n确认后会发出邀请，是否接受由{0}自己决定。</MEASFR_Ring_Dialog_Text>
+  <MEASFR_Ring_Dialog_Text>是否邀请{0}体验固化环（{1}）？封存约持续一天，到期后会自动复原（若到期时离图或未安放在安全地面上，复原会顺延至返回后完成）；期间只需供电，封存完成时随身衣物与装备会卸落在原地，完成前随时可以撤回。\n\n确认后会发出邀请，是否接受由{0}自己决定。</MEASFR_Ring_Dialog_Text>
   <MEASFR_Ring_Inspect_ActiveRequest>当前请求：{0}；材质：{1}；进度：{2}%。</MEASFR_Ring_Inspect_ActiveRequest>
   <MEASFR_Statue_InspectTimedRemaining>定时复原：{0}</MEASFR_Statue_InspectTimedRemaining>
   <MEASFR_Statue_InspectTimedWaitingLanding>定时复原：已到期——等待安全落地。</MEASFR_Statue_InspectTimedWaitingLanding>
   <MEASFR_Job_UseSolidificationRing>正在使用固化环。</MEASFR_Job_UseSolidificationRing>
   <MEASFR_Reclamation_Reason_TimedRecoveryDue>定时复原已到期，雕像即将复原</MEASFR_Reclamation_Reason_TimedRecoveryDue>
-  <MEASFR_Item_SteelificationLance_Label>铁化杖</MEASFR_Item_SteelificationLance_Label>
-  <MEASFR_Item_SteelificationLance_Desc>只能使用一次的罕见神器，内部构造至今是个谜。它能从远距离将视线内的目标瞬间封成一尊钢铁活体雕像——雕像里的人依然活着，却不会自行苏醒，唯有谐振解封针剂能令其脱身。它的射程很长，但仍需要目标在视线内。\n\n恶趣味的是，钢铁内的意识，也躲不过战场上的枪炮。</MEASFR_Item_SteelificationLance_Desc>
-  <MEASFR_Lance_Verb_Label>铁化</MEASFR_Lance_Verb_Label>
-  <MEASFR_Lance_InvalidTargetPawn>无法铁化</MEASFR_Lance_InvalidTargetPawn>
-  <MEASFR_Category_SteelificationLance_Label>铁化杖</MEASFR_Category_SteelificationLance_Label>
-  <MEASFR_Source_SteelificationLance>铁化杖</MEASFR_Source_SteelificationLance>
-  <MEASFR_Lance_Reason_InvalidCaster>当前无法使用铁化杖</MEASFR_Lance_Reason_InvalidCaster>
+  <MEASFR_Item_SteelificationLance_Label>铀化杖</MEASFR_Item_SteelificationLance_Label>
+  <MEASFR_Item_SteelificationLance_Desc>只能使用一次的罕见神器，内部构造至今是个谜。它能从远距离将视线内的目标瞬间封成一尊沉重坚固的铀活体雕像——雕像里的人依然活着，却不会自行苏醒，唯有谐振解封针剂能令其脱身。它的射程很长，但仍需要目标在视线内。\n\n恶趣味的是，重金属外壳内的意识，同样躲不过战场上的枪炮。</MEASFR_Item_SteelificationLance_Desc>
+  <MEASFR_Lance_Verb_Label>铀化</MEASFR_Lance_Verb_Label>
+  <MEASFR_Lance_InvalidTargetPawn>无法铀化</MEASFR_Lance_InvalidTargetPawn>
+  <MEASFR_Category_SteelificationLance_Label>铀化杖</MEASFR_Category_SteelificationLance_Label>
+  <MEASFR_Source_SteelificationLance>铀化杖</MEASFR_Source_SteelificationLance>
+  <MEASFR_Source_SteelificationLance_Legacy>铁化杖</MEASFR_Source_SteelificationLance_Legacy>
+  <MEASFR_Lance_Reason_InvalidCaster>当前无法使用铀化杖</MEASFR_Lance_Reason_InvalidCaster>
   <MEASFR_Lance_Reason_InvalidTarget>不是有效的目标</MEASFR_Lance_Reason_InvalidTarget>
   <MEASFR_Lance_Reason_Self>不能瞄准自身</MEASFR_Lance_Reason_Self>
   <MEASFR_Lance_Reason_NotAlive>目标已死亡</MEASFR_Lance_Reason_NotAlive>
@@ -554,12 +558,12 @@
   <MEASFR_Lance_Reason_Boss>不能作用于首领</MEASFR_Lance_Reason_Boss>
   <MEASFR_Lance_Reason_AlreadySolidified>目标已有真实固化或已成雕像</MEASFR_Lance_Reason_AlreadySolidified>
   <MEASFR_Lance_Reason_Recovering>目标正从固化中恢复</MEASFR_Lance_Reason_Recovering>
-  <MEASFR_Lance_Reason_Busy>该目标正在被铁化</MEASFR_Lance_Reason_Busy>
+  <MEASFR_Lance_Reason_Busy>该目标正在被铀化</MEASFR_Lance_Reason_Busy>
   <MEASFR_Lance_Reason_NoCharge>已无剩余次数</MEASFR_Lance_Reason_NoCharge>
   <MEASFR_Lance_Reason_NoSafePlacement>周围缺少放置雕像的安全空位</MEASFR_Lance_Reason_NoSafePlacement>
-  <MEASFR_Lance_Reason_InternalFailure>未能安全完成，铁化杖未消耗</MEASFR_Lance_Reason_InternalFailure>
-  <MEASFR_Lance_Message_Rejected>{0}无法铁化{1}：{2}。</MEASFR_Lance_Message_Rejected>
-  <MEASFR_Lance_Message_Hit>{0}用铁化杖将{1}封存为钢铁雕像，铁化杖已耗尽。</MEASFR_Lance_Message_Hit>
+  <MEASFR_Lance_Reason_InternalFailure>未能安全完成，铀化杖未消耗</MEASFR_Lance_Reason_InternalFailure>
+  <MEASFR_Lance_Message_Rejected>{0}无法铀化{1}：{2}。</MEASFR_Lance_Message_Rejected>
+  <MEASFR_Lance_Message_Hit>{0}用铀化杖将{1}封存为铀雕像，铀化杖已耗尽。</MEASFR_Lance_Message_Hit>
   <MEASFR_Ring_Reason_StripForbiddenGear>本人有无法在扫描前安全卸下的装备</MEASFR_Ring_Reason_StripForbiddenGear>
   <MEASFR_Ring_Reason_StripFailed>部分装备未能放到环外；扫描未开始</MEASFR_Ring_Reason_StripFailed>
   <MEASFR_TempPetrification_Label>临时僵化</MEASFR_TempPetrification_Label>
@@ -613,4 +617,5 @@
   <MEASFR_Message_SolidificationCleared>{0}的材质固化已完全消退。</MEASFR_Message_SolidificationCleared>
   <MEASFR_Message_CaravanSolidificationImmune>远征队中的{0}已对材质固化产生免疫，固化开始消退。</MEASFR_Message_CaravanSolidificationImmune>
   <MEASFR_Message_CaravanSolidificationSealed>远征队中的{0}已进入完全封存状态。</MEASFR_Message_CaravanSolidificationSealed>
+  <MEASFR_Stat_MassBreakdown>活体雕像材质质量（{0}）：{1} kg</MEASFR_Stat_MassBreakdown>
 </LanguageData>

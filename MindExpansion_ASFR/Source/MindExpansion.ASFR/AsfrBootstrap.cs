@@ -240,13 +240,6 @@ namespace MindExpansion.ASFR
                 AsfrSteelificationLanceRules.DefName,
                 "MEASFR_Item_SteelificationLance_Label",
                 "MEASFR_Item_SteelificationLance_Desc");
-            ThingCategoryDef lanceCategory = DefDatabase<ThingCategoryDef>.GetNamedSilentFail(
-                AsfrSteelificationLanceRules.CategoryDefName);
-            if (lanceCategory != null)
-            {
-                lanceCategory.label = MindExpansionText.T(
-                    "MEASFR_Category_SteelificationLance_Label");
-            }
             ThingDef lanceDef = DefDatabase<ThingDef>.GetNamedSilentFail(
                 AsfrSteelificationLanceRules.DefName);
             if (lanceDef != null && lanceDef.Verbs != null)

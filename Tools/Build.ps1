@@ -237,6 +237,10 @@ function Invoke-Build {
 Invoke-Build $solution
 $built = @($script:MainOutput)
 if ($IncludeTests) {
+    $missingTests = @($script:TestProjects | Where-Object { -not (Test-Path -LiteralPath (Join-Path $repoRoot $_) -PathType Leaf) })
+    if ($missingTests.Count -gt 0) {
+        Stop-WithError "Public source tree excludes internal QA test probes ($($missingTests -join ', ')). Omit -IncludeTests to build the production assembly."
+    }
     foreach ($testProject in $script:TestProjects) {
         Invoke-Build (Join-Path $repoRoot $testProject)
     }

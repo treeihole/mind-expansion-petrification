@@ -24,6 +24,14 @@ namespace MindExpansion.ASFR
             }
         }
 
+        public float EffectiveMass
+        {
+            get
+            {
+                return AsfrStatueDurabilityRules.GetBaseMass(StoredMaterialDefName);
+            }
+        }
+
         public float UnsealSuccessChance
         {
             get

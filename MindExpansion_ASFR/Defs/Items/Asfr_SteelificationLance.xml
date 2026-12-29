@@ -15,12 +15,6 @@
     exactly one charge, destroyOnEmpty=true. No projectile, no brain damage and
     no psychic shock components.
   -->
-  <ThingCategoryDef>
-    <defName>MEASFR_SteelificationLanceCat</defName>
-    <label>MEASFR_Category_SteelificationLance_Label</label>
-    <parent>Root</parent>
-  </ThingCategoryDef>
-
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>MEASFR_SteelificationLance</defName>
     <label>MEASFR_Item_SteelificationLance_Label</label>
@@ -32,7 +26,7 @@
     </graphicData>
     <techLevel>Archotech</techLevel>
     <thingCategories>
-      <li>MEASFR_SteelificationLanceCat</li>
+      <li>ApparelUtility</li>
     </thingCategories>
     <generateAllowChance>0</generateAllowChance>
     <statBases>

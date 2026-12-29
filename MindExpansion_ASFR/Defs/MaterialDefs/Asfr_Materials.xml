@@ -184,6 +184,24 @@
     <pedestalHeight>0.19</pedestalHeight>
   </MindExpansion.ASFR.AsfrMaterialDef>
 
+  <MindExpansion.ASFR.AsfrMaterialDef>
+    <defName>MEASFR_Uranium</defName>
+    <label>MEASFR_Material_Uranium_Label</label>
+    <description>MEASFR_Material_Uranium_Desc</description>
+    <labelKey>MEASFR_Material_Uranium_Label</labelKey>
+    <descriptionKey>MEASFR_Material_Uranium_Desc</descriptionKey>
+    <stuffDefName>Uranium</stuffDefName>
+    <surfaceKind>Metal</surfaceKind>
+    <naturalStandardPool>true</naturalStandardPool>
+    <baseColor>(0.29, 0.30, 0.31, 1)</baseColor>
+    <veinColor>(0.13, 0.14, 0.15, 1)</veinColor>
+    <highlightColor>(0.62, 0.65, 0.67, 1)</highlightColor>
+    <veinStrength>0.52</veinStrength>
+    <metallicSheen>0.46</metallicSheen>
+    <patternScale>3.8</patternScale>
+    <pedestalHeight>0.20</pedestalHeight>
+  </MindExpansion.ASFR.AsfrMaterialDef>
+
   <!-- Self-contained M2 legacy materials (zero DLC/terrain dependency; preserved for M2 saves) -->
   <MindExpansion.ASFR.AsfrMaterialDef>
     <defName>MEASFR_Obsidian</defName>

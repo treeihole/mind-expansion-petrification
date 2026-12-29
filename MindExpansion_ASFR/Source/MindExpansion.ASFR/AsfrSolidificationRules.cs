@@ -53,6 +53,8 @@ namespace MindExpansion.ASFR
         public const string HistoryRecordDefName = "MEASFR_ExposureHistory";
         public const string DefaultMaterialDefName = "MEASFR_Marble";
         public const string GoldMaterialDefName = "MEASFR_Gold";
+        public const string SteelMaterialDefName = "MEASFR_Steel";
+        public const string UraniumMaterialDefName = "MEASFR_Uranium";
 
         public const float InitialSeverity = 0.01f;
         public const float CatalystSeverity = 0.15f;
@@ -88,6 +90,7 @@ namespace MindExpansion.ASFR
         public const string SourceGrenadeKey = "MEASFR_Source_Grenade";
         public const string SourceRingKey = "MEASFR_Source_SolidificationRing";
         public const string SourceSteelificationLanceKey = "MEASFR_Source_SteelificationLance";
+        public const string SourceSteelificationLanceLegacyKey = "MEASFR_Source_SteelificationLance_Legacy";
 
         // M3 small item: single-material (marble) petrifying grenade prototype.
         // All numbers below are trial balance values, kept in one place for later tuning.
@@ -120,7 +123,8 @@ namespace MindExpansion.ASFR
             "MEASFR_Steel",
             "MEASFR_Plasteel",
             "MEASFR_Silver",
-            "MEASFR_Jade"
+            "MEASFR_Jade",
+            "MEASFR_Uranium"
         };
 
         private static System.Collections.Generic.Dictionary<TerrainDef, string> naturalRockTerrainMap;
@@ -388,6 +392,26 @@ namespace MindExpansion.ASFR
             }
 
             return "MEASFR_Material_Marble_Label";
+        }
+
+        /// <summary>
+        /// Resolves display label key for a provenance source key while keeping historical
+        /// steel statues/hediffs labeled with the legacy steelification lance text.
+        /// </summary>
+        public static string ResolveSourceLabelKey(string sourceKey, string materialDefName)
+        {
+            if (string.IsNullOrEmpty(sourceKey))
+            {
+                return SourceOtherKey;
+            }
+
+            if (sourceKey == SourceSteelificationLanceKey
+                && materialDefName == SteelMaterialDefName)
+            {
+                return SourceSteelificationLanceLegacyKey;
+            }
+
+            return sourceKey;
         }
 
         public static string MonologueKey(string scenario, MindExpansionTemperament temperament)

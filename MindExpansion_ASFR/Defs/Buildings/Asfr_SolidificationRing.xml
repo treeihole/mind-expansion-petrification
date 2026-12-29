@@ -48,6 +48,7 @@
       <MEASFR_CatalystVial_Plasteel>1</MEASFR_CatalystVial_Plasteel>
       <MEASFR_CatalystVial_Silver>1</MEASFR_CatalystVial_Silver>
       <MEASFR_CatalystVial_Jade>1</MEASFR_CatalystVial_Jade>
+      <MEASFR_CatalystVial_Uranium>1</MEASFR_CatalystVial_Uranium>
     </costList>
     <statBases>
       <MaxHitPoints>400</MaxHitPoints>

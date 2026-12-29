@@ -54,6 +54,10 @@ namespace MindExpansion.ASFR
                 category,
                 delegate { SetMaterial("MEASFR_Jade"); });
             yield return MakeNode(
+                MindExpansionText.T("MEASFR_Debug_Material_Uranium"),
+                category,
+                delegate { SetMaterial("MEASFR_Uranium"); });
+            yield return MakeNode(
                 MindExpansionText.T("MEASFR_Debug_Material_Obsidian"),
                 category,
                 delegate { SetMaterial("MEASFR_Obsidian"); });

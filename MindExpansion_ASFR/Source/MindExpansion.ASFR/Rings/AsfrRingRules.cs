@@ -121,11 +121,12 @@ namespace MindExpansion.ASFR
             "MEASFR_Steel",
             "MEASFR_Plasteel",
             "MEASFR_Silver",
-            "MEASFR_Jade"
+            "MEASFR_Jade",
+            "MEASFR_Uranium"
         };
 
         /// <summary>
-        /// The fifteen build-list entries in display order. Two structural materials are
+        /// The sixteen build-list entries in display order. Five structural/tech materials are
         /// fixed costs; each catalyst vial is a separate one-count entry and never
         /// substitutes for another material's vial.
         /// </summary>
@@ -145,7 +146,8 @@ namespace MindExpansion.ASFR
             "MEASFR_CatalystVial_Steel",
             "MEASFR_CatalystVial_Plasteel",
             "MEASFR_CatalystVial_Silver",
-            "MEASFR_CatalystVial_Jade"
+            "MEASFR_CatalystVial_Jade",
+            "MEASFR_CatalystVial_Uranium"
         };
 
         public static readonly int[] BuildCostCounts =
@@ -155,6 +157,7 @@ namespace MindExpansion.ASFR
             1,
             100,
             4,
+            1,
             1,
             1,
             1,

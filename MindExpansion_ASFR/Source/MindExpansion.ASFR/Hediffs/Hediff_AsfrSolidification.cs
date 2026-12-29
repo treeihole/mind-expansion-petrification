@@ -895,7 +895,7 @@ namespace MindExpansion.ASFR
             highestFeedbackStage = currentStage;
             AddEvent(
                 "MEASFR_Event_Applied",
-                MindExpansionText.T(SourceKey),
+                MindExpansionText.T(AsfrSolidificationRules.ResolveSourceLabelKey(SourceKey, MaterialDefName)),
                 AsfrSolidificationRules.Percent(Severity),
                 MindExpansionText.T(GetMaterialLabelKey()));
 
@@ -994,7 +994,7 @@ namespace MindExpansion.ASFR
             Severity = AsfrSolidificationRules.ClampSeverity(severity);
             AddEvent(
                 "MEASFR_Event_Adjusted",
-                MindExpansionText.T(NormalizeSourceKey(sourceKey)),
+                MindExpansionText.T(AsfrSolidificationRules.ResolveSourceLabelKey(NormalizeSourceKey(sourceKey), MaterialDefName)),
                 MindExpansionText.T(GetMaterialLabelKey()),
                 AsfrSolidificationRules.Percent(Severity));
             UpdateStageObservation();
@@ -1414,7 +1414,8 @@ namespace MindExpansion.ASFR
                 return;
             }
 
-            string sourceLabel = MindExpansionText.T(NormalizeSourceKey(sourceKeyValue));
+            string sourceLabel = MindExpansionText.T(
+                AsfrSolidificationRules.ResolveSourceLabelKey(NormalizeSourceKey(sourceKeyValue), MaterialDefName));
             MindExpansionSymptomFeedbackResult result = MindExpansionApi.ApplySymptomFeedback(
                 pawn,
                 sourceLabel,
@@ -1495,7 +1496,7 @@ namespace MindExpansion.ASFR
             int stage = Mathf.Clamp(CurStageIndex, 0, 3);
             string sourceLine = MindExpansionText.T(
                 "MEASFR_Hint_Source",
-                MindExpansionText.T(SourceKey));
+                MindExpansionText.T(AsfrSolidificationRules.ResolveSourceLabelKey(SourceKey, MaterialDefName)));
             string materialRefLine = BuildMaterialReferenceLine();
             float igs = owner.GetStatValue(StatDefOf.ImmunityGainSpeed, true);
             string stateLine = UsesVanillaImmunity

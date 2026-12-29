@@ -778,11 +778,62 @@ namespace MindExpansion.ASFR
                 {
                     __result = statue.GetMaterialBeautyValue();
                 }
+                else if (stat == StatDefOf.Mass)
+                {
+                    __result = statue.EffectiveMass;
+                }
                 else if (stat == StatDefOf.MarketValue || stat == StatDefOf.MarketValueIgnoreHp)
                 {
                     __result = AsfrStatueValueRules.GetUnfinalizedMarketValue(statue);
                 }
             }
+            else if (statue != null)
+            {
+                StatDef stat = StatField.GetValue(__instance) as StatDef;
+                if (stat == StatDefOf.Mass)
+                {
+                    __result = statue.EffectiveMass;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Aligns the InfoCard Mass explanation with the per-instance material mass
+    /// without modifying the shared ThingDef's BaseMass.
+    /// </summary>
+    [HarmonyPatch(typeof(StatWorker), nameof(StatWorker.GetExplanationUnfinalized))]
+    internal static class Patch_AsfrStatueMassExplanation
+    {
+        private static readonly FieldInfo StatField = AccessTools.Field(typeof(StatWorker), "stat");
+
+        [HarmonyPrefix]
+        private static bool Prefix(StatWorker __instance, StatRequest req, ref string __result)
+        {
+            if (__instance == null || StatField == null || !req.HasThing)
+            {
+                return true;
+            }
+
+            Thing_AsfrLivingStatue statue = req.Thing as Thing_AsfrLivingStatue;
+            if (statue == null)
+            {
+                return true;
+            }
+
+            StatDef stat = StatField.GetValue(__instance) as StatDef;
+            if (stat != StatDefOf.Mass)
+            {
+                return true;
+            }
+
+            string matLabel = MindExpansionText.T(
+                AsfrSolidificationRules.MaterialLabelKey(statue.MaterialDefName));
+            __result = MindExpansionText.T(
+                "MEASFR_Stat_MassBreakdown",
+                matLabel,
+                statue.EffectiveMass.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture));
+            return false;
         }
     }
 

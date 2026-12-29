@@ -101,6 +101,11 @@ namespace MindExpansion.ASFR
                 return false;
             }
 
+            if (AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled)
+            {
+                return false;
+            }
+
             Hediff_AsfrSolidification solid = node.hediff as Hediff_AsfrSolidification;
             return solid != null && solid.IsEligiblePawn && solid.IsFullySealed;
         }
@@ -255,6 +260,11 @@ namespace MindExpansion.ASFR
     {
         public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
         {
+            if (AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled)
+            {
+                return false;
+            }
+
             if (node == null
                 || parms.pawn == null
                 || parms.dead
@@ -318,6 +328,11 @@ namespace MindExpansion.ASFR
     {
         public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
         {
+            if (AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled)
+            {
+                return false;
+            }
+
             if (node == null
                 || parms.pawn == null
                 || parms.dead
@@ -381,6 +396,11 @@ namespace MindExpansion.ASFR
     {
         public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
         {
+            if (AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled)
+            {
+                return false;
+            }
+
             if (node == null
                 || parms.pawn == null
                 || parms.dead
@@ -768,7 +788,7 @@ namespace MindExpansion.ASFR
 
         private static void PrewarmSingleOverlay(Material baseMat, AsfrMaterialDef def, bool useSculptedAnimalTex)
         {
-            string key = OverlayCacheKey(def, useSculptedAnimalTex);
+            string key = OverlayCacheKey(def, useSculptedAnimalTex) + FormatTextureTransformKeySuffix(baseMat);
             Material existing;
             lock (Gate)
             {
@@ -819,7 +839,7 @@ namespace MindExpansion.ASFR
 
             bool useSculpted = node is AsfrRenderNode_AnimalPart
                 && AsfrAnimalVisualPipeline.ActiveMode == AsfrAnimalVisualMode.SculptedMaterialC;
-            string key = OverlayCacheKey(material, useSculpted);
+            string key = OverlayCacheKey(material, useSculpted) + FormatTextureTransformKeySuffix(baseMaterial);
             Material cached;
             lock (Gate)
             {
@@ -906,7 +926,7 @@ namespace MindExpansion.ASFR
             Color primary;
             Color secondary;
             AsfrProceduralTextures.ResolvePalette(material, out primary, out secondary);
-            return MaterialPool.MatFrom(new MaterialRequest
+            Material pooled = MaterialPool.MatFrom(new MaterialRequest
             {
                 mainTex = mainTexture,
                 shader = ShaderDatabase.CutoutComplex,
@@ -914,6 +934,70 @@ namespace MindExpansion.ASFR
                 color = primary,
                 colorTwo = secondary
             });
+            return ApplyBaseTextureTransformIsolated(baseMaterial, pooled);
+        }
+
+        private static string FormatTextureTransformKeySuffix(Material baseMaterial)
+        {
+            if (baseMaterial == null)
+            {
+                return string.Empty;
+            }
+
+            Vector2 scale = baseMaterial.mainTextureScale;
+            Vector2 offset = baseMaterial.mainTextureOffset;
+            if (Mathf.Abs(scale.x - 1f) <= 1e-5f
+                && Mathf.Abs(scale.y - 1f) <= 1e-5f
+                && Mathf.Abs(offset.x) <= 1e-5f
+                && Mathf.Abs(offset.y) <= 1e-5f)
+            {
+                return string.Empty;
+            }
+
+            return "#st:" + Mathf.RoundToInt(scale.x * 4096f)
+                + "," + Mathf.RoundToInt(scale.y * 4096f)
+                + "," + Mathf.RoundToInt(offset.x * 4096f)
+                + "," + Mathf.RoundToInt(offset.y * 4096f);
+        }
+
+        /// <summary>
+        /// Preserves baseMaterial mainTextureScale/Offset across partial, full-replacement, and
+        /// full-sealed overlays without mutating shared MaterialPool instances. Identity transforms
+        /// return the MaterialPool entry directly (zero extra allocation, full U01 pool isolation).
+        /// </summary>
+        private static Material ApplyBaseTextureTransformIsolated(Material baseMaterial, Material pooled)
+        {
+            if (baseMaterial == null || pooled == null)
+            {
+                return pooled;
+            }
+
+            Vector2 scale = baseMaterial.mainTextureScale;
+            Vector2 offset = baseMaterial.mainTextureOffset;
+            if (Mathf.Abs(scale.x - 1f) <= 1e-5f
+                && Mathf.Abs(scale.y - 1f) <= 1e-5f
+                && Mathf.Abs(offset.x) <= 1e-5f
+                && Mathf.Abs(offset.y) <= 1e-5f)
+            {
+                return pooled;
+            }
+
+            if (float.IsNaN(scale.x) || float.IsInfinity(scale.x)
+                || float.IsNaN(scale.y) || float.IsInfinity(scale.y)
+                || float.IsNaN(offset.x) || float.IsInfinity(offset.x)
+                || float.IsNaN(offset.y) || float.IsInfinity(offset.y))
+            {
+                return pooled;
+            }
+
+            Material isolated = new Material(pooled)
+            {
+                name = pooled.name + "_ASFR_ST",
+                mainTextureScale = scale,
+                mainTextureOffset = offset
+            };
+            AsfrUnityCompat.MarkHideAndDontSave(isolated);
+            return isolated;
         }
 
         /// <summary>
@@ -927,6 +1011,112 @@ namespace MindExpansion.ASFR
         internal static Material BuildRingOverlayMaterial(Material baseMaterial, string materialDefName)
         {
             return BuildProgressOverlayMaterial(baseMaterial, materialDefName, false);
+        }
+
+        internal static Material BuildSculptedHumanMaterial(
+            Material baseMaterial,
+            string materialDefName,
+            AsfrReliefNodeKind kind,
+            bool flipX)
+        {
+            if (baseMaterial == null
+                || string.IsNullOrEmpty(materialDefName)
+                || kind == AsfrReliefNodeKind.None)
+            {
+                return null;
+            }
+
+            AsfrMaterialDef material = DefDatabase<AsfrMaterialDef>.GetNamedSilentFail(materialDefName);
+            if (material == null)
+            {
+                return null;
+            }
+
+            string key = AsfrProceduralTextures.MaterialKey(material)
+                + "#relief:" + (int)kind
+                + (flipX ? ":F" : ":N")
+                + FormatTextureTransformKeySuffix(baseMaterial);
+            Material cached;
+            lock (Gate)
+            {
+                if (TryGetOverlayLocked(baseMaterial, key, out cached) && cached != null)
+                {
+                    return cached;
+                }
+            }
+
+            if (!UnityData.IsInMainThread
+                || baseMaterial.mainTexture == null
+                || ShaderDatabase.CutoutComplex == null)
+            {
+                return null;
+            }
+
+            Texture mainTexture = AsfrHumanReliefPipeline.GetReliefTexture(
+                baseMaterial.mainTexture,
+                kind,
+                flipX);
+            if (mainTexture == null)
+            {
+                return null;
+            }
+
+            Texture2D mask = AsfrProceduralTextures.GetPatternMask(material);
+            if (mask == null)
+            {
+                return null;
+            }
+
+            Color primary;
+            Color secondary;
+            AsfrProceduralTextures.ResolvePalette(material, out primary, out secondary);
+            if (kind == AsfrReliefNodeKind.Hair)
+            {
+                primary = new Color(
+                    Mathf.Clamp01(primary.r * 0.93f),
+                    Mathf.Clamp01(primary.g * 0.93f),
+                    Mathf.Clamp01(primary.b * 0.93f),
+                    primary.a);
+                secondary = new Color(
+                    Mathf.Clamp01(secondary.r * 0.93f),
+                    Mathf.Clamp01(secondary.g * 0.93f),
+                    Mathf.Clamp01(secondary.b * 0.93f),
+                    secondary.a);
+            }
+
+            Material pooled = MaterialPool.MatFrom(new MaterialRequest
+            {
+                mainTex = mainTexture,
+                shader = ShaderDatabase.CutoutComplex,
+                maskTex = mask,
+                color = primary,
+                colorTwo = secondary
+            });
+            Material created = ApplyBaseTextureTransformIsolated(baseMaterial, pooled);
+            if (created == null)
+            {
+                return null;
+            }
+
+            AsfrHumanReliefPipeline.RegisterSculptedMaterial(created, primary, secondary);
+            lock (Gate)
+            {
+                Dictionary<string, Material> byKey;
+                if (!OverlayMaterials.TryGetValue(baseMaterial, out byKey) || byKey == null)
+                {
+                    byKey = new Dictionary<string, Material>();
+                    OverlayMaterials[baseMaterial] = byKey;
+                }
+
+                Material existing;
+                if (byKey.TryGetValue(key, out existing) && existing != null)
+                {
+                    return existing;
+                }
+
+                byKey[key] = created;
+                return created;
+            }
         }
 
         internal static Material BuildProgressOverlayMaterial(
@@ -947,7 +1137,8 @@ namespace MindExpansion.ASFR
 
             bool useSculpted = isAnimal
                 && AsfrAnimalVisualPipeline.ActiveMode == AsfrAnimalVisualMode.SculptedMaterialC;
-            string key = OverlayCacheKey(material, useSculpted);
+            string key = OverlayCacheKey(material, useSculpted)
+                + FormatTextureTransformKeySuffix(baseMaterial);
             Material cached;
             lock (Gate)
             {
@@ -1210,6 +1401,27 @@ namespace MindExpansion.ASFR
 
             if (surface == AsfrMaterialSurfaceKind.Metal)
             {
+                // Uranium: vanilla Uranium (100,100,100) sits only 5 RGB steps from Steel (105,105,105).
+                // Differentiate with a noticeably denser, darker charcoal-gunmetal body and cooler
+                // tightened specular without adding any radioactive green glow.
+                if (material.defName == AsfrSolidificationRules.UraniumMaterialDefName)
+                {
+                    primary = new Color(
+                        Mathf.Clamp01(anchor.r * 0.72f),
+                        Mathf.Clamp01(anchor.g * 0.75f),
+                        Mathf.Clamp01(anchor.b * 0.77f),
+                        1f);
+                    Color heavyShadow = new Color(
+                        Mathf.Clamp01(anchor.r * 0.38f),
+                        Mathf.Clamp01(anchor.g * 0.40f),
+                        Mathf.Clamp01(anchor.b * 0.42f),
+                        1f);
+                    Color tightSpec = Color.Lerp(primary, material.highlightColor, 0.78f);
+                    secondary = Color.Lerp(heavyShadow, tightSpec, 0.64f);
+                    secondary.a = 1f;
+                    return;
+                }
+
                 // Anchor directly to vanilla stuffProps.color (e.g. Gold (255,235,122)),
                 // pairing luminous metallic base with crisp burnished specular highlight/shadow contrast.
                 float sheen = Mathf.Clamp01(material.metallicSheen > 0f ? material.metallicSheen : 0.65f);
@@ -1824,6 +2036,19 @@ namespace MindExpansion.ASFR
             float v,
             float scale)
         {
+            if (material != null && material.defName == AsfrSolidificationRules.UraniumMaterialDefName)
+            {
+                // Narrowed high-density specular ridge + fine isotropic machined metal grain
+                // so Uranium reads visually denser and darker than Steel's broader cold-grey sheen.
+                float uDiag = (u * 0.85f + (1f - v) * 1.15f) * 1.80f;
+                float uPrimary = Mathf.Pow(Mathf.Clamp01(0.5f + 0.5f * Mathf.Sin((uDiag - 0.16f) * Mathf.PI * 2f)), 8.5f);
+                float uRim = Mathf.Pow(Mathf.Clamp01(0.5f + 0.5f * Mathf.Sin((uDiag * 2.2f + 0.42f) * Mathf.PI * 2f)), 16f);
+                float grainA = ValueNoise(u * scale * 6.8f + 3.1f, v * scale * 6.8f - 1.7f, 193);
+                float grainB = ValueNoise(u * scale * 13.5f - 2.4f, v * scale * 4.2f + 5.3f, 227);
+                float fineGrain = ((grainA * 0.65f + grainB * 0.35f) - 0.5f) * 0.24f;
+                return Mathf.Clamp01(uPrimary * 0.66f + uRim * 0.34f + fineGrain);
+            }
+
             // Sculpted directional top-left specular gleam bands + fine brushed metal luster,
             // creating clear visual separation between metallic statues (Gold/Silver/Steel/Plasteel)
             // and matte stone statues (Marble/Granite/Slate).

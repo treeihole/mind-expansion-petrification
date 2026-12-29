@@ -231,6 +231,26 @@
     </ingestible>
   </ThingDef>
 
+  <ThingDef ParentName="MEASFR_CatalystVialBase">
+    <defName>MEASFR_CatalystVial_Uranium</defName>
+    <label>MEASFR_Item_Catalyst_Label</label>
+    <description>MEASFR_Item_Catalyst_Desc</description>
+    <graphicData>
+      <color>(108,114,118)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>160</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="MindExpansion.ASFR.IngestionOutcomeDoer_AsfrCatalyst">
+          <chance>1</chance>
+          <materialDefName>MEASFR_Uranium</materialDefName>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
   <ThingDef ParentName="ResourceBase">
     <defName>MEASFR_ResonanceAntidote</defName>
     <label>MEASFR_Item_Antidote_Label</label>

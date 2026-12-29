@@ -45,7 +45,8 @@ namespace MindExpansion.ASFR
             if (!Hediff_AsfrSolidification.TryGetInProgressVisualOverlay(
                     pawn,
                     out progress,
-                    out materialDefName))
+                    out materialDefName)
+                && !Patch_AsfrProgressOverlay.TryGetFullSealedHumanMaterial(pawn, out materialDefName))
             {
                 return true;
             }
@@ -66,7 +67,41 @@ namespace MindExpansion.ASFR
         private static readonly List<PawnGraphicDrawRequest> WorkingRequests =
             new List<PawnGraphicDrawRequest>(64);
 
+        internal static bool TryGetFullSealedHumanMaterial(Pawn pawn, out string materialDefName)
+        {
+            materialDefName = null;
+            if (!AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled
+                || pawn == null
+                || pawn.Dead
+                || pawn.Destroyed
+                || pawn.RaceProps == null
+                || !pawn.RaceProps.Humanlike)
+            {
+                return false;
+            }
+
+            Thing_AsfrLivingStatue statue = pawn.ParentHolder as Thing_AsfrLivingStatue;
+            if (statue != null && !statue.Destroyed)
+            {
+                materialDefName = statue.MaterialDefName;
+                return !string.IsNullOrEmpty(materialDefName);
+            }
+
+            Hediff_AsfrSolidification solid;
+            if (AsfrApi.TryGet(pawn, out solid)
+                && solid != null
+                && solid.IsEligiblePawn
+                && solid.IsFullySealed)
+            {
+                materialDefName = solid.MaterialDefName;
+                return !string.IsNullOrEmpty(materialDefName);
+            }
+
+            return false;
+        }
+
         [HarmonyPrefix]
+        [HarmonyPriority(Priority.High)]
         private static void Prefix(
             PawnRenderTree __instance,
             PawnDrawParms parms,
@@ -87,6 +122,61 @@ namespace MindExpansion.ASFR
             if (AsfrRingVisualPipeline.HasActiveOccupantRender
                 && ReferenceEquals(parms.pawn, AsfrRingVisualPipeline.ActiveRenderState.Occupant))
             {
+                return;
+            }
+
+            string sealedMaterialDefName;
+            if (TryGetFullSealedHumanMaterial(parms.pawn, out sealedMaterialDefName))
+            {
+                List<PawnGraphicDrawRequest> sealedOriginal =
+                    DrawRequestsField.GetValue(__instance) as List<PawnGraphicDrawRequest>;
+                if (sealedOriginal == null || sealedOriginal.Count == 0)
+                {
+                    return;
+                }
+
+                WorkingRequests.Clear();
+                for (int i = 0; i < sealedOriginal.Count; i++)
+                {
+                    PawnGraphicDrawRequest req = sealedOriginal[i];
+                    // Omit skin-ink tattoos on a fully carved solid statue so CutoutSkinOverlay
+                    // ink never bleeds onto or protrudes outside the metal/stone surface.
+                    if (req.node is PawnRenderNode_Tattoo)
+                    {
+                        continue;
+                    }
+
+                    AsfrReliefNodeKind kind = req.material != null
+                        ? AsfrHumanReliefPipeline.ClassifyHumanAnatomyNode(req.node, req.material.mainTexture)
+                        : AsfrReliefNodeKind.None;
+                    if (kind == AsfrReliefNodeKind.None)
+                    {
+                        WorkingRequests.Add(req);
+                        continue;
+                    }
+
+                    bool flipX = AsfrHumanReliefPipeline.IsMeshFlippedX(req.mesh);
+                    Material sculptedMat = AsfrRenderMaterialPipeline.BuildSculptedHumanMaterial(
+                        req.material,
+                        sealedMaterialDefName,
+                        kind,
+                        flipX);
+                    if (sculptedMat == null)
+                    {
+                        WorkingRequests.Add(req);
+                        continue;
+                    }
+
+                    PawnGraphicDrawRequest replaced = new PawnGraphicDrawRequest(
+                        req.node,
+                        req.mesh,
+                        sculptedMat);
+                    replaced.preDrawnComputedMatrix = req.preDrawnComputedMatrix;
+                    WorkingRequests.Add(replaced);
+                }
+
+                __state = sealedOriginal;
+                DrawRequestsField.SetValue(__instance, WorkingRequests);
                 return;
             }
 
@@ -111,71 +201,125 @@ namespace MindExpansion.ASFR
                 ? parms.matrix.inverse
                 : Matrix4x4.identity;
 
-            float pawnMinLocalZ = float.MaxValue;
-            float pawnMaxLocalZ = float.MinValue;
-            float bodyMinZ = float.MaxValue;
-            float bodyMaxZ = float.MinValue;
-            float headMinZ = float.MaxValue;
-            float headMaxZ = float.MinValue;
-            for (int i = 0; i < original.Count; i++)
+            bool isAnimal = parms.pawn.RaceProps != null && !parms.pawn.RaceProps.Humanlike;
+            AsfrVisualV3Config v3Config = AsfrVisualV3Pipeline.ActiveConfig;
+
+            // P1 sole production path: lossless fine-grid D-R2 continuous frontier erosion.
+            // Never uses 2x downsampling, median compression, or silent fallback to R2 blocks.
+            if (AsfrVisualV3Pipeline.Enabled)
             {
-                PawnGraphicDrawRequest req = original[i];
-                if (ShouldSkipNode(req.node))
+                if (AsfrPlanDUnity.TryBuildPlanDOverlayRequests(
+                        __instance,
+                        parms,
+                        original,
+                        invRoot,
+                        isAnimal,
+                        progress,
+                        materialDefName,
+                        v3Config.AlphaMinInclusive8,
+                        HumanBodyBottomTrim,
+                        HumanHeadTopTrim,
+                        WorkingRequests))
                 {
-                    continue;
+                    __state = original;
+                    DrawRequestsField.SetValue(__instance, WorkingRequests);
                 }
 
-                float rMin;
-                float rMax;
-                if (TryGetLocalZRange(req.mesh, invRoot * req.preDrawnComputedMatrix, out rMin, out rMax))
-                {
-                    if (rMin < pawnMinLocalZ) pawnMinLocalZ = rMin;
-                    if (rMax > pawnMaxLocalZ) pawnMaxLocalZ = rMax;
-                    if (req.node is PawnRenderNode_Body || req.node is PawnRenderNode_AnimalPart)
-                    {
-                        if (rMin < bodyMinZ) bodyMinZ = rMin;
-                        if (rMax > bodyMaxZ) bodyMaxZ = rMax;
-                    }
-                    else if (req.node is PawnRenderNode_Head)
-                    {
-                        if (rMin < headMinZ) headMinZ = rMin;
-                        if (rMax > headMaxZ) headMaxZ = rMax;
-                    }
-                }
-            }
-
-            if (pawnMaxLocalZ <= pawnMinLocalZ + 0.0001f)
-            {
                 return;
             }
 
-            bool isAnimal = parms.pawn.RaceProps != null && !parms.pawn.RaceProps.Humanlike;
-            float rawSpan = pawnMaxLocalZ - pawnMinLocalZ;
+            AsfrPawnAnchor anchor = default(AsfrPawnAnchor);
+
             float visMinZ;
             float visMaxZ;
-            if (!isAnimal)
+            if (anchor.Valid)
             {
-                // RimWorld humanlike body/head quads are 1.5x1.5 with transparent padding;
-                // trim bottom/top padding so 0%..100% maps cleanly from visible feet to crown.
-                visMinZ = bodyMaxZ > bodyMinZ
-                    ? bodyMinZ + HumanBodyBottomTrim * (bodyMaxZ - bodyMinZ)
-                    : pawnMinLocalZ + 0.24f * rawSpan;
-                visMaxZ = headMaxZ > headMinZ
-                    ? headMinZ + HumanHeadTopTrim * (headMaxZ - headMinZ)
-                    : pawnMaxLocalZ - 0.26f * rawSpan;
+                visMinZ = anchor.MinZ;
+                visMaxZ = anchor.MaxZ;
+            }
+            else if (AsfrVisualV3Pipeline.Enabled)
+            {
+                // ComputePawnAnchor already executes the U01 fixed-trim fallback whenever any primary
+                // subject (Body/Head/AnimalPart) raw mesh exists. Reaching here means no valid primary
+                // subject exists at all (e.g., attachments-only or empty), so degrade cleanly without
+                // letting attachments hijack the height anchor.
+                return;
             }
             else
             {
-                visMinZ = pawnMinLocalZ + 0.16f * rawSpan;
-                visMaxZ = pawnMaxLocalZ - 0.16f * rawSpan;
+                float pawnMinLocalZ = float.MaxValue;
+                float pawnMaxLocalZ = float.MinValue;
+                float bodyMinZ = float.MaxValue;
+                float bodyMaxZ = float.MinValue;
+                float headMinZ = float.MaxValue;
+                float headMaxZ = float.MinValue;
+                for (int i = 0; i < original.Count; i++)
+                {
+                    PawnGraphicDrawRequest req = original[i];
+                    if (ShouldSkipNode(req.node))
+                    {
+                        continue;
+                    }
+
+                    float rMin;
+                    float rMax;
+                    if (TryGetLocalZRange(req.mesh, invRoot * req.preDrawnComputedMatrix, out rMin, out rMax))
+                    {
+                        if (rMin < pawnMinLocalZ) pawnMinLocalZ = rMin;
+                        if (rMax > pawnMaxLocalZ) pawnMaxLocalZ = rMax;
+                        if (req.node is PawnRenderNode_Body || req.node is PawnRenderNode_AnimalPart)
+                        {
+                            if (rMin < bodyMinZ) bodyMinZ = rMin;
+                            if (rMax > bodyMaxZ) bodyMaxZ = rMax;
+                        }
+                        else if (req.node is PawnRenderNode_Head)
+                        {
+                            if (rMin < headMinZ) headMinZ = rMin;
+                            if (rMax > headMaxZ) headMaxZ = rMax;
+                        }
+                    }
+                }
+
+                if (pawnMaxLocalZ <= pawnMinLocalZ + 0.0001f)
+                {
+                    return;
+                }
+
+                float rawSpan = pawnMaxLocalZ - pawnMinLocalZ;
+                if (!isAnimal)
+                {
+                    visMinZ = bodyMaxZ > bodyMinZ
+                        ? bodyMinZ + HumanBodyBottomTrim * (bodyMaxZ - bodyMinZ)
+                        : pawnMinLocalZ + 0.24f * rawSpan;
+                    visMaxZ = headMaxZ > headMinZ
+                        ? headMinZ + HumanHeadTopTrim * (headMaxZ - headMinZ)
+                        : pawnMaxLocalZ - 0.26f * rawSpan;
+                }
+                else
+                {
+                    visMinZ = pawnMinLocalZ + 0.16f * rawSpan;
+                    visMaxZ = pawnMaxLocalZ - 0.16f * rawSpan;
+                }
+
+                if (visMaxZ <= visMinZ + 0.01f)
+                {
+                    visMinZ = pawnMinLocalZ;
+                    visMaxZ = pawnMaxLocalZ;
+                }
+
+                anchor = new AsfrPawnAnchor
+                {
+                    Valid = true,
+                    UsedAlphaBounds = false,
+                    MinZ = visMinZ,
+                    MaxZ = visMaxZ,
+                    CenterX = 0f
+                };
             }
 
-            if (visMaxZ <= visMinZ + 0.01f)
-            {
-                visMinZ = pawnMinLocalZ;
-                visMaxZ = pawnMaxLocalZ;
-            }
-
+            int pawnSeed = AsfrVisualV3Math.ComputeStablePawnSeed(
+                parms.pawn.thingIDNumber,
+                parms.pawn.def != null ? parms.pawn.def.defName : null);
             float boundaryLocalZ = visMinZ + progress * (visMaxZ - visMinZ);
             WorkingRequests.Clear();
 
@@ -188,56 +332,122 @@ namespace MindExpansion.ASFR
                     continue;
                 }
 
-                float rMin;
-                float rMax;
-                if (!TryGetLocalZRange(req.mesh, invRoot * req.preDrawnComputedMatrix, out rMin, out rMax))
+                AsfrReliefNodeKind humanKind = AsfrReliefNodeKind.None;
+                if (!isAnimal)
                 {
-                    WorkingRequests.Add(req);
-                    continue;
+                    humanKind = AsfrHumanReliefPipeline.ClassifyHumanAnatomyNode(
+                        req.node,
+                        req.material.mainTexture);
+                    if (humanKind == AsfrReliefNodeKind.None)
+                    {
+                        WorkingRequests.Add(req);
+                        continue;
+                    }
                 }
 
-                float fraction = (boundaryLocalZ - rMin) / Math.Max(0.00001f, rMax - rMin);
-                if (fraction <= 0f)
+                Matrix4x4 localMatrix = invRoot * req.preDrawnComputedMatrix;
+                bool handledByV3 = false;
+                bool fullCovered = false;
+                Mesh overlayMesh = null;
+
+                if (AsfrVisualV3Pipeline.Enabled && AsfrUnityCompat.IsValidTrs(req.preDrawnComputedMatrix))
                 {
-                    WorkingRequests.Add(req);
-                    continue;
+                    AsfrNodeCoverageState covState;
+                    Mesh v3Mesh;
+                    if (AsfrVisualV3Pipeline.TryResolveOverlayMesh(
+                            req.mesh,
+                            req.material,
+                            localMatrix,
+                            anchor,
+                            progress,
+                            pawnSeed,
+                            v3Config,
+                            out covState,
+                            out v3Mesh))
+                    {
+                        handledByV3 = true;
+                        if (covState == AsfrNodeCoverageState.Empty)
+                        {
+                            WorkingRequests.Add(req);
+                            continue;
+                        }
+
+                        if (covState == AsfrNodeCoverageState.Full)
+                        {
+                            fullCovered = true;
+                            overlayMesh = req.mesh;
+                        }
+                        else if (v3Mesh != null)
+                        {
+                            fullCovered = false;
+                            overlayMesh = v3Mesh;
+                        }
+                        else
+                        {
+                            handledByV3 = false;
+                        }
+                    }
                 }
 
-                Material overlayMaterial = AsfrRenderMaterialPipeline.BuildProgressOverlayMaterial(
-                    req.material,
-                    materialDefName,
-                    isAnimal);
-                if (overlayMaterial == null)
+                if (!handledByV3)
                 {
-                    WorkingRequests.Add(req);
-                    continue;
-                }
-
-                bool fullCovered = fraction >= 1f;
-                Mesh overlayMesh = req.mesh;
-                if (!fullCovered)
-                {
-                    int step = Mathf.FloorToInt(Mathf.Clamp01(fraction) * AsfrRingMeshCache.QuantizedSteps);
-                    if (step <= 0)
+                    float rMin;
+                    float rMax;
+                    if (!TryGetLocalZRange(req.mesh, localMatrix, out rMin, out rMax))
                     {
                         WorkingRequests.Add(req);
                         continue;
                     }
 
-                    if (step >= AsfrRingMeshCache.QuantizedSteps)
+                    float fraction = (boundaryLocalZ - rMin) / Math.Max(0.00001f, rMax - rMin);
+                    if (fraction <= 0f)
                     {
-                        fullCovered = true;
-                        overlayMesh = req.mesh;
+                        WorkingRequests.Add(req);
+                        continue;
                     }
-                    else
+
+                    fullCovered = fraction >= 1f;
+                    overlayMesh = req.mesh;
+                    if (!fullCovered)
                     {
-                        overlayMesh = AsfrRingMeshCache.GetCroppedFraction(req.mesh, step);
-                        if (overlayMesh == null)
+                        int step = Mathf.FloorToInt(Mathf.Clamp01(fraction) * AsfrRingMeshCache.QuantizedSteps);
+                        if (step <= 0)
                         {
                             WorkingRequests.Add(req);
                             continue;
                         }
+
+                        if (step >= AsfrRingMeshCache.QuantizedSteps)
+                        {
+                            fullCovered = true;
+                            overlayMesh = req.mesh;
+                        }
+                        else
+                        {
+                            overlayMesh = AsfrRingMeshCache.GetCroppedFraction(req.mesh, step);
+                            if (overlayMesh == null)
+                            {
+                                WorkingRequests.Add(req);
+                                continue;
+                            }
+                        }
                     }
+                }
+
+                Material overlayMaterial = !isAnimal && AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled
+                    ? AsfrRenderMaterialPipeline.BuildSculptedHumanMaterial(
+                        req.material,
+                        materialDefName,
+                        humanKind,
+                        AsfrHumanReliefPipeline.IsMeshFlippedX(req.mesh))
+                    : AsfrRenderMaterialPipeline.BuildProgressOverlayMaterial(
+                        req.material,
+                        materialDefName,
+                        isAnimal);
+                if (overlayMaterial == null)
+                {
+                    WorkingRequests.Add(req);
+                    continue;
                 }
 
                 if (fullCovered)
@@ -268,6 +478,7 @@ namespace MindExpansion.ASFR
         }
 
         [HarmonyPostfix]
+        [HarmonyPriority(Priority.Low)]
         private static void Postfix(
             PawnRenderTree __instance,
             List<PawnGraphicDrawRequest> __state)
@@ -276,6 +487,7 @@ namespace MindExpansion.ASFR
         }
 
         [HarmonyFinalizer]
+        [HarmonyPriority(Priority.Low)]
         private static Exception Finalizer(
             PawnRenderTree __instance,
             List<PawnGraphicDrawRequest> __state,

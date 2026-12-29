@@ -358,7 +358,7 @@ namespace MindExpansion.ASFR
             }
 
             if (DefDatabase<AsfrMaterialDef>.GetNamedSilentFail(
-                    AsfrSteelificationLanceRules.SteelMaterialDefName) == null)
+                    AsfrSteelificationLanceRules.TargetMaterialDefName) == null)
             {
                 reasonKey = AsfrSteelificationLanceRules.ReasonInternalFailure;
                 return false;
@@ -388,7 +388,7 @@ namespace MindExpansion.ASFR
             {
                 applied = Apply(
                     pawn,
-                    AsfrSteelificationLanceRules.SteelMaterialDefName,
+                    AsfrSteelificationLanceRules.TargetMaterialDefName,
                     AsfrSolidificationRules.SealedSeverity,
                     AsfrSolidificationRules.SourceSteelificationLanceKey,
                     false,
@@ -427,7 +427,7 @@ namespace MindExpansion.ASFR
 
             if (!solid.IsFullySealed
                 || solid.SourceKey != AsfrSolidificationRules.SourceSteelificationLanceKey
-                || solid.MaterialDefName != AsfrSteelificationLanceRules.SteelMaterialDefName)
+                || solid.MaterialDefName != AsfrSteelificationLanceRules.TargetMaterialDefName)
             {
                 RollbackStagedSolidification(pawn, solid);
                 solid = null;

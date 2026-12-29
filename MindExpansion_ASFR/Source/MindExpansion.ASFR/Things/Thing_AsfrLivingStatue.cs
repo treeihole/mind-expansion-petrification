@@ -490,7 +490,7 @@ namespace MindExpansion.ASFR
             if (string.IsNullOrEmpty(artDescription))
             {
                 string matLabel = MindExpansionText.T(AsfrSolidificationRules.MaterialLabelKey(MaterialDefName));
-                string srcLabel = MindExpansionText.T(sourceKey);
+                string srcLabel = MindExpansionText.T(AsfrSolidificationRules.ResolveSourceLabelKey(sourceKey, MaterialDefName));
                 artDescription = AsfrAnimalRules.IsAnimalSubject(pawn)
                     ? MindExpansionText.T(
                         "MEASFR_AnimalStatue_ArtDesc",
@@ -1095,7 +1095,7 @@ namespace MindExpansion.ASFR
 
             sb.Append(MindExpansionText.T(
                 "MEASFR_Statue_InspectOrigin",
-                MindExpansionText.T(sourceKey),
+                MindExpansionText.T(AsfrSolidificationRules.ResolveSourceLabelKey(sourceKey, MaterialDefName)),
                 sealedLocationLabel,
                 objectiveHistory != null ? objectiveHistory.Count : 0,
                 MaxHistoryEntries));

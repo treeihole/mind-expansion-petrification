@@ -2,7 +2,7 @@
 <LanguageData>
   <MEASFR_Hediff_DefLabel>material solidification</MEASFR_Hediff_DefLabel>
   <MEASFR_Hediff_Label>Material solidification ({0})</MEASFR_Hediff_Label>
-  <MEASFR_Hediff_Desc>The body is gradually solidifying into solid material. Movement, manipulation, and speech decline as it progresses, while consciousness remains clear. Medical care before complete sealing can slow progression and build immunity; once fully sealed, normal medical care is ineffective and a resonance unsealing injector is required.</MEASFR_Hediff_Desc>
+  <MEASFR_Hediff_Desc>The body is gradually solidifying into solid material. Movement, manipulation, and speech decline as it progresses, while consciousness remains clear. Medical care before complete sealing can slow progression and build immunity; once fully sealed, normal medical care is ineffective and a resonance unsealing injector is required (finished doses can be bought from traders and used without research; research unlocks crafting).</MEASFR_Hediff_Desc>
   <MEASFR_Stage_0>Early solidification</MEASFR_Stage_0>
   <MEASFR_Stage_1>Spreading</MEASFR_Stage_1>
   <MEASFR_Stage_2>Restricted</MEASFR_Stage_2>
@@ -23,7 +23,7 @@
   <MEASFR_Proj_Grenade_Label>stiffening grenade</MEASFR_Proj_Grenade_Label>
   <MEASFR_Proj_Grenade_Desc>A thrown stiffening grenade. Shortly after landing, it bursts into a pale grey cloud that inflicts self-fading temporary stiffening on nearby unobstructed people without blast damage.</MEASFR_Proj_Grenade_Desc>
   <MEASFR_Item_Antidote_Label>resonance unsealing injector</MEASFR_Item_Antidote_Label>
-  <MEASFR_Item_Antidote_Desc>A single-use high-frequency resonance injector formulated to reverse complete sealing. Driven into a hairline fissure of a living statue, its fine vibrations loosen the rigid shell from within, allowing the person trapped inside to emerge over several hours.\n\nIt works only on a fully formed living statue and does nothing before complete sealing. Exotic traders on the rim occasionally carry finished doses ready for immediate use.</MEASFR_Item_Antidote_Desc>
+  <MEASFR_Item_Antidote_Desc>A single-use high-frequency resonance injector formulated to reverse complete sealing. Driven into a hairline fissure of a living statue, its fine vibrations loosen the rigid shell from within, allowing the person trapped inside to emerge over several hours.\n\nIt works only on a fully formed living statue and does nothing before complete sealing. Exotic traders on the rim occasionally carry finished doses ready for immediate use without research; research unlocks crafting your own at a drug lab.</MEASFR_Item_Antidote_Desc>
   <MEASFR_Plant_Label>cultivated stoneshy</MEASFR_Plant_Label>
   <MEASFR_Plant_Desc>An old cultivar colonists once tried to tame for farmland. Its violent reflex could never be bred out, so nobody sows it anymore and only scattered remnants survive in old plots.\n\nLike its wild cousin, it arms once half-grown and lashes out at nearby people or ordinary animals; only after it spends its charge can its petrifying resin be safely harvested.</MEASFR_Plant_Desc>
   <MEASFR_PlantWild_Label>wild stoneshy</MEASFR_PlantWild_Label>
@@ -54,6 +54,8 @@
   <MEASFR_Material_Silver_Desc>Bright, cool-toned precious metal with a crisp, refined luster.</MEASFR_Material_Silver_Desc>
   <MEASFR_Material_Jade_Label>jade</MEASFR_Material_Jade_Label>
   <MEASFR_Material_Jade_Desc>Rich green ornamental stone prized for both beauty and rarity.</MEASFR_Material_Jade_Desc>
+  <MEASFR_Material_Uranium_Label>uranium</MEASFR_Material_Uranium_Label>
+  <MEASFR_Material_Uranium_Desc>Dark, extraordinarily dense heavy metal prized for extreme hardness and weight, with no radiation.</MEASFR_Material_Uranium_Desc>
   <MEASFR_Material_Obsidian_Label>dark obsidian</MEASFR_Material_Obsidian_Label>
   <MEASFR_Material_Obsidian_Desc>Deep, glossy volcanic glass that catches a faint, cold sheen.</MEASFR_Material_Obsidian_Desc>
   <MEASFR_Material_Ice_Label>ice crystal</MEASFR_Material_Ice_Label>
@@ -112,8 +114,8 @@
   <MEASFR_MaterialCat_Metal>Metal</MEASFR_MaterialCat_Metal>
   <MEASFR_Hint_State>Stage: {0}; solidification: {1}%; resistance: {2}%.</MEASFR_Hint_State>
   <MEASFR_Hint_Recovering>Solidification is fading; expected to clear in about {0} hours.</MEASFR_Hint_Recovering>
-  <MEASFR_Hint_SealedAntidote>Fully sealed. Normal medical care is ineffective; a resonance unsealing injector is required.</MEASFR_Hint_SealedAntidote>
-  <MEASFR_Hint_SealedResearch>Fully sealed. Normal medical care is ineffective; a resonance unsealing injector is required.</MEASFR_Hint_SealedResearch>
+  <MEASFR_Hint_SealedAntidote>Fully sealed. Normal medical care is ineffective; a resonance unsealing injector is required (finished doses can be bought from traders and used without research; research unlocks crafting).</MEASFR_Hint_SealedAntidote>
+  <MEASFR_Hint_SealedResearch>Fully sealed. Normal medical care is ineffective; finished resonance unsealing injectors can be bought from traders and used without research, while research unlocks crafting.</MEASFR_Hint_SealedResearch>
   <MEASFR_Hint_NextThreshold>Next stage: {0}%.</MEASFR_Hint_NextThreshold>
   <MEASFR_Hint_TendReady>Ready for medical tending.</MEASFR_Hint_TendReady>
   <MEASFR_Hint_TendCooldown>Next tending in about {0} hours.</MEASFR_Hint_TendCooldown>
@@ -143,6 +145,7 @@
   <MEASFR_Debug_Material_Plasteel>Switch material: plasteel</MEASFR_Debug_Material_Plasteel>
   <MEASFR_Debug_Material_Silver>Switch material: silver</MEASFR_Debug_Material_Silver>
   <MEASFR_Debug_Material_Jade>Switch material: jade</MEASFR_Debug_Material_Jade>
+  <MEASFR_Debug_Material_Uranium>Switch material: uranium</MEASFR_Debug_Material_Uranium>
   <MEASFR_Debug_Material_Obsidian>Switch material: obsidian</MEASFR_Debug_Material_Obsidian>
   <MEASFR_Debug_Material_Ice>Switch material: ice crystal</MEASFR_Debug_Material_Ice>
   <MEASFR_Debug_Set25>Set severity to 25%</MEASFR_Debug_Set25>
@@ -465,7 +468,7 @@
   <MEASFR_Flora_Triggered_MultiTargets>Stoneshy startled and discharged, initiating material solidification on {0} and {1} total targets!</MEASFR_Flora_Triggered_MultiTargets>
   <MEASFR_Source_SolidificationRing>solidification ring</MEASFR_Source_SolidificationRing>
   <MEASFR_Ring_Label>solidification ring</MEASFR_Ring_Label>
-  <MEASFR_Ring_Desc>A wall-mounted high-tech recreation installation rumored to have originated in decadent glitterworld clubs. When a consenting adult steps onto the circular platform, a horizontal ring glides up the rail and temporarily seals them into a living statue of a chosen material, leaving their clothes and gear piled at their feet.\n\nThe rail side requires a solid supporting wall, and active use draws only electricity. Roughly a day later, a timer returns the person to the living—provided the statue is resting safely on the ground when the time comes.</MEASFR_Ring_Desc>
+  <MEASFR_Ring_Desc>A 2×2 wall-mounted high-tech recreation installation rumored to have originated in decadent glitterworld clubs. When a consenting adult steps onto the circular platform, a horizontal ring glides up the rail and temporarily seals them into a living statue of any of the eleven supported materials, leaving their clothes and gear piled at their feet.\n\nThe rail side requires a solid supporting wall, and active use draws only electricity. Roughly a day later, a timer returns the person to the living—provided the statue is resting safely on the ground when the time comes.</MEASFR_Ring_Desc>
   <MEASFR_Ring_Time_RemainingHours>Timed restoration in about {0} hour(s).</MEASFR_Ring_Time_RemainingHours>
   <MEASFR_Ring_Why_Accepts>The current recreation need is low and no ordinary recreation that this person accepts is available</MEASFR_Ring_Why_Accepts>
   <MEASFR_Ring_Why_AlreadySatisfied>The person is content enough right now and declines a day-long solidification</MEASFR_Ring_Why_AlreadySatisfied>
@@ -499,7 +502,7 @@
   <MEASFR_Ring_Reason_JobRejected>the person could not take the ordered job</MEASFR_Ring_Reason_JobRejected>
   <MEASFR_Ring_Reason_StaleRequest>the request no longer matches this ring and person</MEASFR_Ring_Reason_StaleRequest>
   <MEASFR_Ring_Reason_SourceMismatch>the saved request source no longer matches</MEASFR_Ring_Reason_SourceMismatch>
-  <MEASFR_Ring_Reason_MaterialInvalid>the selected material is not one of the ten supported materials</MEASFR_Ring_Reason_MaterialInvalid>
+  <MEASFR_Ring_Reason_MaterialInvalid>the selected material is not in the supported material list</MEASFR_Ring_Reason_MaterialInvalid>
   <MEASFR_Ring_Reason_Withdrawn>the request was withdrawn</MEASFR_Ring_Reason_Withdrawn>
   <MEASFR_Ring_Reason_Interrupted>the work was interrupted before completion</MEASFR_Ring_Reason_Interrupted>
   <MEASFR_Ring_Reason_BuildingRemoved>the ring was removed or lost its wall before completion</MEASFR_Ring_Reason_BuildingRemoved>
@@ -520,7 +523,7 @@
   <MEASFR_Ring_Inspect_NoSupport>Support/orientation problem: {0}.</MEASFR_Ring_Inspect_NoSupport>
   <MEASFR_Ring_Inspect_WithdrawHint>Right-click the requester or use the ring gizmo to withdraw before completion.</MEASFR_Ring_Inspect_WithdrawHint>
   <MEASFR_Ring_Gizmo_SelectMaterial_Label>Ring material: {0}</MEASFR_Ring_Gizmo_SelectMaterial_Label>
-  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>Choose which of the ten supported materials the next request will use. Changing this does not change an active request.</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>Choose which supported material the next request will use. Changing this does not change an active request.</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
   <MEASFR_Ring_Gizmo_Request_Label>Request ring use...</MEASFR_Ring_Gizmo_Request_Label>
   <MEASFR_Ring_Gizmo_Request_Desc>Choose a colonist to invite. They will decide on their own whether to accept based on their current recreation need.</MEASFR_Ring_Gizmo_Request_Desc>
   <MEASFR_Ring_Gizmo_Cancel_Label>Withdraw request for {0}</MEASFR_Ring_Gizmo_Cancel_Label>
@@ -532,19 +535,20 @@
   <MEASFR_Ring_Float_NoColonists>No free colonists on this map</MEASFR_Ring_Float_NoColonists>
   <MEASFR_Ring_Float_MaterialOption>{0}</MEASFR_Ring_Float_MaterialOption>
   <MEASFR_Ring_Dialog_Title>Request use of the solidification ring</MEASFR_Ring_Dialog_Title>
-  <MEASFR_Ring_Dialog_Text>Invite {0} to try the solidification ring ({1})? Sealing lasts about a day before automatic restoration. Only power is drawn during use, worn apparel and gear drop on the spot upon sealing, and you can withdraw before completion.\n\nConfirming sends the invitation; {0} will decide whether to accept.</MEASFR_Ring_Dialog_Text>
+  <MEASFR_Ring_Dialog_Text>Invite {0} to try the solidification ring ({1})? Sealing lasts about one day before automatic restoration (if off-map or not resting on safe ground when due, restoration waits until it returns). Only power is drawn during use, worn apparel and gear drop on the spot upon sealing, and you can withdraw before completion.\n\nConfirming sends the invitation; {0} will decide whether to accept.</MEASFR_Ring_Dialog_Text>
   <MEASFR_Ring_Inspect_ActiveRequest>Current request: {0}; material: {1}; progress: {2}%.</MEASFR_Ring_Inspect_ActiveRequest>
   <MEASFR_Statue_InspectTimedRemaining>Timed restoration: {0}</MEASFR_Statue_InspectTimedRemaining>
   <MEASFR_Statue_InspectTimedWaitingLanding>Timed restoration: due - waiting for a safe landing.</MEASFR_Statue_InspectTimedWaitingLanding>
   <MEASFR_Job_UseSolidificationRing>using the solidification ring.</MEASFR_Job_UseSolidificationRing>
   <MEASFR_Reclamation_Reason_TimedRecoveryDue>timed restoration is due and the statue is about to revert</MEASFR_Reclamation_Reason_TimedRecoveryDue>
-  <MEASFR_Item_SteelificationLance_Label>steelification lance</MEASFR_Item_SteelificationLance_Label>
-  <MEASFR_Item_SteelificationLance_Desc>A rare single-use artifact whose inner workings remain a mystery. It instantly seals a target into a living steel statue—the person inside stays alive, yet will never awaken on their own without a resonance unsealing injector. It has a long range, but requires line of sight.\n\nWith grim irony, even a mind sealed in steel cannot escape the gunfire of the battlefield.</MEASFR_Item_SteelificationLance_Desc>
-  <MEASFR_Lance_Verb_Label>steelify</MEASFR_Lance_Verb_Label>
-  <MEASFR_Lance_InvalidTargetPawn>cannot be steelified</MEASFR_Lance_InvalidTargetPawn>
-  <MEASFR_Category_SteelificationLance_Label>steelification lances</MEASFR_Category_SteelificationLance_Label>
-  <MEASFR_Source_SteelificationLance>steelification lance</MEASFR_Source_SteelificationLance>
-  <MEASFR_Lance_Reason_InvalidCaster>cannot use the steelification lance right now</MEASFR_Lance_Reason_InvalidCaster>
+  <MEASFR_Item_SteelificationLance_Label>uraniumification lance</MEASFR_Item_SteelificationLance_Label>
+  <MEASFR_Item_SteelificationLance_Desc>A rare single-use artifact whose inner workings remain a mystery. It instantly seals a target into a heavy, durable living uranium statue—the person inside stays alive, yet will never awaken on their own without a resonance unsealing injector. It has a long range, but requires line of sight.\n\nWith grim irony, even a mind sealed in heavy uranium cannot escape the gunfire of the battlefield.</MEASFR_Item_SteelificationLance_Desc>
+  <MEASFR_Lance_Verb_Label>uraniumify</MEASFR_Lance_Verb_Label>
+  <MEASFR_Lance_InvalidTargetPawn>cannot be uraniumified</MEASFR_Lance_InvalidTargetPawn>
+  <MEASFR_Category_SteelificationLance_Label>uraniumification lances</MEASFR_Category_SteelificationLance_Label>
+  <MEASFR_Source_SteelificationLance>uraniumification lance</MEASFR_Source_SteelificationLance>
+  <MEASFR_Source_SteelificationLance_Legacy>steelification lance</MEASFR_Source_SteelificationLance_Legacy>
+  <MEASFR_Lance_Reason_InvalidCaster>cannot use the uraniumification lance right now</MEASFR_Lance_Reason_InvalidCaster>
   <MEASFR_Lance_Reason_InvalidTarget>not a valid target</MEASFR_Lance_Reason_InvalidTarget>
   <MEASFR_Lance_Reason_Self>cannot target self</MEASFR_Lance_Reason_Self>
   <MEASFR_Lance_Reason_NotAlive>target is dead</MEASFR_Lance_Reason_NotAlive>
@@ -554,12 +558,12 @@
   <MEASFR_Lance_Reason_Boss>cannot target bosses</MEASFR_Lance_Reason_Boss>
   <MEASFR_Lance_Reason_AlreadySolidified>target already has real solidification or is a statue</MEASFR_Lance_Reason_AlreadySolidified>
   <MEASFR_Lance_Reason_Recovering>target is recovering from solidification</MEASFR_Lance_Reason_Recovering>
-  <MEASFR_Lance_Reason_Busy>target is already being steelified</MEASFR_Lance_Reason_Busy>
+  <MEASFR_Lance_Reason_Busy>target is already being uraniumified</MEASFR_Lance_Reason_Busy>
   <MEASFR_Lance_Reason_NoCharge>no charges remaining</MEASFR_Lance_Reason_NoCharge>
   <MEASFR_Lance_Reason_NoSafePlacement>no safe space nearby to place the statue</MEASFR_Lance_Reason_NoSafePlacement>
   <MEASFR_Lance_Reason_InternalFailure>could not complete safely; lance not consumed</MEASFR_Lance_Reason_InternalFailure>
-  <MEASFR_Lance_Message_Rejected>{0} cannot steelify {1}: {2}.</MEASFR_Lance_Message_Rejected>
-  <MEASFR_Lance_Message_Hit>{0} sealed {1} into a steel statue with the steelification lance. The lance is spent.</MEASFR_Lance_Message_Hit>
+  <MEASFR_Lance_Message_Rejected>{0} cannot uraniumify {1}: {2}.</MEASFR_Lance_Message_Rejected>
+  <MEASFR_Lance_Message_Hit>{0} sealed {1} into a uranium statue with the uraniumification lance. The lance is spent.</MEASFR_Lance_Message_Hit>
   <MEASFR_Ring_Reason_StripForbiddenGear>the person has gear that cannot safely be taken off before the scan</MEASFR_Ring_Reason_StripForbiddenGear>
   <MEASFR_Ring_Reason_StripFailed>some gear could not be put down outside the ring; the scan was not started</MEASFR_Ring_Reason_StripFailed>
   <MEASFR_TempPetrification_Label>temporary stiffening</MEASFR_TempPetrification_Label>
@@ -613,4 +617,5 @@
   <MEASFR_Message_SolidificationCleared>{0}'s material solidification has completely subsided.</MEASFR_Message_SolidificationCleared>
   <MEASFR_Message_CaravanSolidificationImmune>{0} in the caravan has developed immunity to material solidification and is beginning to recover.</MEASFR_Message_CaravanSolidificationImmune>
   <MEASFR_Message_CaravanSolidificationSealed>{0} in the caravan has become completely sealed.</MEASFR_Message_CaravanSolidificationSealed>
+  <MEASFR_Stat_MassBreakdown>Living statue material mass ({0}): {1} kg</MEASFR_Stat_MassBreakdown>
 </LanguageData>

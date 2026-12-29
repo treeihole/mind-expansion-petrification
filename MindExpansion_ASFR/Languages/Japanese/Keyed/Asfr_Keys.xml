@@ -2,7 +2,7 @@
 <LanguageData>
   <MEASFR_Hediff_DefLabel>材質固化</MEASFR_Hediff_DefLabel>
   <MEASFR_Hediff_Label>材質固化（{0}）</MEASFR_Hediff_Label>
-  <MEASFR_Hediff_Desc>体が徐々に固体材質へと変化していく症状。進行に伴い移動・操作・会話能力が低下するが、意識ははっきり保たれる。完全封入前なら通常の医療手当で進行を抑え免疫獲得を狙えるが、完全封入後は通常の治療が効かず、共鳴解封注射剤による解封が必要になる。</MEASFR_Hediff_Desc>
+  <MEASFR_Hediff_Desc>体が徐々に固体材質へと変化していく症状。進行に伴い移動・操作・会話能力が低下するが、意識ははっきり保たれる。完全封入前なら通常の医療手当で進行を抑え免疫獲得を狙えるが、完全封入後は通常の治療が効かず、共鳴解封注射剤による解封が必要になる（完成品は商人から購入して研究なしで使用でき、研究で自作が解放される）。</MEASFR_Hediff_Desc>
   <MEASFR_Stage_0>初期固化</MEASFR_Stage_0>
   <MEASFR_Stage_1>拡散期</MEASFR_Stage_1>
   <MEASFR_Stage_2>制限期</MEASFR_Stage_2>
@@ -23,7 +23,7 @@
   <MEASFR_Proj_Grenade_Label>硬直手榴弾</MEASFR_Proj_Grenade_Label>
   <MEASFR_Proj_Grenade_Desc>投擲された硬直手榴弾。着弾から少し遅れて灰白色の粉塵を拡散し、範囲内の遮蔽されていない人に自然回復する一時硬直を与える。爆発ダメージはない。</MEASFR_Proj_Grenade_Desc>
   <MEASFR_Item_Antidote_Label>共鳴解封注射剤</MEASFR_Item_Antidote_Label>
-  <MEASFR_Item_Antidote_Desc>完全封入を逆転させるために調合された使い切りの高周波共鳴注射剤。生きた彫像のわずかな隙間に打ち込むと、細かな共振が内側から硬直した外殻を解きほぐし、中に閉じ込められた人物を数時間かけてゆっくりと解放する。\n\n完全に彫像化した対象にしか効かず、封入前に打っても意味がない。辺境を巡る希少品商人が完成品を数本持ち歩いていることがあり、買えばそのまま使える。</MEASFR_Item_Antidote_Desc>
+  <MEASFR_Item_Antidote_Desc>完全封入を逆転させるために調合された使い切りの高周波共鳴注射剤。生きた彫像のわずかな隙間に打ち込むと、細かな共振が内側から硬直した外殻を解きほぐし、中に閉じ込められた人物を数時間かけてゆっくりと解放する。\n\n完全に彫像化した対象にしか効かず、封入前に打っても意味がない。辺境を巡る商人が完成品を持ち歩いていることがあり、研究なしでそのまま使える。研究を完了するとドラッグ精製台で自作できるようになる。</MEASFR_Item_Antidote_Desc>
   <MEASFR_Plant_Label>栽培石羞草</MEASFR_Plant_Label>
   <MEASFR_Plant_Desc>かつて入植者たちが農地での栽培化を試みた石羞草の変種。しかし根底にある危険な気性はどうしても抜けず、今では誰も種を蒔かなくなり、古い畑にわずかな残り株が見られるだけとなった。\n\n野生種と同じく半ばまで育つと密かに身構え、近づく人間や通常の動物を石化に巻き込む。力を出し切って静まった隙にだけ、枝の石化樹脂を安全に採取できる。</MEASFR_Plant_Desc>
   <MEASFR_PlantWild_Label>野生石羞草</MEASFR_PlantWild_Label>
@@ -54,6 +54,8 @@
   <MEASFR_Material_Silver_Desc>澄んだ白銀の輝きを放つ貴金属。端正で上品な光沢がある。</MEASFR_Material_Silver_Desc>
   <MEASFR_Material_Jade_Label>ヒスイ</MEASFR_Material_Jade_Label>
   <MEASFR_Material_Jade_Desc>深い翠色を帯びた希少な玉石。観賞価値も資産価値も高い。</MEASFR_Material_Jade_Desc>
+  <MEASFR_Material_Uranium_Label>ウラン</MEASFR_Material_Uranium_Label>
+  <MEASFR_Material_Uranium_Desc>暗く緻密な重金属。極めて重く硬質で、放射線は帯びていない。</MEASFR_Material_Uranium_Desc>
   <MEASFR_Material_Obsidian_Label>暗黒曜石</MEASFR_Material_Obsidian_Label>
   <MEASFR_Material_Obsidian_Desc>吸い込まれるように暗い火山ガラス。表面に冷たい艶が浮かぶ。</MEASFR_Material_Obsidian_Desc>
   <MEASFR_Material_Ice_Label>薄青氷晶</MEASFR_Material_Ice_Label>
@@ -112,8 +114,8 @@
   <MEASFR_MaterialCat_Metal>金属</MEASFR_MaterialCat_Metal>
   <MEASFR_Hint_State>段階：{0}／固化：{1}%／抵抗：{2}%。</MEASFR_Hint_State>
   <MEASFR_Hint_Recovering>固化は引きつつあり、約 {0} 時間後に消える見込み。</MEASFR_Hint_Recovering>
-  <MEASFR_Hint_SealedAntidote>完全封入済み。通常の医療は無効で、共鳴解封注射剤が必要。</MEASFR_Hint_SealedAntidote>
-  <MEASFR_Hint_SealedResearch>完全封入済み。通常の医療は無効で、共鳴解封注射剤が必要。</MEASFR_Hint_SealedResearch>
+  <MEASFR_Hint_SealedAntidote>完全封入済み。通常の医療は無効で、共鳴解封注射剤が必要（商人から完成品を購入して研究なしで使用可能。研究は自作のみ解放）。</MEASFR_Hint_SealedAntidote>
+  <MEASFR_Hint_SealedResearch>完全封入済み。通常の医療は無効。共鳴解封注射剤の完成品は商人から購入して研究なしで使用でき、研究を完了すると自作が可能になる。</MEASFR_Hint_SealedResearch>
   <MEASFR_Hint_NextThreshold>次の段階：{0}%。</MEASFR_Hint_NextThreshold>
   <MEASFR_Hint_TendReady>現在、医療手当が可能。</MEASFR_Hint_TendReady>
   <MEASFR_Hint_TendCooldown>次の手当まで約 {0} 時間。</MEASFR_Hint_TendCooldown>
@@ -143,6 +145,7 @@
   <MEASFR_Debug_Material_Plasteel>材質変更：プラスチール</MEASFR_Debug_Material_Plasteel>
   <MEASFR_Debug_Material_Silver>材質変更：シルバー</MEASFR_Debug_Material_Silver>
   <MEASFR_Debug_Material_Jade>材質変更：ヒスイ</MEASFR_Debug_Material_Jade>
+  <MEASFR_Debug_Material_Uranium>材質変更：ウラン</MEASFR_Debug_Material_Uranium>
   <MEASFR_Debug_Material_Obsidian>材質変更：黒曜石</MEASFR_Debug_Material_Obsidian>
   <MEASFR_Debug_Material_Ice>材質変更：氷晶</MEASFR_Debug_Material_Ice>
   <MEASFR_Debug_Set25>固化率を 25% に設定</MEASFR_Debug_Set25>
@@ -465,7 +468,7 @@
   <MEASFR_Flora_Triggered_MultiTargets>石羞草が驚いて噴出し、{0} ら計 {1} 体に材質固化が始まった！</MEASFR_Flora_Triggered_MultiTargets>
   <MEASFR_Source_SolidificationRing>固化リング</MEASFR_Source_SolidificationRing>
   <MEASFR_Ring_Label>固化リング</MEASFR_Ring_Label>
-  <MEASFR_Ring_Desc>壁際に据え付けるハイテク娯楽設備。享楽に満ちたグリッターワールドのクラブで流行したのが始まりと噂されている。合意した成人が円形台座に立つと、水平リングがレールに沿って静かに上昇し、選んだ材質の生きた彫像へと一時的に封入する。着衣と装備はその足元へまとめて落とされる。\n\nレールの背面に実体のある壁が必要で、稼働中は電力だけを消費する。およそ一日後、タイマーが作動して本人は自動的に元へ戻る——そのとき彫像が地面に安らかに置かれていさえすれば。</MEASFR_Ring_Desc>
+  <MEASFR_Ring_Desc>壁際に据え付ける 2×2 サイズのハイテク娯楽設備。享楽に満ちたグリッターワールドのクラブで流行したのが始まりと噂されている。合意した成人が円形台座に立つと、水平リングがレールに沿って静かに上昇し、対応する 11 種類の材質から選んだ生きた彫像へと一時的に封入する。着衣と装備はその足元へまとめて落とされる。\n\nレールの背面に実体のある壁が必要で、稼働中は電力だけを消費する。およそ一日後、タイマーが作動して本人は自動的に元へ戻る——そのとき彫像が地面に安らかに置かれていさえすれば。</MEASFR_Ring_Desc>
   <MEASFR_Ring_Time_RemainingHours>自動復帰まで約 {0} 時間。</MEASFR_Ring_Time_RemainingHours>
   <MEASFR_Ring_Why_Accepts>現在の娯楽欲求が低く、本人が受け入れられる通常の娯楽が他にない</MEASFR_Ring_Why_Accepts>
   <MEASFR_Ring_Why_AlreadySatisfied>現在十分に満たされており、約 1 日の固化体験を望んでいない</MEASFR_Ring_Why_AlreadySatisfied>
@@ -499,7 +502,7 @@
   <MEASFR_Ring_Reason_JobRejected>本人がこの作業指示を受けられなかった</MEASFR_Ring_Reason_JobRejected>
   <MEASFR_Ring_Reason_StaleRequest>この依頼は現在の固化リングや本人と一致しなくなった</MEASFR_Ring_Reason_StaleRequest>
   <MEASFR_Ring_Reason_SourceMismatch>保存された依頼元が一致しない</MEASFR_Ring_Reason_SourceMismatch>
-  <MEASFR_Ring_Reason_MaterialInvalid>選択された材質は対応する 10 種類に含まれない</MEASFR_Ring_Reason_MaterialInvalid>
+  <MEASFR_Ring_Reason_MaterialInvalid>選択された材質は対応材質一覧に含まれない</MEASFR_Ring_Reason_MaterialInvalid>
   <MEASFR_Ring_Reason_Withdrawn>依頼が取り下げられた</MEASFR_Ring_Reason_Withdrawn>
   <MEASFR_Ring_Reason_Interrupted>完了前に作業が中断された</MEASFR_Ring_Reason_Interrupted>
   <MEASFR_Ring_Reason_BuildingRemoved>完了前に固化リングが撤去されたか壁の支持を失った</MEASFR_Ring_Reason_BuildingRemoved>
@@ -520,7 +523,7 @@
   <MEASFR_Ring_Inspect_NoSupport>支持・向きの問題：{0}。</MEASFR_Ring_Inspect_NoSupport>
   <MEASFR_Ring_Inspect_WithdrawHint>完了前なら本人を右クリックするか固化リングのボタンで取り下げられます。</MEASFR_Ring_Inspect_WithdrawHint>
   <MEASFR_Ring_Gizmo_SelectMaterial_Label>リング材質：{0}</MEASFR_Ring_Gizmo_SelectMaterial_Label>
-  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>次回の依頼で使う材質を対応 10 種から選ぶ。変更しても進行中の依頼には影響しない。</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
+  <MEASFR_Ring_Gizmo_SelectMaterial_Desc>次回の依頼で使う対応材質を選ぶ。変更しても進行中の依頼には影響しない。</MEASFR_Ring_Gizmo_SelectMaterial_Desc>
   <MEASFR_Ring_Gizmo_Request_Label>固化リングを依頼...</MEASFR_Ring_Gizmo_Request_Label>
   <MEASFR_Ring_Gizmo_Request_Desc>体験を依頼する入植者を選ぶ。受けるかどうかは本人が現在の娯楽欲求に応じて自分で決める。</MEASFR_Ring_Gizmo_Request_Desc>
   <MEASFR_Ring_Gizmo_Cancel_Label>{0} の依頼を取り下げ</MEASFR_Ring_Gizmo_Cancel_Label>
@@ -532,19 +535,20 @@
   <MEASFR_Ring_Float_NoColonists>このマップに手の空いた入植者がいません</MEASFR_Ring_Float_NoColonists>
   <MEASFR_Ring_Float_MaterialOption>{0}</MEASFR_Ring_Float_MaterialOption>
   <MEASFR_Ring_Dialog_Title>固化リングの使用を依頼</MEASFR_Ring_Dialog_Title>
-  <MEASFR_Ring_Dialog_Text>{0} を固化リング（{1}）の体験に誘いますか？封入は約 1 日続き、期限が来ると自動で元に戻ります。稼働中は電力のみ消費し、封入完了時に着衣と装備はその場へ落とされます。完了前ならいつでも取り下げ可能です。\n\n確定すると招待が送られ、受けるかどうかは {0} 本人が決めます。</MEASFR_Ring_Dialog_Text>
+  <MEASFR_Ring_Dialog_Text>{0} を固化リング（{1}）の体験に誘いますか？封入は約 1 日続き、期限が来ると自動で元に戻ります（期限時にマップ外や安全な地面上にない場合は、戻ってから復原されます）。稼働中は電力のみ消費し、封入完了時に着衣と装備はその場へ落とされます。完了前ならいつでも取り下げ可能です。\n\n確定すると招待が送られ、受けるかどうかは {0} 本人が決めます。</MEASFR_Ring_Dialog_Text>
   <MEASFR_Ring_Inspect_ActiveRequest>現在の依頼：{0}／材質：{1}／進捗：{2}%。</MEASFR_Ring_Inspect_ActiveRequest>
   <MEASFR_Statue_InspectTimedRemaining>自動復帰：{0}</MEASFR_Statue_InspectTimedRemaining>
   <MEASFR_Statue_InspectTimedWaitingLanding>自動復帰：期限到達——安全な着地先を待機中。</MEASFR_Statue_InspectTimedWaitingLanding>
   <MEASFR_Job_UseSolidificationRing>固化リングを使用中。</MEASFR_Job_UseSolidificationRing>
   <MEASFR_Reclamation_Reason_TimedRecoveryDue>自動復帰の期限に達しており、まもなく元に戻る</MEASFR_Reclamation_Reason_TimedRecoveryDue>
-  <MEASFR_Item_SteelificationLance_Label>鋼鉄化の槍</MEASFR_Item_SteelificationLance_Label>
-  <MEASFR_Item_SteelificationLance_Desc>一度しか使えない希少な遺物で、内部構造はいまだ謎に包まれている。視界内の対象を遠距離から瞬時にスチールの生きた彫像へ封じ込める——中の人物は生きているが自然には目覚めず、共鳴解封注射剤だけがその身を解き放てる。射程は非常に長いが、視線が通っている必要がある。\n\n皮肉なことに、鋼鉄に閉ざされた意識であっても、戦場の銃火からは逃れられない。</MEASFR_Item_SteelificationLance_Desc>
-  <MEASFR_Lance_Verb_Label>鋼鉄化</MEASFR_Lance_Verb_Label>
-  <MEASFR_Lance_InvalidTargetPawn>鋼鉄化できない</MEASFR_Lance_InvalidTargetPawn>
-  <MEASFR_Category_SteelificationLance_Label>鋼鉄化の槍</MEASFR_Category_SteelificationLance_Label>
-  <MEASFR_Source_SteelificationLance>鋼鉄化の槍</MEASFR_Source_SteelificationLance>
-  <MEASFR_Lance_Reason_InvalidCaster>今は鋼鉄化の槍を使えない</MEASFR_Lance_Reason_InvalidCaster>
+  <MEASFR_Item_SteelificationLance_Label>ウラン化の槍</MEASFR_Item_SteelificationLance_Label>
+  <MEASFR_Item_SteelificationLance_Desc>一度しか使えない希少な遺物で、内部構造はいまだ謎に包まれている。視界内の対象を遠距離から瞬時に重厚で強固なウランの生きた彫像へ封じ込める——中の人物は生きているが自然には目覚めず、共鳴解封注射剤だけがその身を解き放てる。射程は非常に長いが、視線が通っている必要がある。\n\n皮肉なことに、重金属に閉ざされた意識であっても、戦場の銃火からは逃れられない。</MEASFR_Item_SteelificationLance_Desc>
+  <MEASFR_Lance_Verb_Label>ウラン化</MEASFR_Lance_Verb_Label>
+  <MEASFR_Lance_InvalidTargetPawn>ウラン化できない</MEASFR_Lance_InvalidTargetPawn>
+  <MEASFR_Category_SteelificationLance_Label>ウラン化の槍</MEASFR_Category_SteelificationLance_Label>
+  <MEASFR_Source_SteelificationLance>ウラン化の槍</MEASFR_Source_SteelificationLance>
+  <MEASFR_Source_SteelificationLance_Legacy>鋼鉄化の槍</MEASFR_Source_SteelificationLance_Legacy>
+  <MEASFR_Lance_Reason_InvalidCaster>今はウラン化の槍を使えない</MEASFR_Lance_Reason_InvalidCaster>
   <MEASFR_Lance_Reason_InvalidTarget>有効な対象ではない</MEASFR_Lance_Reason_InvalidTarget>
   <MEASFR_Lance_Reason_Self>自身は狙えない</MEASFR_Lance_Reason_Self>
   <MEASFR_Lance_Reason_NotAlive>対象は死亡している</MEASFR_Lance_Reason_NotAlive>
@@ -554,12 +558,12 @@
   <MEASFR_Lance_Reason_Boss>ボスには使用できない</MEASFR_Lance_Reason_Boss>
   <MEASFR_Lance_Reason_AlreadySolidified>対象はすでに本来の固化中か彫像化している</MEASFR_Lance_Reason_AlreadySolidified>
   <MEASFR_Lance_Reason_Recovering>対象は固化から回復中</MEASFR_Lance_Reason_Recovering>
-  <MEASFR_Lance_Reason_Busy>対象はすでに鋼鉄化されている</MEASFR_Lance_Reason_Busy>
+  <MEASFR_Lance_Reason_Busy>対象はすでにウラン化されている</MEASFR_Lance_Reason_Busy>
   <MEASFR_Lance_Reason_NoCharge>残りチャージがない</MEASFR_Lance_Reason_NoCharge>
   <MEASFR_Lance_Reason_NoSafePlacement>周囲に彫像を置ける安全な空きマスがない</MEASFR_Lance_Reason_NoSafePlacement>
-  <MEASFR_Lance_Reason_InternalFailure>安全に完了できず、鋼鉄化の槍は消費されなかった</MEASFR_Lance_Reason_InternalFailure>
-  <MEASFR_Lance_Message_Rejected>{0} は {1} を鋼鉄化できない：{2}。</MEASFR_Lance_Message_Rejected>
-  <MEASFR_Lance_Message_Hit>{0} は鋼鉄化の槍で {1} をスチールの彫像に封入した。槍は使い切られた。</MEASFR_Lance_Message_Hit>
+  <MEASFR_Lance_Reason_InternalFailure>安全に完了できず、ウラン化の槍は消費されなかった</MEASFR_Lance_Reason_InternalFailure>
+  <MEASFR_Lance_Message_Rejected>{0} は {1} をウラン化できない：{2}。</MEASFR_Lance_Message_Rejected>
+  <MEASFR_Lance_Message_Hit>{0} はウラン化の槍で {1} をウランの彫像に封入した。槍は使い切られた。</MEASFR_Lance_Message_Hit>
   <MEASFR_Ring_Reason_StripForbiddenGear>スキャン前に安全に外せない装備を身につけている</MEASFR_Ring_Reason_StripForbiddenGear>
   <MEASFR_Ring_Reason_StripFailed>一部の装備をリング外へ下ろせなかったため、スキャンを開始できなかった</MEASFR_Ring_Reason_StripFailed>
   <MEASFR_TempPetrification_Label>一時硬直</MEASFR_TempPetrification_Label>
@@ -613,4 +617,5 @@
   <MEASFR_Message_SolidificationCleared>{0} の材質固化は完全に収まった。</MEASFR_Message_SolidificationCleared>
   <MEASFR_Message_CaravanSolidificationImmune>キャラバンの {0} は材質固化への免疫を獲得し、回復が始まった。</MEASFR_Message_CaravanSolidificationImmune>
   <MEASFR_Message_CaravanSolidificationSealed>キャラバンの {0} は完全封入状態になった。</MEASFR_Message_CaravanSolidificationSealed>
+  <MEASFR_Stat_MassBreakdown>生きた彫像の材質質量（{0}）：{1} kg</MEASFR_Stat_MassBreakdown>
 </LanguageData>

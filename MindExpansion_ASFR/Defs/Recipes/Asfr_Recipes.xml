@@ -59,6 +59,7 @@
             <li>Plasteel</li>
             <li>Silver</li>
             <li>Jade</li>
+            <li>Uranium</li>
           </thingDefs>
         </filter>
         <count>10</count>
@@ -77,6 +78,7 @@
         <li>Plasteel</li>
         <li>Silver</li>
         <li>Jade</li>
+        <li>Uranium</li>
       </thingDefs>
     </fixedIngredientFilter>
     <defaultIngredientFilter>
@@ -92,6 +94,7 @@
         <li>Plasteel</li>
         <li>Silver</li>
         <li>Jade</li>
+        <li>Uranium</li>
       </thingDefs>
     </defaultIngredientFilter>
     <products><MEASFR_CatalystVial>1</MEASFR_CatalystVial></products>
@@ -122,6 +125,7 @@
             <li>Plasteel</li>
             <li>Silver</li>
             <li>Jade</li>
+            <li>Uranium</li>
           </thingDefs>
         </filter>
         <count>30</count>
@@ -141,6 +145,7 @@
         <li>Plasteel</li>
         <li>Silver</li>
         <li>Jade</li>
+        <li>Uranium</li>
       </thingDefs>
     </fixedIngredientFilter>
     <defaultIngredientFilter>
@@ -157,6 +162,7 @@
         <li>Plasteel</li>
         <li>Silver</li>
         <li>Jade</li>
+        <li>Uranium</li>
       </thingDefs>
     </defaultIngredientFilter>
     <products><MEASFR_CatalystVial>3</MEASFR_CatalystVial></products>
@@ -556,6 +562,15 @@
     <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
     <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Jade</li></thingDefs></filter><count>1</count></li></ingredients>
     <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Jade</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MEASFR_AdministerCatalystSurgeryBase">
+    <defName>MEASFR_AdministerCatalyst_Uranium</defName>
+    <label>MEASFR_Recipe_AdministerCatalyst_Label</label>
+    <description>MEASFR_Recipe_AdministerCatalyst_Desc</description>
+    <jobString>MEASFR_Recipe_AdministerCatalyst_Job</jobString>
+    <ingredients><li><filter><thingDefs><li>MEASFR_CatalystVial_Uranium</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MEASFR_CatalystVial_Uranium</li></thingDefs></fixedIngredientFilter>
   </RecipeDef>
 
   <!--

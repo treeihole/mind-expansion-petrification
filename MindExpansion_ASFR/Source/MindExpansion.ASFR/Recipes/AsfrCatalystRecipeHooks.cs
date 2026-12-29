@@ -24,7 +24,8 @@ namespace MindExpansion.ASFR
             "Steel",
             "Plasteel",
             "Silver",
-            "Jade"
+            "Jade",
+            "Uranium"
         };
 
         private static readonly object Gate = new object();

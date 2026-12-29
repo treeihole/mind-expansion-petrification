@@ -129,7 +129,8 @@ namespace MindExpansion.ASFR
             new AsfrReclamationMaterialSpec("MEASFR_Steel", "Steel", ElectricSmelterDefName, AsfrReclamationKind.Smelt, true),
             new AsfrReclamationMaterialSpec("MEASFR_Plasteel", "Plasteel", ElectricSmelterDefName, AsfrReclamationKind.Smelt, true),
             new AsfrReclamationMaterialSpec("MEASFR_Silver", "Silver", ElectricSmelterDefName, AsfrReclamationKind.Smelt, true),
-            new AsfrReclamationMaterialSpec("MEASFR_Jade", "Jade", TableStonecutterDefName, AsfrReclamationKind.Decompose, false)
+            new AsfrReclamationMaterialSpec("MEASFR_Jade", "Jade", TableStonecutterDefName, AsfrReclamationKind.Decompose, false),
+            new AsfrReclamationMaterialSpec("MEASFR_Uranium", "Uranium", ElectricSmelterDefName, AsfrReclamationKind.Smelt, true)
         };
 
         public static bool TryGetSpecForMaterial(string materialDefName, out AsfrReclamationMaterialSpec spec)

@@ -252,6 +252,27 @@ namespace MindExpansion.ASFR
             }
 
             float boundaryWorldZ = ring.DrawPos.z + state.MaterialBoundaryOffsetZ;
+            bool validRoot = AsfrUnityCompat.IsValidTrs(parms.matrix);
+            Matrix4x4 invRoot = validRoot ? parms.matrix.inverse : Matrix4x4.identity;
+            Vector3 rootWorld = validRoot ? parms.matrix.MultiplyPoint3x4(Vector3.zero) : Vector3.zero;
+            float ringBoundaryLocalZ = validRoot
+                ? invRoot.MultiplyPoint3x4(new Vector3(rootWorld.x, rootWorld.y, boundaryWorldZ)).z
+                : boundaryWorldZ;
+
+            AsfrPawnAnchor ringAnchor = AsfrVisualV3Pipeline.Enabled && validRoot
+                ? AsfrVisualV3Pipeline.ComputePawnAnchor(
+                    original,
+                    invRoot,
+                    false,
+                    Patch_AsfrProgressOverlay.HumanBodyBottomTrim,
+                    Patch_AsfrProgressOverlay.HumanHeadTopTrim,
+                    AsfrVisualV3Pipeline.RingConfig.AlphaMinInclusive8)
+                : default(AsfrPawnAnchor);
+
+            int pawnSeed = AsfrVisualV3Math.ComputeStablePawnSeed(
+                parms.pawn.thingIDNumber,
+                parms.pawn.def != null ? parms.pawn.def.defName : null);
+
             float minWorldZ = float.MaxValue;
             float maxWorldZ = float.MinValue;
             WorkingRequests.Clear();
@@ -269,49 +290,118 @@ namespace MindExpansion.ASFR
                 if (requestMinZ < minWorldZ) minWorldZ = requestMinZ;
                 if (requestMaxZ > maxWorldZ) maxWorldZ = requestMaxZ;
 
-                float fraction = state.WorkProgress01 >= 0.99999f
-                    ? 1f
-                    : (boundaryWorldZ - requestMinZ) / Math.Max(0.00001f, requestMaxZ - requestMinZ);
-                if (fraction <= 0f || request.material == null)
+                if (request.material == null)
                 {
                     WorkingRequests.Add(request);
                     continue;
                 }
 
-                Material overlayMaterial = AsfrRingRenderMaterialPipeline.BuildRingOverlayMaterial(
-                    request.material,
-                    state.MaterialDefName);
-                if (overlayMaterial == null)
+                AsfrReliefNodeKind ringKind = AsfrHumanReliefPipeline.ClassifyHumanAnatomyNode(
+                    request.node,
+                    request.material.mainTexture);
+                if (ringKind == AsfrReliefNodeKind.None)
                 {
                     WorkingRequests.Add(request);
                     continue;
                 }
 
-                bool fullCovered = fraction >= 1f;
-                Mesh overlayMesh = request.mesh;
-                if (!fullCovered)
+                bool handledByV3 = false;
+                bool fullCovered = false;
+                Mesh overlayMesh = null;
+
+                if (AsfrVisualV3Pipeline.Enabled
+                    && ringAnchor.Valid
+                    && AsfrUnityCompat.IsValidTrs(request.preDrawnComputedMatrix))
                 {
-                    int step = Mathf.FloorToInt(Mathf.Clamp01(fraction) * AsfrRingMeshCache.QuantizedSteps);
-                    if (step <= 0)
+                    AsfrNodeCoverageState covState;
+                    Mesh v3Mesh;
+                    if (AsfrVisualV3Pipeline.TryResolveRingOverlayMesh(
+                            request.mesh,
+                            request.material,
+                            invRoot * request.preDrawnComputedMatrix,
+                            ringAnchor,
+                            ringBoundaryLocalZ,
+                            state.WorkProgress01,
+                            pawnSeed,
+                            out covState,
+                            out v3Mesh))
+                    {
+                        handledByV3 = true;
+                        if (covState == AsfrNodeCoverageState.Empty)
+                        {
+                            WorkingRequests.Add(request);
+                            continue;
+                        }
+
+                        if (covState == AsfrNodeCoverageState.Full)
+                        {
+                            fullCovered = true;
+                            overlayMesh = request.mesh;
+                        }
+                        else if (v3Mesh != null)
+                        {
+                            fullCovered = false;
+                            overlayMesh = v3Mesh;
+                        }
+                        else
+                        {
+                            handledByV3 = false;
+                        }
+                    }
+                }
+
+                if (!handledByV3)
+                {
+                    float fraction = state.WorkProgress01 >= 0.99999f
+                        ? 1f
+                        : (boundaryWorldZ - requestMinZ) / Math.Max(0.00001f, requestMaxZ - requestMinZ);
+                    if (fraction <= 0f)
                     {
                         WorkingRequests.Add(request);
                         continue;
                     }
 
-                    if (step >= AsfrRingMeshCache.QuantizedSteps)
+                    fullCovered = fraction >= 1f;
+                    overlayMesh = request.mesh;
+                    if (!fullCovered)
                     {
-                        fullCovered = true;
-                        overlayMesh = request.mesh;
-                    }
-                    else
-                    {
-                        overlayMesh = AsfrRingMeshCache.GetCroppedFraction(request.mesh, step);
-                        if (overlayMesh == null)
+                        int step = Mathf.FloorToInt(Mathf.Clamp01(fraction) * AsfrRingMeshCache.QuantizedSteps);
+                        if (step <= 0)
                         {
                             WorkingRequests.Add(request);
                             continue;
                         }
+
+                        if (step >= AsfrRingMeshCache.QuantizedSteps)
+                        {
+                            fullCovered = true;
+                            overlayMesh = request.mesh;
+                        }
+                        else
+                        {
+                            overlayMesh = AsfrRingMeshCache.GetCroppedFraction(request.mesh, step);
+                            if (overlayMesh == null)
+                            {
+                                WorkingRequests.Add(request);
+                                continue;
+                            }
+                        }
                     }
+                }
+
+                Material overlayMaterial = AsfrHumanReliefPipeline.UnifiedHumanReliefEnabled
+                    ? AsfrRenderMaterialPipeline.BuildSculptedHumanMaterial(
+                        request.material,
+                        state.MaterialDefName,
+                        ringKind,
+                        AsfrHumanReliefPipeline.IsMeshFlippedX(request.mesh))
+                    : AsfrRingRenderMaterialPipeline.BuildRingOverlayMaterial(
+                        request.material,
+                        state.MaterialDefName);
+                if (overlayMaterial == null)
+                {
+                    WorkingRequests.Add(request);
+                    continue;
                 }
 
                 if (fullCovered)

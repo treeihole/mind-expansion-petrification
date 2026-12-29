@@ -57,7 +57,8 @@ namespace MindExpansion.ASFR
         public const float MaxPopulationIntentMultiplier = 1.00f;
 
         /// <summary>
-        /// Section 8.4 exact material weight table for trader-generated living statues (sum = 100).
+        /// Material weight table for trader-generated living statues (sum = 105; original ten
+        /// materials retain exact relative weights, Uranium added at weight 5 = 4.76%).
         /// Ice and Obsidian are strictly excluded.
         /// </summary>
         public static readonly AsfrTraderMaterialWeight[] TraderMaterialWeights =
@@ -70,6 +71,7 @@ namespace MindExpansion.ASFR
             new AsfrTraderMaterialWeight("MEASFR_Steel", 10),
             new AsfrTraderMaterialWeight("MEASFR_Silver", 8),
             new AsfrTraderMaterialWeight("MEASFR_Jade", 6),
+            new AsfrTraderMaterialWeight("MEASFR_Uranium", 5),
             new AsfrTraderMaterialWeight("MEASFR_Plasteel", 4),
             new AsfrTraderMaterialWeight("MEASFR_Gold", 2)
         };

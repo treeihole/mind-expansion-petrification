@@ -38,8 +38,9 @@ namespace MindExpansion.ASFR
     public static class AsfrSteelificationLanceRules
     {
         public const string DefName = "MEASFR_SteelificationLance";
-        public const string CategoryDefName = "MEASFR_SteelificationLanceCat";
+        public const string CategoryDefName = "ApparelUtility";
         public const string VerbClassName = "MindExpansion.ASFR.Verb_AsfrSteelificationLance";
+        public const string TargetMaterialDefName = "MEASFR_Uranium";
         public const string SteelMaterialDefName = "MEASFR_Steel";
 
         // Trial balance for 38-3A. The values are mirrored in the XML and offline tests.

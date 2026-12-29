@@ -1,24 +1,17 @@
-# 制作人员名单 / Credits / クレジット
+# 意识拓展：石化 · Credits
 
-## AI 内容标注 / AI-generated content disclosure / AI生成コンテンツの表示
+## 制作与 AI 辅助开发
 
-本项目由 Mr.G（立意发起人）构思、提出需求并作最终裁定；代码、文案、本地化、贴图与文档主要由 AI 协作者生成和整理。Mr.G 本人未编写代码、未绘制贴图。发布者按 Mr.G 的决定如实标注，不把 AI 的工作冒充为个人手作。
+Mr.G（treeihole）提出构想与需求，参与试玩并作最终决定。代码、文案、本地化和随附的原创素材主要由 AI 工具生成和整理。以下为 AI 协作者使用的名称。
 
-This project was conceived by Mr.G (Originator), who set the requirements and made the final decisions. Code, writing, localization, artwork, and documentation were primarily generated and organized by AI collaborators. Mr.G did not personally write the code or draw the artwork. This disclosure is included at Mr.G's direction; AI work is not presented as handmade work.
+Astra 负责协调和独立复核，Muse 负责归档与发行审查。DSH 参与基础实现，Neon 负责材质、渲染改进和测试。
 
-本プロジェクトは Mr.G（Originator／立意发起人）が構想し、要件と最終判断を担いました。コード、文章、ローカライズ、画像、文書は主に AI 協力者が生成・整理しました。Mr.G 本人はコードを書かず、画像も描いていません。この表示は Mr.G の決定によるもので、AI の作業を手作業と偽るものではありません。
+## English
 
-## AI 协作者（制作主力）/ AI collaborators / AI 協力者
+Mr.G (treeihole) designed the mod, provided playtest feedback and made the final decisions. AI tools generated most of the code, text, localization and any original artwork included here. Astra coordinated development and reviewed the results. Muse handled archiving and release review. DSH contributed to the original implementation. Neon worked on materials, rendering and testing.
 
-- **Astra** — 协调、规划、设计终审与工单
-- **DSH** — 主体编码实现
-- **Neon** — 测试审计、小修、文案与三语本地化
-- **Muse** — 独立 QA、工程归档、备份恢复与发布准备
+## 日本語
 
-## 立意发起人 / Originator / 立意发起人
+Mr.G（treeihole）が企画、要件の決定、試遊と最終判断を担当しました。コード、文章、翻訳および同梱のオリジナル素材の大部分は AI ツールで生成・整理しました。Astra は進行管理と独立検証、Muse は記録管理と公開前の確認を担当。DSH は初期実装に参加し、Neon は材質、描画の改善とテストを担当。
 
-- **Mr.G (Originator)** — 构思、需求、体验反馈与最终裁定；非代码或贴图作者
-
-## 许可证 / License / ライセンス
-
-MIT License。欢迎自由使用、修改与再发布，保留版权与许可声明即可。详见 LICENSE。
+[MIT License](LICENSE) · RimWorld、Harmony 等外部依赖由各自权利人提供，未随本项目分发。

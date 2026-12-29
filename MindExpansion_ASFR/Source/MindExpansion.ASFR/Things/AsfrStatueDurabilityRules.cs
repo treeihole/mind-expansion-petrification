@@ -19,6 +19,7 @@ namespace MindExpansion.ASFR
         public const int DefaultMaxHitPoints = 800;
         public const int ObsidianMaxHitPoints = 900;
         public const int IceMaxHitPoints = 600;
+        public const float DefaultMass = 45f;
 
         public static int GetBaseMaxHitPoints(string materialDefName)
         {
@@ -33,10 +34,29 @@ namespace MindExpansion.ASFR
                 case "MEASFR_Gold": return 600;
                 case "MEASFR_Jade": return 850;
                 case "MEASFR_Steel": return 1500;
+                case "MEASFR_Uranium": return 2200;
                 case "MEASFR_Plasteel": return 2400;
                 case "MEASFR_Obsidian": return ObsidianMaxHitPoints;
                 case "MEASFR_Ice": return IceMaxHitPoints;
                 default: return DefaultMaxHitPoints;
+            }
+        }
+
+        /// <summary>
+        /// Per-instance living statue mass (kg) anchored to R03's 45 kg baseline for stones
+        /// and vanilla relative densities (Plasteel 0.25, Steel 0.5, Uranium 1.0).
+        /// Shared ThingDef.BaseMass stays at 45 kg so other materials never gain unintended mass.
+        /// </summary>
+        public static float GetBaseMass(string materialDefName)
+        {
+            switch (materialDefName)
+            {
+                case "MEASFR_Plasteel": return 32f;
+                case "MEASFR_Steel": return 50f;
+                case "MEASFR_Silver": return 52f;
+                case "MEASFR_Gold": return 68f;
+                case "MEASFR_Uranium": return 85f;
+                default: return DefaultMass;
             }
         }
 
